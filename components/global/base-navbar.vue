@@ -4,7 +4,7 @@
       
       <h1 class="text-2xl font-bold">Glass Fit</h1>
 
-      <ul class="hidden md:flex flex-row gap-10 items-center">
+      <ul class="hidden gap-10 md:gap-4 md:flex flex-row  items-center">
         <li v-for="item in navbar_options" :key="item.name" class="cursor-pointer">
           <NuxtLink :to="item.path" class="text-black text-base font-normal hover:text-[#9C71FC]">
             {{ item.name }}

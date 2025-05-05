@@ -14,10 +14,10 @@
             <input
               type="text"
               placeholder="Email address"
-              class="w-[400px]  sm:w-[300px] md:w-[430px] h-[51px] px-4 py-2 placeholder-black text-base font-medium border border-gray-300 "
+              class="w-[300px] md:w-[430px] h-[51px] px-4 py-2 placeholder-black text-base font-medium border border-gray-300 "
             />
             <button
-              class="w-[400px] sm:w-[120px] h-[51px] bg-white text-black text-base font-medium  hover:bg-gray-200 transition"
+              class="w-[300px] mx-[10px] sm:w-[120px] h-[51px] bg-white text-black text-base font-medium  hover:bg-gray-200 transition"
             >
               Sign Up
             </button>
