@@ -44,13 +44,13 @@
       :price="224.00"
     />
         <base-card
-      image="/icons/g5.png"
+      image="/icons/g22.png"
       title="Oakley 009417 Holbrook XL"
       brand="COSTA"
       :price="224.00"
     />
         <base-card
-      image="/icons/g7.png"
+      image="/icons/g5.png"
       title="Oakley 009417 Holbrook XL"
       brand="COSTA"
       :price="224.00"

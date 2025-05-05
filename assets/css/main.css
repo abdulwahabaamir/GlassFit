@@ -1,7 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Funnel+Display&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Reset */
 * {
-margin: 0;
-padding: 0;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Apply global font */
+html {
+  @apply font-sans;
 }

@@ -4,7 +4,7 @@
       
       <h1 class="text-2xl font-bold">Glass Fit</h1>
 
-      <ul class="hidden gap-10 md:gap-4 md:flex flex-row  items-center">
+      <ul class="hidden gap-10 md:gap-4 lg:gap-[50px]  md:flex flex-row  items-center">
         <li v-for="item in navbar_options" :key="item.name" class="cursor-pointer">
           <NuxtLink :to="item.path" class="text-black text-base font-normal hover:text-[#9C71FC]">
             {{ item.name }}
@@ -12,10 +12,19 @@
         </li>
       </ul>
 
-      <div class="flex flex-row gap-8 md:gap-10 items-center">
-        <button><img src="/icons/Group.png" class="size-6" alt="Icon 1" /></button>
-        <button><img src="/icons/Group-1.png" class="h-6 w-[18px]" alt="Icon 2" /></button>
-        <button><img src="/icons/Group-2.png" class="size-6" alt="Icon 3" /></button>
+      <div class="flex flex-row gap-[0.5px] md:gap-1 lg:gap-4 items-center">
+
+        <base-button theme="link" type="primary" @click="">
+        <img src="/icons/Group.png" class="size-6" alt="Icon 1" />
+          </base-button>
+        <base-button theme="link" type="primary" @click="">
+        <img src="/icons/Group-1.png" class="h-6 w-[18px]" alt="Icon 2" />
+          </base-button>
+        <base-button theme="link" type="primary" @click="">
+        <img src="/icons/Group-2.png" class="size-6" alt="Icon 3" />
+          </base-button>
+        <!-- <button><img src="/icons/Group-1.png" class="h-6 w-[18px]" alt="Icon 2" /></button>
+        <button><img src="/icons/Group-2.png" class="size-6" alt="Icon 3" /></button> -->
         
         <button @click="isOpen = !isOpen" class="md:hidden text-black focus:outline-none">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"

@@ -10,7 +10,7 @@
             </h1>
           </div>
   
-          <div class="flex flex-col sm:flex-row items-center gap-4">
+          <div class="flex flex-col sm:flex-row items-center gap-4 mt-[15px]">
             <input
               type="text"
               placeholder="Email address"
