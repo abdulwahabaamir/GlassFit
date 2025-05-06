@@ -55,13 +55,13 @@
 
 
     <div>
-      <div class="relative bg-cover bg-top min-h-screen w-full "
+      <div class="relative bg-cover bg-top h-[75vh] sm:h-[700px] w-full "
         style="background-image: url('/icons/Background.png');">
 
         <div class="absolute top-[25%] left-[8%] flex gap-4 sm:gap-6 ">
-          <div class="w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-[#D9D9D9]"></div>
-          <div class="w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-[#D9D9D9]"></div>
-          <div class="w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-[#D9D9D9]"></div>
+          <div class="w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-[#FFFFFF]"></div>
+          <div class="w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-[#FFFFFF]"></div>
+          <div class="w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-[#FFFFFF]"></div>
         </div>
 
         <div class="absolute top-[40%] left-[8%] w-[90%] max-w-[700px] mt-[20px]">

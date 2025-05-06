@@ -47,7 +47,7 @@
   <script setup>
   const footer_options = ref([
     { name: "Secure Checkout", icon: "/icons/Frame.png", path: "/" },
-    { name: "Responsible Shipping", icon: "/icons/Frame-2.png", path: "/" },
+    { name: "Responsible Shipping", icon: "/icons/Frame-2.png", path: "/shipping" },
     { name: "Pick up in Store", icon: "/icons/Frame-1.png", path: "/" },
     { name: "Store Appointments", icon: "/icons/Frame-3.png", path: "/" }
   ]);

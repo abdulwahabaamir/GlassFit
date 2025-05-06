@@ -22,57 +22,37 @@
           </base-button>
         </div>
       </div>
-       
+
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-[50px]">
-        <base-card
-      image="/icons/g1.png"
-      title="Oakley 009417 Holbrook XL"
-      brand="COSTA"
-      :price="224.00"
-    />
-        <base-card
-      image="/icons/g4.png"
-      title="Oakley 009417 Holbrook XL"
-      brand="COSTA"
-      :price="224.00"
-    />
-        <base-card
-      image="/icons/g3.png"
-      title="Oakley 009417 Holbrook XL"
-      brand="COSTA"
-      :price="224.00"
-    />
-        <base-card
-      image="/icons/g22.png"
-      title="Oakley 009417 Holbrook XL"
-      brand="COSTA"
-      :price="224.00"
-    />
-        <base-card
-      image="/icons/g5.png"
-      title="Oakley 009417 Holbrook XL"
-      brand="COSTA"
-      :price="224.00"
-    />
-        <base-card
-      image="/icons/g2.png"
-      title="Oakley 009417 Holbrook XL"
-      brand="COSTA"
-      :price="224.00"
-    />
+        <base-card :images="[
+          '/icons/g1.png',
+          '/icons/g5.png'
+        ]" title="Oakley 009417 Holbrook XL" brand="COSTA" :price="224" />
+        <base-card :images="[
+          '/icons/g4.png',
+          '/icons/g3.png'
+        ]" title="Oakley 009417 Holbrook XL" brand="COSTA" :price="224.00" />
+        <base-card :images="[
+          '/icons/g3.png'
+        ]" title="Oakley 009417 Holbrook XL" brand="COSTA" :price="224.00" />
+        <base-card :images="[
+          '/icons/g22.png'
+        ]" title="Oakley 009417 Holbrook XL" brand="COSTA" :price="224.00" />
+        <base-card :images="[
+          '/icons/g5.png'
+        ]" title="Oakley 009417 Holbrook XL" brand="COSTA" :price="224.00" />
+        <base-card :images="[
+          '/icons/g2.png',
+        ]" title="Oakley 009417 Holbrook XL" brand="COSTA" :price="224.00" />
       </div>
 
       <div class="flex  flex-row justify-center ">
         <base-button theme="ghost" type="primary" @click="" class="flex flex-row items-center gap-2 w-[136px]">
-        View More
+          View More
         </base-button>
       </div>
 
     </div>
   </div>
 </template>
-
-
-
-
