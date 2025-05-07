@@ -92,19 +92,13 @@ const buildValidationSchema = (rules) => {
   const rulesArray = rules.split('|');
 
   rulesArray.forEach((rule) => {
-    const [name, param] = rule.split(':');
-    switch (name) {
+    const [ruleName, param] = rule.split(':');
+    switch (ruleName.toLowerCase()) {
       case 'required':
         schema = schema.required(`${props.label || props.name} is required`);
         break;
       case 'email':
         schema = schema.email('Enter a valid email');
-        break;
-      case 'min':
-        schema = schema.min(+param, `Min ${param} characters`);
-        break;
-      case 'max':
-        schema = schema.max(+param, `Max ${param} characters`);
         break;
       case 'password':
         schema = schema
@@ -113,14 +107,32 @@ const buildValidationSchema = (rules) => {
           .matches(/\d/, 'At least one number')
           .matches(/[!@#$%^&*(),.?":{}|<>]/, 'At least one special character');
         break;
+        case "confirm-password":
+  schema = schema.test(
+    "passwords-match",
+    "Passwords do not match",
+    function (value) {
+      // Get the password parameter from the rule (everything after confirm-password:)
+      const [ruleName, password] = props.rules.split(':');
+      return value === password;
+    }
+  );
+  break;
+      default:
+        break;
     }
   });
 
   return schema;
 };
 
-const schema = buildValidationSchema(props.rules);
-const { value, errorMessage, setErrors } = useField(props.name, schema);
+let validator = buildValidationSchema(props.rules);
+let { value, errorMessage, setErrors } = useField(props.name, validator, {
+  // Pass the current password value as context
+  context: {
+    password: props.modelValue // This won't work as is, we need to modify further
+  }
+});
 
 // Classes
 const computedInputClasses = computed(() => {

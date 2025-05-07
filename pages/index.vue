@@ -1,9 +1,8 @@
 <template>
   <div>
-    <div class="relative w-screen h-screen bg-cover bg-top" style="background-image: url('/icons/image.png');">
+    <div class="relative bg-cover bg-top min-h-screen w-full" style="background-image: url('/icons/image.png');">
 
       <div class="absolute top-[40%] left-6 md:left-20 flex flex-col gap-10 md:gap-20 max-w-[90%] md:max-w-xl">
-
         <div class="text-black font-bold text-3xl md:text-5xl lg:text-6xl ">
           <h1 class="mb-[10px]">Changing the game</h1>
           <span>with Meta AI</span>

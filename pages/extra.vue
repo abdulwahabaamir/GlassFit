@@ -1,38 +1,48 @@
 <template></template>
-<!-- <template>
+ <!-- <template>
   <div class="relative pt-[200px] pl-[200px]">
-    <button @click="toggleModal">Toggle Modal</button>
+    <BaseButton label="Open Modal" theme="default_black" type="primary" @click="openModal" />
+    
+    <BaseModal
+  :visible="isModalVisible"
+  :triggerPosition="triggerPosition"
+  :offsetX="-20"
+  :offsetY="10"
+  title="My Modal"
+  width="400px"
+  height="200px"
+  @close="isModalVisible = false"
+>
+      <p>This is the content of the modal.</p>
+    </BaseModal>
 
-    <base-modal
-      :visible="isOpen"
-      :width="'300px'"
-      :height="'200px'"
-      :triggerPosition="triggerPosition"
-      title="My Modal"
-      @close="isOpen = false"
-    >
-      <div>This is modal content!</div>
-  </base-modal>
+  
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, nextTick } from 'vue'
 
-const isOpen = ref(false)
+
+const isModalVisible = ref(false)
 const triggerPosition = ref({ top: 0, left: 0, height: 0 })
 
-const toggleModal = (event) => {
-  const rect = event.target.getBoundingClientRect()
+const openModal = async (event) => {
+  const buttonRect = event.target.getBoundingClientRect()
   triggerPosition.value = {
-    top: rect.top + window.scrollY,
-    left: rect.left + window.scrollX,
-    height: rect.height,
+    top: buttonRect.top + window.scrollY,
+    left: buttonRect.left + window.scrollX,
+    height: buttonRect.height
   }
-  isOpen.value = !isOpen.value
-}
-</script>
 
+  await nextTick()
+  isModalVisible.value = true
+}
+
+</script> -->
+
+
+<!--
 <template>
 
 

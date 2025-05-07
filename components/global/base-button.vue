@@ -59,10 +59,11 @@
     },
   });
   
-  const handleClick = () => {
-    if (props.disabled || props.loading) return;
-    emit("click");
-  };
+const handleClick = (event) => {
+  if (props.disabled || props.loading) return;
+  emit("click", event); // emit the native event
+};
+
   
   const buttonClasses = computed(() => {
     const themes = {
