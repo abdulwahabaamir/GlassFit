@@ -22,30 +22,17 @@
           </base-button>
         </div>
       </div>
-
-
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-[50px]">
-        <base-card :images="[
-          '/icons/g1.png',
-          '/icons/g5.png'
-        ]" title="Oakley 009417 Holbrook XL" brand="COSTA" :price="224" />
-        <base-card :images="[
-          '/icons/g4.png',
-          '/icons/g3.png'
-        ]" title="Oakley 009417 Holbrook XL" brand="COSTA" :price="224.00" />
-        <base-card :images="[
-          '/icons/g3.png'
-        ]" title="Oakley 009417 Holbrook XL" brand="COSTA" :price="224.00" />
-        <base-card :images="[
-          '/icons/g22.png'
-        ]" title="Oakley 009417 Holbrook XL" brand="COSTA" :price="224.00" />
-        <base-card :images="[
-          '/icons/g5.png'
-        ]" title="Oakley 009417 Holbrook XL" brand="COSTA" :price="224.00" />
-        <base-card :images="[
-          '/icons/g2.png',
-        ]" title="Oakley 009417 Holbrook XL" brand="COSTA" :price="224.00" />
-      </div>
+    <base-card
+      v-for="(card, index) in cards"
+      :key="index"
+      :images="card.images"
+      :title="card.title"
+      :brand="card.brand"
+      :price="card.price"
+      :to="card.to"
+    />
+  </div>
 
       <div class="flex  flex-row justify-center ">
         <base-button theme="ghost" type="primary" @click="" class="flex flex-row items-center gap-2 w-[136px]">
@@ -56,3 +43,50 @@
     </div>
   </div>
 </template>
+
+<script setup>
+const cards = [
+  {
+    images: ['/icons/g1.png', '/icons/g5.png'],
+    title: "Oakley 009417 Holbrook XL",
+    brand: "COSTA",
+    price: 224,
+    to: "/glassesDetail"
+  },
+  {
+    images: ['/icons/g4.png', '/icons/g3.png'],
+    title: "Oakley 009417 Holbrook XL",
+    brand: "COSTA",
+    price: 224.00,
+    to: "/"
+  },
+  {
+    images: ['/icons/g3.png'],
+    title: "Oakley 009417 Holbrook XL",
+    brand: "COSTA",
+    price: 224.00,
+    to: "/"
+  },
+  {
+    images: ['/icons/g22.png'],
+    title: "Oakley 009417 Holbrook XL",
+    brand: "COSTA",
+    price: 224.00,
+    to: "/"
+  },
+  {
+    images: ['/icons/g5.png'],
+    title: "Oakley 009417 Holbrook XL",
+    brand: "COSTA",
+    price: 224.00,
+    to: "/"
+  },
+  {
+    images: ['/icons/g2.png'],
+    title: "Oakley 009417 Holbrook XL",
+    brand: "COSTA",
+    price: 224.00,
+    to: "/"
+  }
+];
+</script>

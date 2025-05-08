@@ -1,18 +1,26 @@
 <template>
   <div class="flex flex-col items-center w-full">
-  
     <div
       class="relative overflow-hidden flex flex-col items-center justify-between w-full h-[400px] bg-gray-100"
     >
-      <button class="absolute top-6 right-6 z-10">
-        <img src="/icons/heart.png" alt="heart icon" />
+    <button 
+        class="absolute top-6 right-6 z-10 w-[20px] h-[20px]"
+        @click="toggleFavorite"
+      >
+        <img 
+          :src="isFavorite ? '/icons/heart_clicked.png' : '/icons/heart.png'" 
+          :alt="isFavorite ? 'favorited' : 'not favorited'" 
+          class="" 
+        />
       </button>
 
-      <img
-        :src="images[currentIndex]"
-        alt="product"
-        class="object-contain w-full h-[307.5px]"
-      />
+      <NuxtLink :to="to" class="cursor-pointer my-12 w-[75%] h-[307.5px]">
+        <img
+          :src="images[currentIndex]"
+          alt="product"
+          class=""
+        />
+      </NuxtLink>
 
       <div
         v-if="brand"
@@ -36,9 +44,11 @@
       ></button>
     </div>
 
-    <h3 class="mt-4 text-center text-xl font-semibold">
-      {{ title }}
-    </h3>
+    <NuxtLink :to="to">
+        <h3 class="mt-4 text-center text-xl font-semibold">
+          {{ title }}
+        </h3>
+    </NuxtLink>
 
     <p class="mt-1 text-center text-gray-700 text-base font-normal">
       ${{ price.toFixed(2) }}
@@ -57,8 +67,18 @@ const props = defineProps({
   title: String,
   brand: String,
   price: Number,
+  to: {
+    type: String,
+    required: true
+  }
 });
 
-
 const currentIndex = ref(0)
+const isFavorite = ref(false)
+
+const toggleFavorite = () => {
+  isFavorite.value = !isFavorite.value
+  // You could also emit an event here to notify the parent component
+  // emit('favorite-toggle', isFavorite.value)
+}
 </script>

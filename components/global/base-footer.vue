@@ -27,12 +27,12 @@
         <div>
           <ul class="flex flex-col sm:flex-row justify-center md:justify-evenly gap-6 md:gap-12 pt-6">
             <li v-for="item in footer_options" :key="item.name">
-              <NuxtLink :to="item.path" class="flex flex-col items-center cursor-pointer">
+              <div class="flex flex-col items-center ">
                 <img :src="item.icon" class="w-6 h-6 mb-2" />
-                <span class="text-base font-semibold hover:text-[#9C71FC]">
+                <span class="text-base font-semibold ">
                   {{ item.name }}
                 </span>
-              </NuxtLink>
+              </div>
             </li>
           </ul>
         </div>
@@ -46,10 +46,10 @@
   
   <script setup>
   const footer_options = ref([
-    { name: "Secure Checkout", icon: "/icons/Frame.png", path: "/" },
-    { name: "Responsible Shipping", icon: "/icons/Frame-2.png", path: "/shipping" },
-    { name: "Pick up in Store", icon: "/icons/Frame-1.png", path: "/" },
-    { name: "Store Appointments", icon: "/icons/Frame-3.png", path: "/" }
+    { name: "Secure Checkout", icon: "/icons/Frame.png" },
+    { name: "Responsible Shipping", icon: "/icons/Frame-2.png" },
+    { name: "Pick up in Store", icon: "/icons/Frame-1.png" },
+    { name: "Store Appointments", icon: "/icons/Frame-3.png" }
   ]);
   </script>
   

@@ -13,9 +13,13 @@
 
 
         <div class="flex flex-col sm:flex-row gap-4">
-          <base-button theme="default_white" type="primary" @click="">
-            Shop the Collection
-          </base-button>
+          <base-button 
+  theme="default_white" 
+  type="primary"
+  @click="$router.push('/glasses')"
+>
+  Shop the Collection
+</base-button>
           <button
             class="text-black text-sm md:text-base font-medium px-6 py-3 bg-white/10 border border-white hover:bg-gray-200 ">
             Discover More
