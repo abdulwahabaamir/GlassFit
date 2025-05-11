@@ -3,7 +3,7 @@
         <div class=" w-full h-[40px] flex flex-row  bg-[#F5F5F5] items-center justify-center ">
             <span class="font-semibold text-base">50% off Lens Upgrades (Code: Lense50)</span>
         </div>
-        <div class="px-10 md:px-20 flex flex flex-col md:flex-row mt-10 gap-6">
+        <div class="px-8 sm:px-10 lg:px-20 flex flex flex-col md:flex-row mt-10 gap-6">
 
             <div class="md:w-[50%]">
                 <div class="bg-[#F5F5F5] h-[350px] md:h-[400px] flex items-center justify-center">
@@ -109,7 +109,7 @@
 
             <!-- second div start -->
             <div class="md:w-[50%] md:ml-8 flex flex-col gap-2">
-                <span class="text-lg sm:text-2xl md:text-4xl font-semibold">Oakley 009417 Holbrook XL</span>
+                <span class="text-lg sm:text-2xl lg:text-4xl font-semibold">Oakley 009417 Holbrook XL</span>
                 <StarRating :modelValue="4.7" />
                 <div class="flex flex-row  items-center gap-4">
                     <span class="font-semibold text-2xl ">$224</span>
@@ -122,29 +122,38 @@
                 <span class="text-2xl font-semibold mt-6 mb-2">Choose frame color</span>
                 <div class="flex flex-col sm:flex-row gap-2 mb-4">
                     <div v-for="(image, index) in galleryImages" :key="index" @click="selectImage(index)"
-                        class="cursor-pointer size-[82px] "
+                        class="cursor-pointer sm:size-[82px] size-[40%] "
                         :class="{ 'border border-[#000000]': selectedImage === index }">
-                        <img :src="image.src" :alt="image.alt" class="size-[80px] object-cover">
+                        <img :src="image.src" :alt="image.alt" class=" size-full object-cover">
                     </div>
                 </div>
-                <div class="flex flex-row gap-2 items-center">
-                    <span class="text-base font-normal">Pay over time with <b>Klarna, PayPal</b> or <b>Affirm</b></span>
-                    <img src="/icons/questionmark.png" class="size-[16px]">
-                </div>
+
+                <span class="text-base font-normal flex flex-wrap items-center gap-1">
+                    Pay over time with
+                    <b class="font-semibold mx-1">Klarna</b>,
+                    <b class="font-semibold mx-1">PayPal</b> or
+                    <b class="font-semibold mx-1">Affirm</b>
+                    <img src="/icons/questionmark.png" alt="Info" class="w-4 h-4 ml-1 inline-block" />
+                </span>
+
                 <div>
                     <div class="flex flex-row gap-2 items-center">
                         <img src="/icons/blacktick.png" class="h-[7.5px] w-[11px]">
                         <span class="text-base font-normal">Prescription eligible</span>
                     </div>
-                    <div class="flex flex-row gap-2 items-center">
-                        <img src="/icons/blacktick.png" class="h-[7.5px] w-[11px]">
-                        <span class="text-base font-normal">Free shipping and returns</span>
-                        <img src="/icons/questionmark.png" class="size-[16px]">
+                    <div class="flex flex-row gap-2 items-start"> <!-- Changed to items-start -->
+                        <div class="flex gap-2 items-center flex-shrink-0"> <!-- Wrapped tick and text -->
+                            <img src="/icons/blacktick.png" class="h-[7.5px] w-[11px]">
+                            <span class="text-base font-normal">Free shipping and returns</span>
+                        </div>
+                        <img src="/icons/questionmark.png" class="size-[16px] mt-[2px]"> <!-- Added small margin-top -->
                     </div>
-                    <div class="flex flex-row gap-2 items-center">
-                        <img src="/icons/blacktick.png" class="h-[7.5px] w-[11px]">
-                        <span class="text-base font-normal">100% money back guaranteed</span>
-                        <img src="/icons/questionmark.png" class="size-[16px]">
+                    <div class="flex flex-row gap-2 items-start"> <!-- Changed to items-start -->
+                        <div class="flex gap-2 items-center flex-shrink-0"> <!-- Wrapped tick and text -->
+                            <img src="/icons/blacktick.png" class="h-[7.5px] w-[11px]">
+                            <span class="text-base font-normal">100% money back guaranteed</span>
+                        </div>
+                        <img src="/icons/questionmark.png" class="size-[16px] mt-[2px]"> <!-- Added small margin-top -->
                     </div>
                 </div>
                 <div class="flex flex-row gap-10 items-center my-6">
@@ -161,7 +170,7 @@
                         ophthalmologist.
                     </h1>
                 </div>
-                <base-button theme="default_black" type="primary" @click="">
+                <base-button theme="default_black" type="primary" @click="$router.push('/review')">
                     Add to Cart
                 </base-button>
                 <base-button theme="ghost" type="primary" @click="">
@@ -169,58 +178,65 @@
                 </base-button>
                 <div class="mt-10">
                     <span class="text-2xl font-semibold">Vision information</span>
-                    <div class="flex flex-row items-center gap-20 pt-4">
-                        <div class="flex items-center ">
+                    <div class="flex flex-row items-center justify-between pt-4">
+                        <div class="flex items-center gap-1 sm:gap-2">
                             <input checked id="default-radio-1" type="radio" name="default-radio" class="size-[18px]" />
 
-                            <label for="default-radio-1" class="ms-2 text-base font-normal ">Single vision</label>
+                            <label for="default-radio-1" class=" text-sm sm:text-base font-normal ">Single
+                                vision</label>
                         </div>
-                        <div class="flex items-center">
+                        <div class="flex items-center gap-1 sm:gap-2">
                             <input id="default-radio-2" type="radio" value="" name="default-radio" class="size-[18px] ">
-                            <label for="default-radio-2" class="ms-2 text-base font-normal ">Progressive vision</label>
+                            <label for="default-radio-2" class=" text-sm sm:text-base font-normal ">Progressive
+                                vision</label>
                         </div>
                     </div>
                 </div>
 
                 <div class="flex flex-col  gap-2 mt-8">
-                    <span class="text-2xl font-semibold">Enter your prescription</span>
-                    <span class="text-base font-normal text-[#818A8F]">Add you prescription values, we’ll show you the
+                    <span class="text-xl sm:text-2xl font-semibold">Enter your prescription</span>
+                    <span class="text-base font-normal text-[#818A8F] text-justify">Add you prescription values, we’ll
+                        show you the
                         perfect lens for your vision needs.</span>
-                    <div class="flex items-center gap-2"><span class="text-lg font-semibold">How to read your
-                            prescription</span><img src="/icons/i.png" class="size-[16px]"></div>
+
+                    <div class="flex items-center gap-1  sm:gap-2"><span class="text-base sm:text-lg font-semibold">How
+                            to read your
+                            prescription</span><img src="/icons/i.png" class="size-4"></div>
                     <div class="flex items-center gap-2">
-                        <input id="default-checkbox-2" type="checkbox" value="" class="size-6 ">
-                        <span class="text-base font-normal ">Same prescription for both eyes</span>
+                        <input id="default-checkbox-2" type="checkbox" value="" class="size-4 sm:size-6 ">
+                        <span class="text-sm sm:text-base font-normal ">Same prescription for both eyes</span>
                     </div>
                 </div>
 
                 <div class="my-4">
                     <table class="min-w-full">
                         <thead>
-                            <tr>
+                            <tr class="">
                                 <th class="border-2 border-[#E8EBED] "></th>
                                 <th
-                                    class="border-t-2 border-l-2 border-[#E8EBED] bg-[#F1F3F4] p-1 sm:p-2 text-left text-sm sm:text-base font-normal">
+                                    class="border-t-2 border-l-2 border-[#E8EBED] bg-[#F1F3F4] p-1 sm:p-2 text-left text-xs sm:text-base font-normal">
                                     Sphere (SPH)</th>
                                 <th
-                                    class="border-t-2 border-[#E8EBED] bg-[#F1F3F4] p-1 sm:p-2 text-left text-sm sm:text-base font-normal">
+                                    class="border-t-2 border-[#E8EBED] bg-[#F1F3F4] p-1 sm:p-2 text-left text-xs sm:text-base font-normal">
                                     Cylinder (CYL)</th>
                                 <th
-                                    class="border-t-2 border-r-2 border-[#E8EBED] bg-[#F1F3F4] p-1 sm:p-2 text-left text-sm sm:text-base font-normal">
+                                    class="border-t-2 border-r-2 border-[#E8EBED] bg-[#F1F3F4] p-1 sm:p-2 text-left text-xs sm:text-base font-normal">
                                     Axis</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="border-2 border-[#E8EBED] p-1 sm:p-2 font-semibold text-sm sm:text-base ">OD (Right eye)</td>
+                                <td class="border-2 border-[#E8EBED] p-1 sm:p-2 font-semibold text-xs sm:text-base ">OD
+                                    (Right eye)</td>
 
                                 <!-- SPH Dropdown Right -->
                                 <td class="border-2 border-[#E8EBED] p-1 sm:p-2 relative">
                                     <div class="relative">
                                         <button @click.stop="toggleDropdown('sphRight')"
-                                            class="w-full text-left flex items-center justify-between px-1 sm:px-3 sm:py-1 ">
+                                            class="w-full text-left flex items-center justify-between px-1 sm:px-3 sm:py-1 text-sm sm:text-base font-normal">
                                             {{ selected.sphRight || '0.00' }}
-                                            <img src="/icons/dropdown.png" alt="dropdown" class="w-[19px] h-[10px]">
+                                            <img src="/icons/dropdown2.png" alt="dropdown"
+                                                class="w-[12px] sm:w-[19px] h-[6px] sm:h-[9px]">
                                         </button>
                                         <div v-if="activeDropdown === 'sphRight'"
                                             class="absolute left-0 mt-1 w-full bg-white shadow-lg  z-10">
@@ -237,9 +253,10 @@
                                 <td class="border-2 border-[#E8EBED] p-1 sm:p-2 relative">
                                     <div class="relative">
                                         <button @click.stop="toggleDropdown('cylRight')"
-                                            class="w-full text-left flex items-center justify-between px-1 sm:px-3 sm:py-1 ">
+                                            class="w-full text-left flex items-center justify-between px-1 sm:px-3 sm:py-1 text-sm sm:text-base font-normal ">
                                             {{ selected.cylRight || '0.00' }}
-                                            <img src="/icons/dropdown.png" alt="dropdown" class="w-[19px] h-[10px]">
+                                            <img src="/icons/dropdown2.png" alt="dropdown"
+                                                class="w-[12px] sm:w-[19px] h-[6px] sm:h-[9px]">
                                         </button>
                                         <div v-if="activeDropdown === 'cylRight'"
                                             class="absolute left-0 mt-1 w-full bg-white shadow-lg  z-10">
@@ -252,19 +269,21 @@
                                     </div>
                                 </td>
 
-                                <td class="border-2 border-[#E8EBED] p-1 sm:p-2 text-sm sm:text-base">None</td>
+                                <td class="border-2 border-[#E8EBED] p-1 sm:p-2 text-xs sm:text-base">None</td>
                             </tr>
 
                             <tr>
-                                <td class="border-2 border-[#E8EBED] p-1 sm:p-2 font-semibold text-sm sm:text-base">OS (Left eye)</td>
+                                <td class="border-2 border-[#E8EBED] p-1 sm:p-2 font-semibold text-xs sm:text-base">OS
+                                    (Left eye)</td>
 
                                 <!-- SPH Dropdown Left -->
                                 <td class="border-2 border-[#E8EBED] p-1 sm:p-2 relative">
                                     <div class="relative">
                                         <button @click.stop="toggleDropdown('sphLeft')"
-                                            class="w-full text-left flex items-center justify-between px-1 sm:px-3 sm:py-1 ">
+                                            class="w-full text-left flex items-center justify-between px-1 sm:px-3 sm:py-1 text-sm sm:text-base font-normal">
                                             {{ selected.sphLeft || '0.00' }}
-                                            <img src="/icons/dropdown.png" alt="dropdown" class="w-[19px] h-[10px]">
+                                            <img src="/icons/dropdown2.png" alt="dropdown"
+                                                class="w-[12px] sm:w-[19px] h-[6px] sm:h-[9px]">
                                         </button>
                                         <div v-if="activeDropdown === 'sphLeft'"
                                             class="absolute left-0 mt-1 w-full bg-white shadow-lg  z-10">
@@ -281,9 +300,10 @@
                                 <td class="border-2 border-[#E8EBED] p-1 sm:p-2 relative">
                                     <div class="relative">
                                         <button @click.stop="toggleDropdown('cylLeft')"
-                                            class="w-full text-left flex items-center justify-between px-1 sm:px-3 sm:py-1 ">
+                                            class="w-full text-left flex items-center justify-between px-1 sm:px-3 sm:py-1 text-sm sm:text-base font-normal">
                                             {{ selected.cylLeft || '0.00' }}
-                                            <img src="/icons/dropdown.png" alt="dropdown" class="w-[19px] h-[10px]">
+                                            <img src="/icons/dropdown2.png" alt="dropdown"
+                                                class="w-[12px] sm:w-[19px] h-[6px] sm:h-[9px]">
                                         </button>
                                         <div v-if="activeDropdown === 'cylLeft'"
                                             class="absolute left-0 mt-1 w-full bg-white shadow-lg  z-10">
@@ -296,23 +316,25 @@
                                     </div>
                                 </td>
 
-                                <td class="border-2 border-[#E8EBED] p-1 sm:p-2 text-sm sm:text-base">None</td>
+                                <td class="border-2 border-[#E8EBED] p-1 sm:p-2 text-xs sm:text-base">None</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
 
-                <div class="flex items-center gap-2"><span class="text-xs sm:text-lg font-semibold">How to measure your pupillary
+                <div class="flex items-center gap-2"><span class="text-xs sm:text-lg font-semibold">How to measure your
+                        pupillary
                         distance?</span><img src="/icons/i.png" class="size-[12px] sm:size-[16px]"></div>
 
                 <div class="w-full max-w-md border border-[#E8EBED] rounded relative">
-                    <div class="grid grid-cols-2 items-center px-1 sm:px-4 py-2">
-                        <div class="font-semibold text-sm sm:text-base">PD (Pupillary distance)</div>
+                    <div class="grid grid-cols-2 items-center px-2 sm:px-4 py-2">
+                        <div class="font-semibold text-xs sm:text-base">PD (Pupillary distance)</div>
                         <!-- Dropdown trigger + menu -->
                         <div class="relative flex justify-between items-center border-l border-[#E8EBED] pl-4 cursor-pointer  "
                             @click="toggleDropdown_2('pd_2')">
-                            <span class="text-base font-normal">{{ selected_2.pd_2 || '63' }}</span>
-                            <img src="/icons/dropdown.png" alt="dropdown" class="w-[19px] h-[10px]">
+                            <span class="text-xs sm:text-base font-normal">{{ selected_2.pd_2 || '63' }}</span>
+                            <img src="/icons/dropdown.png" alt="dropdown"
+                                class="w-[12px] sm:w-[19px] h-[6px] sm:h-[9px]">
 
                             <!-- Dropdown menu -->
                             <div v-if="activeDropdown_2 === 'pd_2'"
@@ -337,26 +359,28 @@
 
 
                 <div>
-                    <span class="text-2xl font-semibold">Choose your vision need</span>
+                    <span class="text-xl sm:text-2xl font-semibold">Choose your vision need</span>
 
                     <div v-for="(vision, index) in visionOptions" :key="index" @click="selectVision(index)"
-                        selectedVision class="flex flex-col sm:flex gap-6 p-6 mt-4 border  items-center cursor-pointer"
+                        selectedVision
+                        class="flex flex-col sm:flex-row  gap-6 p-6 md:px-2 lg:p-6 mt-4 border  sm:items-center cursor-pointer"
                         :class="{
                             'border-[#000000] ': selectedVision === index,
                             'border-[#D9D9D9]': selectedVision !== index
                         }">
-                        <img :src="vision.image" :alt="vision.type">
+                        <img :src="vision.image" :alt="vision.type"
+                            class="w-[115px] h-[91px] md:w-[90px] md:h-[70px] lg:w-[115px] lg:h-[91px]">
                         <div class="flex flex-col">
                             <span class="text-xl font-semibold">{{ vision.type }}</span>
-                            <span class="text-base font-normal">{{ vision.description }}</span>
+                            <span class="text-base font-normal text-justify">{{ vision.description }}</span>
                         </div>
                     </div>
                 </div>
 
 
-                <div class="mt-8 flex flex-col gap-4">
+                <div class="mt-8 flex flex-col gap-4 ">
                     <span class="text-base sm:text-lg md:text-2xl font-semibold">Choose your lens color</span>
-                    <div class="flex flex-col sm:flex-row gap-6">
+                    <div class="flex flex-col sm:flex-row gap-6 md:gap-2  lg:gap-6">
                         <div v-for="(lens, index) in lensOptions" :key="index" @click="selectLens(index)"
                             class="w-[164px] h-[213px] flex flex-col items-center justify-center gap-2 cursor-pointer border"
                             :class="{
@@ -377,6 +401,8 @@
     </div>
 </template>
 <script setup>
+
+
 const activeDropdown = ref(null);
 
 const selected = reactive({

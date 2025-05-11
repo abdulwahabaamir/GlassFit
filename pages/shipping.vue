@@ -1,7 +1,7 @@
 <template>
-  <div class="bg-white  flex justify-center px-8">
-    <div class="pt-40 pb-20 w-full max-w-4xl flex flex-col gap-6">
-      <h1 class="font-semibold text-3xl sm:text-4xl text-black mb-2">
+  <div class="bg-white w-full  flex justify-center">
+    <div class="pt-40 pb-20 w-[80%] sm:w-[65%] max-w-4xl flex flex-col gap-6">
+      <h1 class="font-semibold text-2xl sm:text-3xl sm:text-4xl text-black mb-2">
         Shipping Information
       </h1>
 
@@ -21,7 +21,7 @@
         </option>
       </select>
 
-      <base-button theme="default_black" type="primary" @click="" class="w-[180px]">
+      <base-button theme="default_black" type="primary" @click="$router.push('/bag')" class="w-[180px]">
         Continue
       </base-button>
     </div>
