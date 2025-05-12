@@ -3,19 +3,14 @@
     <div
       v-if="visible"
       ref="modal"
-      class="fixed z-[1000] bg-white border rounded shadow-lg p-8 w-full max-w-[70%] md:max-w-[400px] max-h-screen overflow-auto "
+      class="fixed z-[1000] bg-white border rounded shadow-lg p-4 w-full max-w-[70%] md:max-w-[400px] max-h-screen overflow-auto "
       :style="computedStyle"
     >
-      <div class="flex justify-between items-center pb-2 mb-2">
-        <h2 class="text-4xl font-semibold">{{ title }}</h2>
-        <button
-          @click="$emit('close')"
-          class="text-gray-500 hover:text-black transition"
-        >
-          ✕
-        </button>
+      <div class="flex justify-between items-center pb-2 mb-2 border-b">
+        <h2 class="text-lg font-semibold">{{ title }}</h2>
+        <button @click="$emit('close')" class="text-gray-500 hover:text-black">✕</button>
       </div>
-      <div class="flex flex-col gap-6">
+      <div class="flex flex-col gap-4">
         <slot />
       </div>
     </div>
@@ -23,7 +18,7 @@
 </template>
 
 <script setup>
-import { ref, watch, nextTick } from 'vue'
+import { ref, watch, nextTick, onMounted, onUnmounted } from 'vue'
 
 const props = defineProps({
   visible: Boolean,
@@ -33,7 +28,7 @@ const props = defineProps({
     default: () => ({ top: 0, left: 0, height: 0, width: 0 }),
   },
   offsetX: { type: Number, default: 0 },
-  offsetY: { type: Number, default: 0 },
+  offsetY: { type: Number, default: 4 },
 })
 
 const modal = ref(null)
@@ -43,8 +38,11 @@ watch(
   () => props.visible,
   async (isVisible) => {
     if (isVisible) {
+      document.body.classList.add('overflow-hidden') // ✅ prevent scrolling
       await nextTick()
       positionModal()
+    } else {
+      document.body.classList.remove('overflow-hidden') // ✅ restore scroll
     }
   }
 )
@@ -61,9 +59,12 @@ function positionModal() {
   let topPos = top + height + props.offsetY
   let leftPos = left + props.offsetX
 
-  if (leftPos + modalRect.width > windowWidth) {
-    leftPos = windowWidth - modalRect.width - 10
+  const rightMargin = 50 // pixels from the right edge
+
+  if (leftPos + modalRect.width > windowWidth - rightMargin) {
+    leftPos = windowWidth - modalRect.width - rightMargin
   }
+
   if (topPos + modalRect.height > windowHeight) {
     topPos = top - modalRect.height - 10
   }
@@ -74,4 +75,15 @@ function positionModal() {
     left: `${leftPos}px`,
   }
 }
+
+
+onMounted(() => {
+  window.addEventListener('resize', positionModal)
+  window.addEventListener('scroll', positionModal)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', positionModal)
+  window.removeEventListener('scroll', positionModal)
+})
 </script>

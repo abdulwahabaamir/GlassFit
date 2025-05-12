@@ -1,32 +1,34 @@
 <template>
     <div class="bg-white py-[90px] ">
         <div class=" w-full h-[40px] flex flex-row  bg-[#F5F5F5] items-center justify-center ">
-            <span class="font-semibold text-base">50% off Lens Upgrades (Code: Lense50)</span>
+            <span class="font-semibold text-xs sm:text-base">50% off Lens Upgrades (Code: Lense50)</span>
         </div>
-        <div class="px-8 sm:px-10 lg:px-20 flex flex flex-col md:flex-row mt-10 gap-6">
+        <div class="px-8 sm:px-10 md:px-8 lg:px-20 flex flex flex-col md:flex-row mt-10 gap-6 md:gap-2 lg:gap-6">
 
             <div class="md:w-[50%]">
-                <div class="bg-[#F5F5F5] h-[350px] md:h-[400px] flex items-center justify-center">
-                    <img src="/icons/glass_detailpage.png" alt="glasses image"
-                        class="max-h-full max-w-full object-contain">
+                <!-- Main Image -->
+                <div class="bg-[#F5F5F5] h-[200px] sm:h-[250px] md:h-[400px] flex items-center justify-center">
+                    <img v-if="activeImages.length" :src="activeImages[0]" alt="Main glasses image"
+                        class="max-h-full max-w-full object-contain" />
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 mt-[5px]">
-                    <img src="/icons/d1.png" alt="glasses image" class="w-full h-full object-cover">
-                    <img src="/icons/d3.png" alt="glasses image" class="w-full h-full object-cover">
-                    <img src="/icons/d2.png" alt="glasses image" class="w-full h-full object-cover">
-                    <img src="/icons/d4.png" alt="glasses image" class="w-full h-full object-cover">
+
+                <!-- Sub-Images -->
+                <div class="grid grid-cols-2 gap-1 mt-[5px]">
+                    <img v-for="(img, idx) in activeImages.slice(1)" :key="idx" :src="img" alt="Sub image"
+                        class="w-full h-full object-cover" />
                 </div>
+
                 <div class="flex flex-row justify-center mt-2 mb-12">
-                    <base-button theme="link" type="blackunderline" @click="handleAdminLogin2" class="w-[80px]">
+                    <base-button theme="link" type="blackunderline" @click="" class="w-[80px]">
                         View More
                     </base-button>
                 </div>
 
-                <div class="mt-6 w-full overflow-x-auto">
+                <div class="mt-6 w-full overflow-x-auto hidden sm:block">
                     <div class="flex flex-wrap justify-between items-start gap-4">
-                        <span class="text-2xl font-semibold">Frame measurements</span>
+                        <span class="text-xl sm:text-2xl font-semibold">Frame measurements</span>
 
-                        <div class="flex flex-col sm:flex-row gap-2 sm:gap-4">
+                        <div class="flex flex-col sm:flex-row items-start gap-2 sm:gap-4">
                             <span class="text-sm sm:text-base font-normal">Not sure what's your size?</span>
                             <button @click="" type="button" class="text-sm sm:text-base font-normal ">
                                 Find My Size
@@ -35,20 +37,20 @@
                     </div>
 
                     <div class="overflow-x-auto mt-4">
-                        <table class="w-full table-fixed border-collapse text-sm sm:text-base">
+                        <table class="w-full table-fixed border-collapse text-xs sm:text-base">
                             <thead>
                                 <tr>
                                     <th
-                                        class="border-2 border-[#E8EBED] bg-[#F1F3F4] p-2 text-center text-[#818A8F] font-normal">
+                                        class="border-2 border-[#E8EBED] bg-[#F1F3F4]  sm:p-2 text-center text-[#818A8F] font-normal">
                                         Lens Width</th>
                                     <th
-                                        class="border-2 border-[#E8EBED] bg-[#F1F3F4] p-2 text-center text-[#818A8F] font-normal">
+                                        class="border-2 border-[#E8EBED] bg-[#F1F3F4] sm:p-2 text-center text-[#818A8F] font-normal">
                                         Lens Height</th>
                                     <th
-                                        class="border-2 border-[#E8EBED] bg-[#F1F3F4] p-2 text-center text-[#818A8F] font-normal">
+                                        class="border-2 border-[#E8EBED] bg-[#F1F3F4] sm:p-2 text-center text-[#818A8F] font-normal">
                                         Bridge Width</th>
                                     <th
-                                        class="border-2 border-[#E8EBED] bg-[#F1F3F4] p-2 text-center text-[#818A8F] font-normal">
+                                        class="border-2 border-[#E8EBED] bg-[#F1F3F4] sm:p-2 text-center text-[#818A8F] font-normal">
                                         Temple Length</th>
                                 </tr>
                             </thead>
@@ -56,19 +58,23 @@
                                 <tr>
                                     <td class="border-2 border-[#E8EBED] py-4 text-center">
                                         <img src="/icons/frame_measure_4.png" alt="" class="w-[60px] h-[26px] mx-auto">
-                                        <div class="mt-2 text-xs sm:text-base font-normal">59 mm/2.32"</div>
+                                        <div class="mt-2 text-[10px] sm:text-base md:text-xs lg-text-base  font-normal">
+                                            59 mm/2.32"</div>
                                     </td>
                                     <td class="border-2 border-[#E8EBED] py-4 text-center">
                                         <img src="/icons/frame_measure_3.png" alt="" class="w-[60px] h-[26px] mx-auto">
-                                        <div class="mt-2 text-xs sm:text-base font-normal">45 mm/1.77"</div>
+                                        <div class="mt-2 text-[10px] sm:text-base md:text-xs lg-text-base font-normal">
+                                            45 mm/1.77"</div>
                                     </td>
                                     <td class="border-2 border-[#E8EBED] py-4 text-center">
                                         <img src="/icons/frame_measure_2.png" alt="" class="w-[60px] h-[26px] mx-auto">
-                                        <div class="mt-2 text-xs sm:text-base font-normal">18 mm/0.71"</div>
+                                        <div class="mt-2 text-[10px] sm:text-base md:text-xs lg-text-base font-normal">
+                                            18 mm/0.71"</div>
                                     </td>
                                     <td class="border-2 border-[#E8EBED] py-4 text-center">
                                         <img src="/icons/frame_measure_1.png" alt="" class="w-[60px] h-[26px] mx-auto">
-                                        <div class="mt-2 text-xs sm:text-base font-normal">137 mm/5.39"</div>
+                                        <div class="mt-2 text-[9px] sm:text-base md:text-xs lg-text-base font-normal">
+                                            137 mm/5.39"</div>
                                     </td>
                                 </tr>
                             </tbody>
@@ -77,31 +83,33 @@
                 </div>
 
 
-                <div class="mt-10 w-full">
+                <div class="mt-10 w-full hidden sm:block">
                     <span class="text-lg sm:text-2xl font-semibold">Frame specs</span>
 
-                    <table class="w-full border-collapse table-fixed mt-2 text-xs [500px]:text-sm sm:text-base">
+                    <table class="w-full border-collapse table-auto mt-2 ">
                         <tbody>
-                            <tr v-for="(row, index) in frameSpecs" :key="index" class="border-b border-[#E8EBED]">
+                            <tr v-for="(row, index) in frameSpecs" :key="index" class="border-b border-[#E8EBED] ">
                                 <td
-                                    class="p-1 sm:p-5  font-normal border-2 border-[#E8EBED] bg-[#F1F3F4] break-words align-top">
+                                    class="p-1 sm:p-4  md:p-2 lg:p-4 font-normal border-2 border-[#E8EBED] bg-[#F1F3F4] break-words align-top text-[10px] sm:text-base md:text-xs lg:text-base">
                                     {{ row.key1 }}
                                 </td>
-                                <td class="p-1 sm:p-5 font-normal border-2 border-[#E8EBED] break-words align-top">
+                                <td
+                                    class="p-1 sm:p-4 md:p-2 lg:p-4 font-normal border-2 border-[#E8EBED] break-words align-top text-[10px] sm:text-base md:text-xs lg:text-base">
                                     {{ row.value1 }}
                                 </td>
                                 <td
-                                    class="p-1 sm:p-5 font-normal border-2 border-[#E8EBED] bg-[#F1F3F4] break-words align-top">
+                                    class="p-1 sm:p-4 md:p-2 lg:p-4 font-normal border-2 border-[#E8EBED] bg-[#F1F3F4] break-words align-top text-[10px] sm:text-base md:text-xs lg:text-base">
                                     {{ row.key2 }}
                                 </td>
-                                <td class="p-1 sm:p-5 font-normal border-2 border-[#E8EBED] break-words align-top">
+                                <td
+                                    class="p-1 sm:p-4 md:p-2 lg:p-4 font-normal border-2 border-[#E8EBED] break-words align-top text-[10px] sm:text-base md:text-xs lg:text-base">
                                     {{ row.value2 }}
                                 </td>
-
                             </tr>
                         </tbody>
                     </table>
                 </div>
+
 
                 <!-- first div end -->
             </div>
@@ -119,14 +127,16 @@
                         <span class="text-xs font-normal text-[#FFFFFF]">Price Match</span>
                     </div>
                 </div>
+                <!-- Frame Color Selector -->
                 <span class="text-2xl font-semibold mt-6 mb-2">Choose frame color</span>
                 <div class="flex flex-col sm:flex-row gap-2 mb-4">
-                    <div v-for="(image, index) in galleryImages" :key="index" @click="selectImage(index)"
-                        class="cursor-pointer sm:size-[82px] size-[40%] "
-                        :class="{ 'border border-[#000000]': selectedImage === index }">
-                        <img :src="image.src" :alt="image.alt" class=" size-full object-cover">
+                    <div v-for="(images, index) in Object.keys(frameImages)" :key="index" @click="selectImage(index)"
+                        class="cursor-pointer size-[82px] "
+                        :class="{ 'border border-[#000000]': selectedImage == index }">
+                        <img :src="frameImages[index][0]" alt="Frame preview" class="size-[80px] " />
                     </div>
                 </div>
+
 
                 <span class="text-base font-normal flex flex-wrap items-center gap-1">
                     Pay over time with
@@ -355,6 +365,93 @@
                 </div>
 
 
+                <div class="mt-6 w-full overflow-x-auto sm:hidden">
+                    <div class="flex flex-wrap justify-between items-start gap-4">
+                        <span class="text-xl sm:text-2xl font-semibold">Frame measurements</span>
+
+                        <div class="flex flex-col sm:flex-row items-start gap-2 sm:gap-4">
+                            <span class="text-sm sm:text-base font-normal">Not sure what's your size?</span>
+                            <button @click="" type="button" class="text-sm sm:text-base font-normal ">
+                                Find My Size
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto mt-4">
+                        <table class="w-full table-fixed border-collapse text-xs sm:text-base">
+                            <thead>
+                                <tr>
+                                    <th
+                                        class="border-2 border-[#E8EBED] bg-[#F1F3F4]  sm:p-2 text-center text-[#818A8F] font-normal">
+                                        Lens Width</th>
+                                    <th
+                                        class="border-2 border-[#E8EBED] bg-[#F1F3F4] sm:p-2 text-center text-[#818A8F] font-normal">
+                                        Lens Height</th>
+                                    <th
+                                        class="border-2 border-[#E8EBED] bg-[#F1F3F4] sm:p-2 text-center text-[#818A8F] font-normal">
+                                        Bridge Width</th>
+                                    <th
+                                        class="border-2 border-[#E8EBED] bg-[#F1F3F4] sm:p-2 text-center text-[#818A8F] font-normal">
+                                        Temple Length</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border-2 border-[#E8EBED] py-4 text-center">
+                                        <img src="/icons/frame_measure_4.png" alt="" class="w-[60px] h-[26px] mx-auto">
+                                        <div class="mt-2 text-[10px] sm:text-base md:text-xs lg-text-base  font-normal">
+                                            59 mm/2.32"</div>
+                                    </td>
+                                    <td class="border-2 border-[#E8EBED] py-4 text-center">
+                                        <img src="/icons/frame_measure_3.png" alt="" class="w-[60px] h-[26px] mx-auto">
+                                        <div class="mt-2 text-[10px] sm:text-base md:text-xs lg-text-base font-normal">
+                                            45 mm/1.77"</div>
+                                    </td>
+                                    <td class="border-2 border-[#E8EBED] py-4 text-center">
+                                        <img src="/icons/frame_measure_2.png" alt="" class="w-[60px] h-[26px] mx-auto">
+                                        <div class="mt-2 text-[10px] sm:text-base md:text-xs lg-text-base font-normal">
+                                            18 mm/0.71"</div>
+                                    </td>
+                                    <td class="border-2 border-[#E8EBED] py-4 text-center">
+                                        <img src="/icons/frame_measure_1.png" alt="" class="w-[60px] h-[26px] mx-auto">
+                                        <div class="mt-2 text-[9px] sm:text-base md:text-xs lg-text-base font-normal">
+                                            137 mm/5.39"</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+                <div class="mt-10 w-full  sm:hidden">
+                    <span class="text-lg sm:text-2xl font-semibold">Frame specs</span>
+
+                    <table class="w-full border-collapse table-auto mt-2 ">
+                        <tbody>
+                            <tr v-for="(row, index) in frameSpecs" :key="index" class="border-b border-[#E8EBED] ">
+                                <td
+                                    class="p-1 sm:p-4  md:p-2 lg:p-4 font-normal border-2 border-[#E8EBED] bg-[#F1F3F4] break-words align-top text-[10px] sm:text-base md:text-xs lg:text-base">
+                                    {{ row.key1 }}
+                                </td>
+                                <td
+                                    class="p-1 sm:p-4 md:p-2 lg:p-4 font-normal border-2 border-[#E8EBED] break-words align-top text-[10px] sm:text-base md:text-xs lg:text-base">
+                                    {{ row.value1 }}
+                                </td>
+                                <td
+                                    class="p-1 sm:p-4 md:p-2 lg:p-4 font-normal border-2 border-[#E8EBED] bg-[#F1F3F4] break-words align-top text-[10px] sm:text-base md:text-xs lg:text-base">
+                                    {{ row.key2 }}
+                                </td>
+                                <td
+                                    class="p-1 sm:p-4 md:p-2 lg:p-4 font-normal border-2 border-[#E8EBED] break-words align-top text-[10px] sm:text-base md:text-xs lg:text-base">
+                                    {{ row.value2 }}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+
 
 
 
@@ -380,7 +477,7 @@
 
                 <div class="mt-8 flex flex-col gap-4 ">
                     <span class="text-base sm:text-lg md:text-2xl font-semibold">Choose your lens color</span>
-                    <div class="flex flex-col sm:flex-row gap-6 md:gap-2  lg:gap-6">
+                    <div class="flex flex-col sm:flex-row  gap-6 md:gap-2  lg:gap-6">
                         <div v-for="(lens, index) in lensOptions" :key="index" @click="selectLens(index)"
                             class="w-[164px] h-[213px] flex flex-col items-center justify-center gap-2 cursor-pointer border"
                             :class="{
@@ -453,20 +550,51 @@ const frameSpecs = [
 
 
 // frame color options
-const galleryImages = ref([
-    { src: '/icons/gg5.png', alt: 'Gallery image 1' },
-    { src: '/icons/gg2.png', alt: 'Gallery image 2' },
-    { src: '/icons/gg3.png', alt: 'Gallery image 3' },
-    { src: '/icons/gg4.png', alt: 'Gallery image 4' },
-    { src: '/icons/gg1.png', alt: 'Gallery image 5' }
-]);
+const frameImages = ref({
+    0: [
+        '/icons/d0.png',
+        '/icons/d1.png',
+        '/icons/d2.png',
+        '/icons/d3.png',
+        '/icons/d4.png',
+
+
+    ],
+    1: [
+        '/icons/g1.png',
+        '/icons/g1.png',
+        '/icons/g1.png',
+        '/icons/g1.png',
+        '/icons/g1.png',
+
+    ],
+    2: [
+        '/icons/g4.png',
+        '/icons/g4.png',
+        '/icons/g4.png',
+        '/icons/g4.png',
+        '/icons/g4.png',
+
+
+    ],
+    3: [
+        '/icons/g3.png',
+        '/icons/g3.png',
+        '/icons/g3.png',
+        '/icons/g3.png',
+        '/icons/g3.png',
+    ],
+});
+
 
 const selectedImage = ref(null);
+const activeImages = ref([]);
 
 const selectImage = (index) => {
     selectedImage.value = index;
-    console.log('Selected image:', galleryImages.value[index].src);
+    activeImages.value = frameImages.value[index] || [];
 };
+
 
 
 // vision option

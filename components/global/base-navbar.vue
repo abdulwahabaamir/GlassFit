@@ -1,8 +1,9 @@
 <template>
-  <div class="bg-white px-5 mt-4 mx-5 w-[calc(100%-40px)]">
+  <div class="bg-white px-2 sm:px-5 mt-4 mx-5 w-[calc(100%-40px)]">
     <div class="flex items-center justify-between h-[70px]">
 
-      <h1 class=" text-lg md:text-2xl font-bold max-[361px]:text-md">Glass Fit</h1>
+      <!-- <h1 class="text-2xl font-bold max-[361px]:text-md"></h1> -->
+      <NuxtLink to="/" class="text-2xl sm:text-3xl md:text-xl font-bold max-[361px]:text-md">Glass Fit</NuxtLink>
 
       <ul class="hidden gap-10 md:gap-4 lg:gap-[50px]  md:flex flex-row  items-center">
         <li v-for="item in navbar_options" :key="item.name" class="cursor-pointer">
@@ -12,20 +13,19 @@
         </li>
       </ul>
 
-      <div class="flex flex-row gap-0 md:gap-1 lg:gap-4 items-center ">
+      <div class="flex flex-row gap-4 sm:gap-12 md:gap-6 lg:gap-12 items-center ">
+        <button @click="">
+          <img src="/icons/Group.png" class="size-5 sm:size-6 " alt="Icon 1" />
+        </button>
+        <button ref="triggerRef" @click="showModal" class="">
+          <img src="/icons/Group-1.png" class="h-5 sm:h-6 w-[15px] sm:w-[18px] " alt="Icon 2" />
+        </button>
+        <button @click="">
+          <img src="/icons/Group-2.png" class="size-5 sm:size-6" alt="Icon 3" />
+        </button>
 
-        <base-button theme="link" type="primary" @click="">
-          <img src="/icons/Group.png" class="size-6 max-[361px]:size-5" alt="Icon 1" />
-        </base-button>
-        <base-button theme="link" type="primary" @click="openModal" ref="triggerBtn">
-          <img src="/icons/Group-1.png" class="h-6 w-[18px] max-[361px]:size-5" alt="Icon 2" />
-        </base-button>
-        <base-button theme="link" type="primary" @click="">
-          <img src="/icons/Group-2.png" class="size-6 max-[361px]:size-5" alt="Icon 3" />
-        </base-button>
 
-
-        <button @click="isOpen = !isOpen" class="md:hidden text-black focus:outline-none">
+        <button @click="isOpen = !isOpen" class="md:hidden text-black focus:outline-none ">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -40,23 +40,22 @@
       </NuxtLink>
     </div>
 
-    <BaseModal 
-      :visible="isSignupModalOpen" 
-      :title="'Signup'" 
-      :triggerPosition="triggerPosition" 
-      :offsetX="-40" 
-      :offsetY="-5"
-      @close="isSignupModalOpen = false"
-    >
+    <!-- signup modal -->
+    <BaseModal :visible="isSignupModalOpen" title="Signup Modal" :trigger-position="triggerPosition"
+      @close="isSignupModalOpen = false">
       <base-input v-model="register.name" name="fullname" placeholder="Name" wrapper-classes="w-full" />
-      <base-input v-model="register.email" name="email" placeholder="Email address" rules="required|email" wrapper-classes="w-full" />
-      <base-input v-model="register.password" type="password" name="password" placeholder="Password" rules="required|password" />
-      <base-input v-model="register.confirmpassword" type="password" name="confirmpassword" placeholder="Confirm Password" :rules="`confirm-password:${form.password}`" />
-        <base-button theme="default_black" type="primary" @click="" class="w-[83px]">
-          Signup
-        </base-button>
+      <base-input v-model="register.email" name="email" placeholder="Email address" rules="required|email"
+        wrapper-classes="w-full" />
+      <base-input v-model="register.password" type="password" name="password" placeholder="Password"
+        rules="required|password" />
+      <base-input v-model="register.confirmpassword" type="password" name="confirmpassword"
+        placeholder="Confirm Password" :rules="`confirm-password:${register.password}`" />
+
+      <base-button theme="default_black" type="primary" @click="" class="w-[83px]">
+        Signup
+      </base-button>
       <div>
-        <span>Already have an account,  </span>
+        <span>Already have an account, </span>
         <a @click="switchToLogin" class="border-b border-black cursor-pointer">
           Login here
         </a>
@@ -64,31 +63,22 @@
     </BaseModal>
 
     <!-- Forget Password Modal -->
-    <BaseModal 
-      :visible="isForgetPasswordModalOpen" 
-      :title="'Forgot Password'" 
-      :triggerPosition="triggerPosition" 
-      :offsetX="-40" 
-      :offsetY="-5"
-      @close="isForgetPasswordModalOpen = false"
-    >
-      <base-input v-model="forgetpassword.email" name="email" placeholder="Email address" rules="required|email" wrapper-classes="w-full" />
+    <BaseModal :visible="isForgetPasswordModalOpen" title="Forget Password Modal" :trigger-position="triggerPosition"
+      @close="isForgetPasswordModalOpen = false">
+      <base-input v-model="forgetpassword.email" name="email" placeholder="Email address" rules="required|email"
+        wrapper-classes="w-full" />
       <base-button theme="default_black" type="primary" @click="" class="w-[95px]">
         Submit
-        </base-button>
+      </base-button>
     </BaseModal>
 
     <!-- Login Modal -->
-    <BaseModal 
-      :visible="isLoginModalOpen" 
-      :title="'Login'" 
-      :triggerPosition="triggerPosition" 
-      :offsetX="-40" 
-      :offsetY="-5"
-      @close="isLoginModalOpen = false"
-    >
-      <base-input v-model="login.email" name="email" placeholder="Email address" rules="required|email" wrapper-classes="w-full" />
-      <base-input v-model="login.password" type="password" name="password" placeholder="Password" rules="required|password" />
+    <BaseModal :visible="isLoginModalOpen" title="Login Modal" :trigger-position="triggerPosition"
+      @close="isLoginModalOpen = false">
+      <base-input v-model="login.email" name="email" placeholder="Email address" rules="required|email"
+        wrapper-classes="w-full" />
+      <base-input v-model="login.password" type="password" name="password" placeholder="Password"
+        rules="required|password" />
       <div class="flex justify-between">
         <base-button theme="default_black" type="primary" @click="" class="w-[83px]">
           Login
@@ -109,11 +99,30 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { ref, nextTick } from 'vue'
+
+const isLoginModalOpen = ref(false)
+const isSignupModalOpen = ref(false)
+const isForgetPasswordModalOpen = ref(false)
+const triggerRef = ref(null)
+const triggerPosition = ref({ top: 0, left: 0, height: 0, width: 0 })
+
+function showModal() {
+  nextTick(() => {
+    const rect = triggerRef.value.getBoundingClientRect()
+    triggerPosition.value = {
+      top: rect.top,
+      left: rect.left,
+      height: rect.height,
+      width: rect.width,
+    }
+    isLoginModalOpen.value = true
+  })
+}
 
 const register = ref({
-  name:'',
+  name: '',
   email: '',
   password: '',
   confirmpassword: '',
@@ -127,44 +136,55 @@ const forgetpassword = ref({
   email: '',
 });
 
-const route = useRoute()
-const isOpen = ref(false)
-
-const isLoginModalOpen = ref(false)
-const isSignupModalOpen = ref(false)
-const isForgetPasswordModalOpen = ref(false)
-const triggerBtn = ref(null)
-
-const triggerPosition = ref({ top: 0, left: 0, height: 0, width: 0 })
-
-function openModal() {
-  const el = triggerBtn.value?.$el || triggerBtn.value 
-  const rect = el.getBoundingClientRect()
-
-  if (rect) {
+function switchToSignup() {
+  nextTick(() => {
+    const rect = triggerRef.value.getBoundingClientRect()
     triggerPosition.value = {
-      top: rect.top + window.scrollY,
-      left: rect.left + window.scrollX,
+      top: rect.top,
+      left: rect.left,
       height: rect.height,
       width: rect.width,
     }
-    isLoginModalOpen.value = true
-  }
-}
-function switchToSignup() {
-  isLoginModalOpen.value = false
-  isSignupModalOpen.value = true
+    isLoginModalOpen.value = false
+    isSignupModalOpen.value = true
+  })
 }
 
+
 function switchToLogin() {
-  isSignupModalOpen.value = false
-  isLoginModalOpen.value = true
+  nextTick(() => {
+    const rect = triggerRef.value.getBoundingClientRect()
+    triggerPosition.value = {
+      top: rect.top,
+      left: rect.left,
+      height: rect.height,
+      width: rect.width,
+    }
+    isSignupModalOpen.value = false
+    isLoginModalOpen.value = true
+  })
 }
+
 function switchToForgetPassword() {
-  isSignupModalOpen.value = false
-  isLoginModalOpen.value = false
-  isForgetPasswordModalOpen.value = true
+  nextTick(() => {
+    const rect = triggerRef.value.getBoundingClientRect()
+    triggerPosition.value = {
+      top: rect.top,
+      left: rect.left,
+      height: rect.height,
+      width: rect.width,
+    }
+    isLoginModalOpen.value = false
+    isForgetPasswordModalOpen.value = true
+  })
 }
+
+
+const route = useRoute()
+const isOpen = ref(false)
+
+
+
 
 watch(() => route.path, () => {
   isOpen.value = false
@@ -173,7 +193,7 @@ watch(() => route.path, () => {
 const navbar_options = ref([
   { name: "ASAP Rocky", path: "/" },
   { name: "Sunglasses", path: "/glasses" },
-  { name: "Eyeglasses", path: "/extra" },
+  { name: "Eyeglasses", path: "/" },
   { name: "AI Glasses", path: "/" },
   { name: "Promo", path: "/" }
 ])
