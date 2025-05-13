@@ -593,6 +593,7 @@ const activeImages = ref([]);
 const selectImage = (index) => {
     selectedImage.value = index;
     activeImages.value = frameImages.value[index] || [];
+    console.log('Active Image', activeImages.value)
 };
 
 
@@ -612,10 +613,14 @@ const visionOptions = ref([
 ]);
 
 const selectedVision = ref(null);
+const selectedVisionValue = ref(null);
 
 const selectVision = (index) => {
     selectedVision.value = index;
+    selectedVisionValue.value = visionOptions.value[index].type
     console.log('Selected vision:', visionOptions.value[index]);
+    console.log('Selected vision Type:', selectedVisionValue.value );
+
 };
 
 
@@ -639,10 +644,13 @@ const lensOptions = ref([
 ]);
 
 const selectedLens = ref(null);
+const selectedLensValue = ref(null);
 
 const selectLens = (index) => {
     selectedLens.value = index;
+    selectedLensValue.value = lensOptions.value[index].color;
     console.log('Selected lens:', lensOptions.value[index]);
+    console.log('Selected lens Color:', selectedLensValue.value );
 };
 
 </script>

@@ -17,7 +17,7 @@
                 <span class="font-semibold text-base">$270.00</span>
             </div>
             <div class="flex flex-col gap-4 sm:gap-2 text-sm sm:text-base">
-                <div v-for="(item, index) in productDetails" :key="index" class="flex ">
+                <div v-for="(item, index) in LensDetails" :key="index" class="flex ">
                     <div class="font-semibold w-60  ">{{ item.label }}</div>
                     <div class="font-normal  w-full text-justify">{{ item.value }}</div>
                 </div>
@@ -46,7 +46,7 @@
 
 <script setup>
 // Example in your script setup
-const productDetails = [
+const LensDetails = [
     { label: 'Vision need', value: 'Single Vision' },
     { label: 'Prescription', value: "We'll ask for it after the checkout" },
     { label: 'Color', value: 'Polarized Green Classic G-15' },

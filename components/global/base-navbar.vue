@@ -13,7 +13,7 @@
         </li>
       </ul>
 
-      <div class="flex flex-row gap-4 sm:gap-12 md:gap-6 lg:gap-12 items-center ">
+      <div class="flex flex-row gap-6 sm:gap-12 md:gap-6 lg:gap-12 items-center ">
         <button @click="">
           <img src="/icons/Group.png" class="size-5 sm:size-6 " alt="Icon 1" />
         </button>
@@ -55,8 +55,8 @@
         Signup
       </base-button>
       <div>
-        <span>Already have an account, </span>
-        <a @click="switchToLogin" class="border-b border-black cursor-pointer">
+        <span class="font-normal text-sm sm:text-base">Already have an account, </span>
+        <a @click="switchToLogin" class="border-b border-black cursor-pointer font-normal text-sm sm:text-base">
           Login here
         </a>
       </div>
@@ -76,11 +76,11 @@
     <BaseModal :visible="isLoginModalOpen" title="Login Modal" :trigger-position="triggerPosition"
       @close="isLoginModalOpen = false">
       <base-input v-model="login.email" name="email" placeholder="Email address" rules="required|email"
-        wrapper-classes="w-full" />
+        wrapper-classes="max-w[340px]" />
       <base-input v-model="login.password" type="password" name="password" placeholder="Password"
         rules="required|password" />
-      <div class="flex justify-between">
-        <base-button theme="default_black" type="primary" @click="" class="w-[83px]">
+      <div class="flex justify-between ">
+        <base-button theme="default_black" type="primary" @click="" class="w-[65px] sm:w-[83px]">
           Login
         </base-button>
         <base-button theme="link" type="primary" @click="switchToForgetPassword" class="w-[135px]">
@@ -88,8 +88,8 @@
         </base-button>
       </div>
       <div>
-        <span>Don't have an account, </span>
-        <a @click="switchToSignup" class="border-b border-black cursor-pointer">
+        <span class="font-normal text-sm sm:text-base">Don't have an account, </span>
+        <a @click="switchToSignup" class="border-b border-black cursor-pointer font-normal text-sm sm:text-base">
           Signup here
         </a>
       </div>

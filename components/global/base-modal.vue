@@ -3,11 +3,11 @@
     <div
       v-if="visible"
       ref="modal"
-      class="fixed z-[1000] bg-white border rounded shadow-lg p-4 w-full max-w-[70%] md:max-w-[400px] max-h-screen overflow-auto "
+      class="fixed z-[1000] bg-white border rounded shadow-lg sm:p-4 py-4 px-2  w-full max-w-[70%] md:max-w-[400px] max-h-screen overflow-auto "
       :style="computedStyle"
     >
-      <div class="flex justify-between items-center pb-2 mb-2 border-b">
-        <h2 class="text-lg font-semibold">{{ title }}</h2>
+      <div class="flex justify-between items-center mb-2 ">
+        <h2 class="text-base sm::text-lg font-semibold">{{ title }}</h2>
         <button @click="$emit('close')" class="text-gray-500 hover:text-black">✕</button>
       </div>
       <div class="flex flex-col gap-4">
