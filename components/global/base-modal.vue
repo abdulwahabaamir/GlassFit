@@ -20,6 +20,9 @@
 <script setup>
 import { ref, watch, nextTick, onMounted, onUnmounted } from 'vue'
 
+const emit = defineEmits(['close']);
+
+
 const props = defineProps({
   visible: Boolean,
   title: { type: String, default: '' },

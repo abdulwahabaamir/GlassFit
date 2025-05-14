@@ -5,7 +5,7 @@
         { 'cursor-not-allowed opacity-70': disabled || loading },
       ]"
       class="px-[1.25rem] select-none  h-[51px] focus:outline-none focus:ring-0 transition duration-300 ease-in-out hover:scale-95 whitespace-nowrap"
-      :type="buttonType"
+      :type="props.type"
       :disabled="disabled"
       style="outline: none"
       @click="handleClick"
@@ -84,6 +84,7 @@ const handleClick = (event) => {
         green:  "bg-[#08833D]  text-[#FFFFFF]",
         red:  "bg-[#C83430]  text-[#FFFFFF]",
         yellow:  "bg-[#F7BF42]  text-[#FFFFFF]",
+        gray: "bg-white/20 backdrop-blur-sm text-black border border-white hover:bg-white/30",
       },
       link: {
   primary: "text-[#000000]",

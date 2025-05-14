@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col gap-2 items-center mt-10 sm:mt-6 lg:mt-4  w-[300px] sm:w-[400px] md:w-[347px] 2xl:w-[400px] h-auto lg:h-[500px] ">
-    <div class="relative flex flex-col  justify-center w-full h-[280px] sm:h-[400px]  bg-[#F5F5F5] ">
+    <div class="relative flex flex-col  justify-center w-full h-[330px] sm:h-[400px]  bg-[#F5F5F5] ">
       <button
         class="absolute top-6 right-6 z-10 w-[20px] h-[20px]"
         @click="toggleFavorite"
@@ -62,7 +62,7 @@ const props = defineProps({
   brand: String,
   price: Number,
   to: {
-    type: String,
+    type: [String, Object],
     required: true
   }
 })

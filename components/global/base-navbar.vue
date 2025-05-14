@@ -43,17 +43,14 @@
     <!-- signup modal -->
     <BaseModal :visible="isSignupModalOpen" title="Signup Modal" :trigger-position="triggerPosition"
       @close="isSignupModalOpen = false">
-      <base-input v-model="register.name" name="fullname" placeholder="Name" wrapper-classes="w-full" />
-      <base-input v-model="register.email" name="email" placeholder="Email address" rules="required|email"
-        wrapper-classes="w-full" />
-      <base-input v-model="register.password" type="password" name="password" placeholder="Password"
-        rules="required|password" />
+      <base-input v-model="register.name" name="fullname" placeholder="Name"  />
+      <base-input v-model="register.email" name="email" placeholder="Email address" rules="required|email" />
+      <base-input v-model="register.password" type="password" name="password" placeholder="Password" rules="required|password" />
       <base-input v-model="register.confirmpassword" type="password" name="confirmpassword"
         placeholder="Confirm Password" :rules="`confirm-password:${register.password}`" />
 
-      <base-button theme="default_black" type="primary" @click="" class="w-[83px]">
-        Signup
-      </base-button>
+      <base-button label=" Signup" theme="default_black" type="primary" @click="" class="w-[83px]" />
+       
       <div>
         <span class="font-normal text-sm sm:text-base">Already have an account, </span>
         <a @click="switchToLogin" class="border-b border-black cursor-pointer font-normal text-sm sm:text-base">
@@ -65,27 +62,19 @@
     <!-- Forget Password Modal -->
     <BaseModal :visible="isForgetPasswordModalOpen" title="Forget Password Modal" :trigger-position="triggerPosition"
       @close="isForgetPasswordModalOpen = false">
-      <base-input v-model="forgetpassword.email" name="email" placeholder="Email address" rules="required|email"
-        wrapper-classes="w-full" />
-      <base-button theme="default_black" type="primary" @click="" class="w-[95px]">
-        Submit
-      </base-button>
+      <base-input v-model="forgetpassword.email" name="email" placeholder="Email address" rules="required|email" />
+      <base-button label="Submit" theme="default_black" type="primary" @click="" class="w-[95px]" />
     </BaseModal>
 
     <!-- Login Modal -->
     <BaseModal :visible="isLoginModalOpen" title="Login Modal" :trigger-position="triggerPosition"
       @close="isLoginModalOpen = false">
-      <base-input v-model="login.email" name="email" placeholder="Email address" rules="required|email"
-        wrapper-classes="max-w[340px]" />
+      <base-input v-model="login.email" name="email" placeholder="Email address" rules="required|email" />
       <base-input v-model="login.password" type="password" name="password" placeholder="Password"
         rules="required|password" />
       <div class="flex justify-between ">
-        <base-button theme="default_black" type="primary" @click="" class="w-[65px] sm:w-[83px]">
-          Login
-        </base-button>
-        <base-button theme="link" type="primary" @click="switchToForgetPassword" class="w-[135px]">
-          Forgot password?
-        </base-button>
+        <base-button label="Login" theme="default_black" type="primary" @click="" class="w-[65px] sm:w-[83px]" />
+        <base-button label="Forgot password?" theme="link" type="primary" @click="switchToForgetPassword" class="w-[135px]" />
       </div>
       <div>
         <span class="font-normal text-sm sm:text-base">Don't have an account, </span>

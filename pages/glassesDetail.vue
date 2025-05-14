@@ -19,9 +19,8 @@
                 </div>
 
                 <div class="flex flex-row justify-center mt-2 mb-12">
-                    <base-button theme="link" type="blackunderline" @click="" class="w-[80px]">
-                        View More
-                    </base-button>
+                    <base-button label="View More" theme="link" type="blackunderline" @click="" class="w-[80px]"/>
+                        
                 </div>
 
                 <div class="mt-6 w-full overflow-x-auto hidden sm:block">
@@ -180,28 +179,37 @@
                         ophthalmologist.
                     </h1>
                 </div>
-                <base-button theme="default_black" type="primary" @click="$router.push('/review')">
-                    Add to Cart
-                </base-button>
-                <base-button theme="ghost" type="primary" @click="">
-                    Select Lenses
-                </base-button>
+                <base-button label="Add to Cart" theme="default_black" type="primary" @click="$router.push('/review')"/>
+                <base-button label="Select Lenses" theme="ghost" type="primary" @click=""/>
+                    
                 <div class="mt-10">
-                    <span class="text-2xl font-semibold">Vision information</span>
-                    <div class="flex flex-row items-center justify-between pt-4">
-                        <div class="flex items-center gap-1 sm:gap-2">
-                            <input checked id="default-radio-1" type="radio" name="default-radio" class="size-[18px]" />
+  <span class="text-2xl font-semibold">Vision information</span>
+  <div class="flex flex-row items-center justify-between pt-4">
+    <div class="flex items-center gap-1 sm:gap-2">
+      <input
+        id="default-radio-1"
+        type="radio"
+        name="vision"
+        class="size-[18px]"
+        value="single vision"
+        v-model="selectedVisionInformation"
+      />
+      <label for="default-radio-1" class="text-sm sm:text-base font-normal">Single vision</label>
+    </div>
+    <div class="flex items-center gap-1 sm:gap-2">
+      <input
+        id="default-radio-2"
+        type="radio"
+        name="vision"
+        class="size-[18px]"
+        value="progressive vision"
+        v-model="selectedVisionInformation"
+      />
+      <label for="default-radio-2" class="text-sm sm:text-base font-normal">Progressive vision</label>
+    </div>
+  </div>
+</div>
 
-                            <label for="default-radio-1" class=" text-sm sm:text-base font-normal ">Single
-                                vision</label>
-                        </div>
-                        <div class="flex items-center gap-1 sm:gap-2">
-                            <input id="default-radio-2" type="radio" value="" name="default-radio" class="size-[18px] ">
-                            <label for="default-radio-2" class=" text-sm sm:text-base font-normal ">Progressive
-                                vision</label>
-                        </div>
-                    </div>
-                </div>
 
                 <div class="flex flex-col  gap-2 mt-8">
                     <span class="text-xl sm:text-2xl font-semibold">Enter your prescription</span>
@@ -498,7 +506,16 @@
     </div>
 </template>
 <script setup>
+const route = useRoute();
+const selectedVisionInformation = ref('single');
 
+watch(selectedVisionInformation, (newValue) => {
+  console.log('Selected Vision Information:', newValue);
+});
+
+
+const id = computed(() => route.query.id);
+console.log('glasses id', id.value)
 
 const activeDropdown = ref(null);
 
@@ -598,7 +615,7 @@ const selectImage = (index) => {
 
 
 
-// vision option
+// vision need option
 const visionOptions = ref([
     {
         image: '/icons/single_vision.png',

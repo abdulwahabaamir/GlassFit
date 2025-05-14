@@ -32,12 +32,8 @@
                     Learn More
                 </a></span>
             <div class="flex flex-col sm:flex-row gap-4 py-6 items-center">
-                <base-button theme="default_black" type="primary" @click="$router.push('/shipping')" class="w-[180px]">
-                    Continue
-                </base-button>
-                <base-button theme="ghost" type="primary" @click="" class="w-[180px]">
-                    Edit Information
-                </base-button>
+                <base-button label="Continue" theme="default_black" type="primary" @click="$router.push('/shipping')" class="w-[180px]" />  
+                <base-button label="Edit Information" theme="ghost" type="primary" @click="" class="w-[180px]" />
             </div>
 
         </div>

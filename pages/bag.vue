@@ -1,7 +1,7 @@
 <template>
     <div class="bg-white py-[90px] ">
         <div class=" w-full h-[40px] flex flex-row  bg-[#E7F2ED] items-center justify-center ">
-            <span class="font-semibold text-base text-[#08833D]">39% - You saved $285.00</span>
+            <span class="font-semibold text-xs sm:text-base text-[#08833D]">39% - You saved $285.00</span>
         </div>
 
 
@@ -169,10 +169,8 @@
                                 PayPal.
                             </span>
 
-                            <base-button theme="default_color" type="red" @click=""
-                                class="w-full mt-2">
-                                Complete Order
-                            </base-button>
+                            <base-button label="Complete Order" theme="default_color" type="red" @click="" class="w-full mt-2" />
+
 
                             <span class="text-sm font-normal text-center">Or use instant check out with:</span>
 

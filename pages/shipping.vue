@@ -5,12 +5,12 @@
         Shipping Information
       </h1>
 
-      <base-input v-model="form.name" name="fullname" label="Your Full Name" wrapper-classes="w-full" />
-      <base-input v-model="form.phoneno" name="phoneno" label="Phone No" wrapper-classes="w-full" />
-      <base-input v-model="form.email" name="email" label="Email" rules="required|email" wrapper-classes="w-full" />
-      <base-input v-model="form.addressline1" name="addressline1" label="Address Line 1" wrapper-classes="w-full" />
-      <base-input v-model="form.addressline2" name="addressline2" label="Address Line 2" wrapper-classes="w-full" />
-      <base-input v-model="form.zipcode" name="zipcode" label="Zip Code" wrapper-classes="w-full" />
+      <base-input v-model="form.name" name="fullname" label="Your Full Name"  />
+      <base-input v-model="form.phoneno" name="phoneno" label="Phone No"/>
+      <base-input v-model="form.email" name="email" label="Email" rules="required|email" />
+      <base-input v-model="form.addressline1" name="addressline1" label="Address Line 1"  />
+      <base-input v-model="form.addressline2" name="addressline2" label="Address Line 2" />
+      <base-input v-model="form.zipcode" name="zipcode" label="Zip Code" />
       <!-- <base-input v-model="form.country" name="country" label="Country" wrapper-classes="w-full" /> -->
       <label for="country" class="text-base font-medium">Country</label>
       <select v-model="form.country" id="country"
@@ -21,9 +21,7 @@
         </option>
       </select>
 
-      <base-button theme="default_black" type="primary" @click="$router.push('/bag')" class="w-[180px]">
-        Continue
-      </base-button>
+      <base-button label="Continue" theme="default_black" type="primary" @click="$router.push('/bag')" class="w-[180px]" /> 
     </div>
   </div>
 </template>
