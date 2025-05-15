@@ -11,7 +11,9 @@
       @click="handleClick"
     >
     <div class="flex items-center justify-center gap-2 w-full text-inherit text-base font-medium">
-  <component v-if="prefix" :is="prefix" class="w-4 h-4" />
+  <slot name="prefix">
+        <component v-if="prefix" :is="prefix" class="w-4 h-4" />
+      </slot>
   <slot>{{ label }}</slot>
   <buttonLoading v-if="loading" class="text-inherit" :color="'#fff'" />
 </div>

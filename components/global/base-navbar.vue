@@ -184,6 +184,6 @@ const navbar_options = ref([
   { name: "Sunglasses", path: "/glasses" },
   { name: "Eyeglasses", path: "/" },
   { name: "AI Glasses", path: "/" },
-  { name: "Promo", path: "/" }
+  { name: "Promo", path: "/login" }
 ])
 </script>

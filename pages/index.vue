@@ -19,6 +19,7 @@
       <div class="absolute md:top-[65%] left-20 flex flex-col gap-10 md:w-[50%] xl:w-[670px] transform -translate-y-1/2">
         <span class="w-full font-bold  text-4xl lg:text-5xl xl:text-7xl !leading-snug ">Changing the game with
           Meta AI</span>
+          
         <div class="flex gap-4">
           <base-button label="Shop the Collection" theme="default_white" type="primary"
             @click="$router.push('/glasses')" />
