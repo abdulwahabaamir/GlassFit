@@ -9,7 +9,7 @@
     <transition name="slide">
       <div 
         v-if="isOpen" 
-        class="fixed top-0 right-0 h-full bg-white shadow-xl z-50 flex flex-col px-8 py-8"
+        class="fixed top-0 right-0 h-full bg-white shadow-xl z-50 flex flex-col px-6 py-8"
         :style="{ width: width }"
       >
         <div class="flex justify-between items-center shrink-0 mb-6">
@@ -19,11 +19,11 @@
           <button @click="closeSidebar" ><img src="/icons/back.png" alt="" class="size-6"></button>
         </div>
 
-        <div class="flex-1 overflow-auto px-2">
+        <div class="flex-1 overflow-auto pr-2">
           <slot />
         </div>
 
-        <div v-if="$slots.footer" class=" shrink-0 mt-6">
+        <div v-if="$slots.footer" class=" shrink-0 mt-8">
           <slot name="footer" />
         </div>
       </div>

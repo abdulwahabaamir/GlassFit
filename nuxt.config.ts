@@ -5,7 +5,9 @@ export default defineNuxtConfig({
     '@nuxtjs/tailwindcss',
     '@pinia/nuxt',
   ],
-  css: ['@/assets/css/main.css'],
+  css: [
+    '@/assets/css/main.css'
+  ],
   tailwindcss: {
     config: {
       theme: {
