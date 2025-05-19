@@ -75,8 +75,8 @@
       </div>
     </div>
 
-    <div class="w-full h-auto sm:h-[500px] flex flex-col sm:flex-row ">
-      <div class="w-full sm:w-[40%] flex flex-col gap-6 justify-center pl-8 md:pl-20   ">
+    <div class="w-full h-auto sm:h-[500px] flex flex-col sm:flex-row overflow-hidden ">
+      <div class="w-full sm:w-[40%] flex flex-col gap-6 justify-center pl-10 md:pl-20  py-4 ">
         <span class="font-bold text-3xl md:text-5xl lg:text-6xl">RANGE ROVER</span>
         <span class="text-gray-600 text-base font-normal">Peerless refinement.</span>
         <span class="text-gray-500 text-sm font-normal">European models shown</span>
@@ -87,18 +87,18 @@
           <span class="text-base font-medium">EXPLORE</span>
         </base-button>
 
-        <base-button theme="link" type="primary" class="flex items-center justify-between w-[150px] sm:w-[186px] gap-2">
+        <base-button theme="link" type="primary" class="flex items-center justify-between w-[160px] sm:w-[186px] gap-2">
           <img src="/icons/dropdown2.png" class="w-4 h-2 -rotate-90" alt="Dropdown icon" />
           <span class="text-base font-medium">BUILD AND RESERVE</span>
         </base-button>
       </div>
 
-      <div class="w-full sm:w-[60%] h-full flex flex-col gap-4  pb-4">
-        <div class="flex gap-4 h-[40%]">
+      <div class="w-full sm:w-[60%] h-full flex flex-col gap-[2%]  ">
+        <div class="flex gap-4 h-[44%]">
           <img src="/icons/pexels-designecologist-975668.jpg" alt="" class="w-1/2 object-cover " />
           <img src="/icons/pexels-donaldtong94-39716.jpg" alt="" class="w-1/2 object-cover " />
         </div>
-        <div class="flex gap-4 h-[50%]">
+        <div class="flex gap-4 h-[54%]">
           <img src="/icons/pexels-alexandr-borecky-128389-393044.jpg" alt="" class="w-[30%] object-cover " />
           <img src="/icons/pexels-alexandr-borecky-128389-393043.jpg" alt="" class="w-[70%] object-cover " />
         </div>

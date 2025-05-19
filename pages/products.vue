@@ -46,7 +46,6 @@
                 <div>
                     <span class="text-base font-medium">Frame Color</span>
                     <ImageUploader v-model="frameColors" :show-color-picker="true"  />
-                  <pre>{{ images }}</pre>
                 </div>
                 <span class="text-base font-medium">Product Size</span>
                 <div class="flex flex-wrap gap-2 items-center">

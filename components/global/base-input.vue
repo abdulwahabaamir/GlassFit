@@ -1,47 +1,22 @@
 <template>
   <div :class="wrapperClasses">
-    <label
-      v-if="label"
-      :for="id"
-      class="text-base font-medium mb-1 block"
-      :class="{ 'text-red-600': errorMessage }"
-    >
+    <label v-if="label" :for="id" class="text-base font-medium mb-1 block" :class="{ 'text-red-600': errorMessage }">
       {{ label }}
     </label>
 
-    <div
-      :class="computedInputClasses"
-      class="flex items-center gap-2 h-[51px] border px-[20px] bg-white focus-within:ring-1 focus-within:ring-gray-400"
-    >
+    <div :class="computedInputClasses"
+      class="flex items-center gap-2 h-[51px] border px-[20px] bg-white focus-within:ring-1 focus-within:ring-gray-400">
       <slot name="prefix" />
 
-      <input
-        :id="id"
-        :type="inputType"
-        :placeholder="placeholder"
-        :disabled="disabled"
-        :readonly="isReadonly"
-        :name="name"
-        :maxlength="maxLength"
-        v-model="value"
+      <input :id="id" :type="inputType" :placeholder="placeholder" :disabled="disabled" :readonly="isReadonly"
+        :name="name" :maxlength="maxLength" v-model="value"
         class="w-full outline-none bg-transparent placeholder-[#000000] placeholder:text-base placeholder-font-normal"
-        :class="{ 'cursor-not-allowed': disabled }"
-        @input="handleInput"
-        @keyup.enter="emit('on-enter')"
-        @blur="emit('blur')"
-        autocomplete="off"
-      />
+        :class="{ 'cursor-not-allowed': disabled }" @input="handleInput" @keyup.enter="emit('on-enter')"
+        @blur="emit('blur')" autocomplete="off" />
 
       <slot name="suffix">
-        <span
-          v-if="type === 'password' && showIcon && !disabled"
-          class="cursor-pointer"
-          @click="togglePassword"
-        >
-          <img
-            :src="isPasswordVisible ? '/icons/open-eyee.png' : '/icons/closed-eye.png'"
-            alt="Toggle"
-          />
+        <span v-if="type === 'password' && showIcon && !disabled" class="cursor-pointer" @click="togglePassword">
+          <img :src="isPasswordVisible ? '/icons/open-eyee.png' : '/icons/closed-eye.png'" alt="Toggle" />
         </span>
       </slot>
     </div>
@@ -107,17 +82,16 @@ const buildValidationSchema = (rules) => {
           .matches(/\d/, 'At least one number')
           .matches(/[!@#$%^&*(),.?":{}|<>]/, 'At least one special character');
         break;
-        case "confirm-password":
-  schema = schema.test(
-    "passwords-match",
-    "Passwords do not match",
-    function (value) {
-      // Get the password parameter from the rule (everything after confirm-password:)
-      const [ruleName, password] = props.rules.split(':');
-      return value === password;
-    }
-  );
-  break;
+      case "confirm-password":
+        schema = schema.test(
+          "passwords-match",
+          "Passwords do not match",
+          function (value) {
+            const [ruleName, password] = props.rules.split(':');
+            return value === password;
+          }
+        );
+        break;
       default:
         break;
     }
@@ -128,20 +102,16 @@ const buildValidationSchema = (rules) => {
 
 let validator = buildValidationSchema(props.rules);
 let { value, errorMessage, setErrors } = useField(props.name, validator, {
-  // Pass the current password value as context
   context: {
-    password: props.modelValue // This won't work as is, we need to modify further
+    password: props.modelValue
   }
 });
 
-// Classes
 const computedInputClasses = computed(() => {
-  return `${props.classes} ${
-    errorMessage.value ? 'border-red-600 ring-red-600' : 'border-gray-300'
-  }`;
+  return `${props.classes} ${errorMessage.value ? 'border-red-600 ring-red-600' : 'border-gray-300'
+    }`;
 });
 
-// Sync with parent
 watch(
   () => props.modelValue,
   (val) => {

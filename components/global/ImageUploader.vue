@@ -7,7 +7,7 @@
             <img :src="img.url" class="object-cover w-full h-full rounded border" />
             <div
               v-if="showColorPicker && img.color"
-              :style="{ backgroundColor: img.color, opacity: 0.4 }"
+              :style="{ backgroundColor: img.color, opacity: 0 }"
               class="absolute inset-0 rounded pointer-events-none"
             ></div>
           </div>
