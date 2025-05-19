@@ -1,9 +1,9 @@
 <template>
-    <div class="bg-[#F2F2F2]  w-screen h-screen">
-        <div class="h-[61px] bg-[#FFFFFF] flex items-center justify-between px-10">
+    <div class="bg-[#FAFAFA]  w-screen h-screen">
+        <div class="w-full h-[61px] bg-[#FFFFFF] flex items-center justify-between  px-6 sm:px-10">
             <span class="text-lg font-bold">Glass Fit</span>
-            <div class="flex items-center gap-4">
-                <button class="flex items-center gap-4">
+            <div class="flex items-center gap-2 sm:gap-4">
+                <button class="flex items-center gap-2 sm:gap-4">
                     <img src="/icons/logout.png" alt="" class="size-[12px]">
                     <span class="text-sm font-normal">Logout</span>
                 </button>
@@ -11,16 +11,16 @@
             </div>
         </div>
 
-        <div class="px-10 mt-6 flex flex-col gap-4">
+        <div class="px-3 sm:px-10 mt-6 flex flex-col gap-6  sm:gap-4 w-full">
+            
             <div class="flex items-center justify-between ">
-                <span class="text-3xl font-bold">Products</span>
-                <base-button theme="default_black" type="primary" @click="Drawer.openSidebar()">
-                    <template #prefix>
-                        <img src="/icons/plus.png" alt="" class="w-5 h-5" />
-                    </template>
-                    Add Product
-                </base-button>
+                <span class="text-xl sm:text-3xl font-bold">Products</span>
+                <button @click="onAddProductClick" class="rounded-lg bg-[#000000] text-[#FFFFFF] border-none flex items-center gap-[8px] py-[10px] px-[16px] transition duration-300 ease-in-out hover:scale-95">
+                        <img src="/icons/plus.png" alt="" class="size-4" />
+                        <span class="text-sm font-medium">Add Product</span>                    
+                </button>
             </div>
+
             <div class="w-full flex gap-2">
                 <base-input v-model="search" name="search" placeholder="Search" wrapper-classes="w-[90%]">
                     <template #prefix>
@@ -35,18 +35,21 @@
                 </base-button>
             </div>
 
+            <ProductTable :products="products" @edit="handleEdit" @delete="handleDelete" />
         </div>
-        <BaseDrawer ref="Drawer" title="Add New Product ">
+
+        <BaseDrawer ref="Drawer" title="Add New Product" width="">
 
             <div class="flex flex-col gap-3">
                 <base-input v-model="productname" name="productname" label="Product Name" rules="required" />
                 <base-input v-model="productprice" name="productprice" label="Product Price" rules="required" />
                 <div>
                     <span class="text-base font-medium">Frame Color</span>
-                    <ImageUploader v-model="frameColors" />
+                    <ImageUploader v-model="frameColors" :show-color-picker="true"  />
+                  <pre>{{ images }}</pre>
                 </div>
                 <span class="text-base font-medium">Product Size</span>
-                <div class="flex gap-2 items-center">
+                <div class="flex flex-wrap gap-2 items-center">
                     <button v-for="size in sizes" :key="size" @click="toggleSize(size)" :class="[
                         'rounded-[30px] w-auto h-[28px] px-4 border font-medium text-sm',
                         selectedSizes.includes(size) ? 'bg-[#E5E5E5] text-black' : 'bg-white text-black'
@@ -56,7 +59,7 @@
                 </div>
                 <div>
                     <span class="text-base font-medium">Upload Photo</span>
-                    <ImageUploader v-model="uploadPhotos" />
+                    <ImageUploader v-model="uploadPhotos" :showColorPicker="false" />
                 </div>
 
                 <div>
@@ -131,148 +134,31 @@
                             <input type="text" v-model="material"
                                 class="border px-5 py-2.5 focus:ring-1 focus:ring-gray-400 w-full outline-none " />
                         </div>
+                        <GlobalDropdown label="Shape" v-model="selectedShape" :options="shapeOptions" />
 
-                        <div class="relative ">
-                            <label class="block mb-1 text-base font-medium">Shape</label>
-
-                            <div class="border px-5 py-2.5 w-full flex justify-between items-center ">
-                                <span class="text-xs sm:text-base font-normal">{{ selectedShape.shapeDropdown ||
-                                    'Square'
-                                    }}</span>
-                                <img src="/icons/dropdown3.png" alt="" class="w-[14px] h-[10px] cursor-pointer"
-                                    @click="toggleShapeDropdown('shapeDropdown')" />
-                            </div>
-
-                            <div v-if="activeShapeDropdown === 'shapeDropdown'"
-                                class="absolute left-0  w-full bg-white shadow-md border border-gray-200 rounded z-10">
-                                <button v-for="option in shapeOptions" :key="option"
-                                    @click.stop="selectShape('shapeDropdown', option)"
-                                    class="block w-full text-left px-4 py-2 hover:bg-gray-100">
-                                    {{ option }}
-                                </button>
-                            </div>
-                        </div>
+                        <GlobalDropdown label="Spring Hinges" v-model="selectedSpringHinges"
+                            :options="springHingesOptions" />
 
 
-                        <div class="relative ">
-                            <label class="block mb-1 text-base font-medium">Spring Hinges</label>
-
-                            <div class="border px-5 py-2.5 w-full flex justify-between items-center ">
-                                <span class="text-xs sm:text-base font-normal">{{
-                                    selectedSpringHinges.springHingesDropdown ||
-                                    'Yes'
-                                    }}</span>
-                                <img src="/icons/dropdown3.png" alt="" class="w-[14px] h-[10px] cursor-pointer"
-                                    @click="toggleSpringHingesDropdown('springHingesDropdown')" />
-                            </div>
-
-                            <div v-if="activeSpringHingesDropdown === 'springHingesDropdown'"
-                                class="absolute left-0  w-full bg-white shadow-md border border-gray-200 rounded z-10">
-                                <button v-for="option in springHingesOptions" :key="option"
-                                    @click.stop="selectSpringHinges('springHingesDropdown', option)"
-                                    class="block w-full text-left px-4 py-2 hover:bg-gray-100">
-                                    {{ option }}
-                                </button>
-                            </div>
-                        </div>
-
-
-                        <div class="relative ">
-                            <label class="block mb-1 text-base font-medium">Progressive/Bifocal Eligible</label>
-
-                            <div class="border px-5 py-2.5 w-full flex justify-between items-center ">
-                                <span class="text-xs sm:text-base font-normal">{{ selectedPB.pbDropdown || 'Yes'
-                                }}</span>
-                                <img src="/icons/dropdown3.png" alt="" class="w-[14px] h-[10px] cursor-pointer"
-                                    @click="togglePBDropdown('pbDropdown')" />
-                            </div>
-
-                            <div v-if="activePBDropdown === 'pbDropdown'"
-                                class="absolute left-0  w-full bg-white shadow-md border border-gray-200 rounded z-10">
-                                <button v-for="option in pbOptions" :key="option"
-                                    @click.stop="selectPB('pbDropdown', option)"
-                                    class="block w-full text-left px-4 py-2 hover:bg-gray-100">
-                                    {{ option }}
-                                </button>
-                            </div>
-                        </div>
-
+                        <GlobalDropdown label="Progressive/Bifocal eligible" v-model="selectedPB"
+                            :options="pbOptions" />
                         <div>
                             <label class="block mb-1 text-base font-medium">Color</label>
                             <input type="text" v-model="color"
                                 class="border px-5 py-2.5 focus:ring-1 focus:ring-gray-400 w-full outline-none " />
                         </div>
 
-                        <div class="relative ">
-                            <label class="block mb-1 text-base font-medium">Gender</label>
-
-                            <div class="border px-5 py-2.5 w-full flex justify-between items-center ">
-                                <span class="text-xs sm:text-base font-normal">{{ selectedGender.genderDropdown ||
-                                    'Male'
-                                    }}</span>
-                                <img src="/icons/dropdown3.png" alt="" class="w-[14px] h-[10px] cursor-pointer"
-                                    @click="toggleGenderDropdown('genderDropdown')" />
-                            </div>
-
-                            <div v-if="activeGenderDropdown === 'genderDropdown'"
-                                class="absolute left-0  w-full bg-white shadow-md border border-gray-200 rounded z-10">
-                                <button v-for="option in genderOptions" :key="option"
-                                    @click.stop="selectGender('genderDropdown', option)"
-                                    class="block w-full text-left px-4 py-2 hover:bg-gray-100">
-                                    {{ option }}
-                                </button>
-                            </div>
-                        </div>
-
+                        <GlobalDropdown label="Gender" v-model="selectedGender" :options="genderOptions" />
                         <div>
                             <label class="block mb-1 text-base font-medium">Type</label>
                             <input type="text" v-model="type"
                                 class="border px-5 py-2.5 focus:ring-1 focus:ring-gray-400 w-full outline-none " />
                         </div>
 
-                        <div class="relative ">
-                            <label class="block mb-1 text-base font-medium">Lens Feature</label>
+                        <GlobalDropdown label="Lens Feature" v-model="selectedLensFeature"
+                            :options="lensFeatureOptions" />
 
-                            <div class="border px-5 py-2.5 w-full flex justify-between items-center ">
-                                <span class="text-xs sm:text-base font-normal">{{
-                                    selectedLensFeature.lensFeatureDropdown ||
-                                    'Squareff'
-                                    }}</span>
-                                <img src="/icons/dropdown3.png" alt="" class="w-[14px] h-[10px] cursor-pointer"
-                                    @click="toggleLensFeatureDropdown('lensFeatureDropdown')" />
-                            </div>
-
-                            <div v-if="activeLensFeatureDropdown === 'lensFeatureDropdown'"
-                                class="absolute left-0  w-full bg-white shadow-md border border-gray-200 rounded z-10">
-                                <button v-for="option in lensFeatureOptions" :key="option"
-                                    @click.stop="selectLensFeature('lensFeatureDropdown', option)"
-                                    class="block w-full text-left px-4 py-2 hover:bg-gray-100">
-                                    {{ option }}
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="relative">
-                            <label class="block mb-1 text-base font-medium">Polarized</label>
-
-                            <div class="border px-5 py-2.5 w-full flex justify-between items-center ">
-                                <span class="text-xs sm:text-base font-normal">{{ selectedPolarized.polarizedDropdown ||
-                                    'Yes'
-                                    }}</span>
-                                <img src="/icons/dropdown3.png" alt="" class="w-[14px] h-[10px] cursor-pointer"
-                                    @click="togglePolarizedDropdown('polarizedDropdown')" />
-                            </div>
-
-                            <div v-if="activePolarizedDropdown === 'polarizedDropdown'"
-                                class="absolute left-0  w-full bg-white shadow-md border border-gray-200 rounded z-10">
-                                <button v-for="option in polarizedOptions" :key="option"
-                                    @click.stop="selectPolarized('polarizedDropdown', option)"
-                                    class="block w-full text-left px-4 py-2 hover:bg-gray-100">
-                                    {{ option }}
-                                </button>
-                            </div>
-                        </div>
-
+                        <GlobalDropdown label="Polarized" v-model="selectedPolarized" :options="polarizedOptions" />
                     </div>
                 </div>
 
@@ -286,42 +172,58 @@
                 </div>
             </template>
         </BaseDrawer>
+
     </div>
 </template>
 
 <script setup>
+const products = ref([
+    {
+        id: 1,
+        name: 'Oakley 009417 Holbrook XL',
+        price: 224,
+        colors: ['#7CC6F4', '#FFFFFF'],
+        sizes: ['Small', 'Medium', 'XL', 'XXL'],
+        createdAt: '22/04/2025, 10:5 AM',
+        sales: 1354,
+        icon: '/icons/g1.png',
+    },
+    {
+        id: 2,
+        name: 'Radiant Sight Frames',
+        price: 52,
+        colors: ['#000000', '#D9D9D9'],
+        sizes: ['Medium', 'XL', 'XXL'],
+        createdAt: '22/04/2025, 10:5 AM',
+        sales: 1354,
+        icon: '/icons/gg1.png',
 
-const frameColors = ref([]);
-const uploadPhotos = ref([]);
+    },
+    {
+        id: 3,
+        name: 'Pure Focus Eyewear',
+        price: 50,
+        colors: ['#E9F3E3', '#FFD6E8', '#C1E5FF', '#B8B8FF'],
+        sizes: ['Small', 'Medium'],
+        createdAt: '22/04/2025, 10:5 AM',
+        sales: 1354,
+        icon: '/icons/g3.png',
+    }
+])
+const handleEdit = (product) => {
+    console.log("Edit:", product);
+};
+
+const handleDelete = (product) => {
+    console.log("Delete:", product);
+};
 
 definePageMeta({
     layout: 'empty',
 });
 
-function DisplayProductDetail() {
-    console.log(productname.value);
-    console.log(productprice.value);
-    console.log(selectedSizes.value);
-    console.log(description.value);
-    console.log(lensWidth.value);
-    console.log(lensHeight.value);
-    console.log(bridgeWidth.value);
-    console.log(bridgeWidth.value);
-    console.log(templeLength.value);
-    console.log(size.value);
-    console.log(material.value);
-    console.log(selectedShape.value);
-    console.log(selectedSpringHinges.value);
-    console.log(selectedPB.value);
-    console.log(color.value);
-    console.log(selectedGender.value);
-    console.log(type.value);
-    console.log(selectedLensFeature.value);
-    console.log(selectedPolarized.value);
-    console.log(frameColors);
-    console.log(uploadPhotos);
-};
-
+const frameColors = ref([]);
+const uploadPhotos = ref([]);
 
 const search = ref('');
 const productname = ref('');
@@ -336,13 +238,81 @@ const material = ref('');
 const color = ref('');
 const type = ref('');
 
-
-
 const Drawer = ref(null);
-
 
 const sizes = ['small', 'medium', 'large', 'XL', 'XXL'];
 const selectedSizes = ref([]);
+
+const shapeOptions = ['Square', 'Rectangle', 'Circle']
+const springHingesOptions = ['Yes', 'No']
+const pbOptions = ['Yes', 'No']
+const genderOptions = ['Male', 'Female']
+const lensFeatureOptions = ['Square', 'Circle']
+const polarizedOptions = ['Yes', 'No']
+
+
+const selectedShape = ref(null)
+const selectedSpringHinges = ref(null)
+const selectedPB = ref(null)
+const selectedGender = ref(null)
+const selectedLensFeature = ref(null)
+const selectedPolarized = ref(null)
+
+function DisplayProductDetail() {
+    Drawer.value.closeSidebar();
+
+    console.log('product name', productname.value);
+    console.log('product price', productprice.value);
+    console.log('frame size', selectedSizes.value);
+    console.log('product desc', description.value);
+    console.log('product lens width', lensWidth.value);
+    console.log('product lens height', lensHeight.value);
+    console.log('product bridge width', bridgeWidth.value);
+    console.log('product temple length', templeLength.value);
+    console.log('product desc', size.value);
+    console.log('product material', material.value);
+    console.log('product shape', selectedShape.value);
+    console.log('product spring hinges', selectedSpringHinges.value);
+    console.log('product PB', selectedPB.value);
+    console.log('product color', color.value);
+    console.log('product gender', selectedGender.value);
+    console.log('product type', type.value);
+    console.log('product lens feature', selectedLensFeature.value);
+    console.log('product polarized', selectedPolarized.value);
+    console.log('product frame color', frameColors);
+    console.log('product photos', uploadPhotos);
+};
+
+function resetProductForm() {
+    productname.value = '';
+    productprice.value = '';
+    description.value = '';
+    lensWidth.value = '';
+    lensHeight.value = '';
+    bridgeWidth.value = '';
+    templeLength.value = '';
+    size.value = '';
+    material.value = '';
+    color.value = '';
+    type.value = '';
+
+    frameColors.value = [];
+    uploadPhotos.value = [];
+
+    selectedSizes.value = [];
+
+    selectedShape.value = null;
+    selectedSpringHinges.value = null;
+    selectedPB.value = null;
+    selectedGender.value = null;
+    selectedLensFeature.value = null;
+    selectedPolarized.value = null;
+}
+
+function onAddProductClick() {
+    resetProductForm();
+    Drawer.value.openSidebar();
+}
 
 function toggleSize(size) {
     const index = selectedSizes.value.indexOf(size);
@@ -352,122 +322,6 @@ function toggleSize(size) {
         selectedSizes.value.splice(index, 1);
     }
 }
-
-
-
-
-// 1
-const activeShapeDropdown = ref(null);
-
-const selectedShape = reactive({
-    shapeDropdown: null,
-});
-
-const shapeOptions = ['Square', 'rectangle', 'circle'];
-
-function toggleShapeDropdown(field) {
-    activeShapeDropdown.value = activeShapeDropdown.value === field ? null : field;
-}
-
-function selectShape(field, value) {
-    selectedShape[field] = value;
-    activeShapeDropdown.value = null;
-}
-
-
-// 2
-
-const activeSpringHingesDropdown = ref(null);
-
-const selectedSpringHinges = reactive({
-    springHingesDropdown: null,
-});
-
-const springHingesOptions = ['Yes', 'No'];
-
-function toggleSpringHingesDropdown(field) {
-    activeSpringHingesDropdown.value = activeSpringHingesDropdown.value === field ? null : field;
-}
-
-function selectSpringHinges(field, value) {
-    selectedSpringHinges[field] = value;
-    activeSpringHingesDropdown.value = null;
-}
-
-// 3
-const activePBDropdown = ref(null);
-
-const selectedPB = reactive({
-    pbDropdown: null,
-});
-
-const pbOptions = ['Yes', 'No'];
-
-function togglePBDropdown(field) {
-    activePBDropdown.value = activePBDropdown.value === field ? null : field;
-}
-
-function selectPB(field, value) {
-    selectedPB[field] = value;
-    activePBDropdown.value = null;
-}
-
-// 4
-const activeGenderDropdown = ref(null);
-
-const selectedGender = reactive({
-    genderDropdown: null,
-});
-
-const genderOptions = ['Male', 'Female'];
-
-function toggleGenderDropdown(field) {
-    activeGenderDropdown.value = activeGenderDropdown.value === field ? null : field;
-}
-
-function selectGender(field, value) {
-    selectedGender[field] = value;
-    activeGenderDropdown.value = null;
-}
-
-
-// 5
-const activeLensFeatureDropdown = ref(null);
-
-const selectedLensFeature = reactive({
-    lensFeatureDropdown: null,
-});
-
-const lensFeatureOptions = ['Square', 'Circle'];
-
-function toggleLensFeatureDropdown(field) {
-    activeLensFeatureDropdown.value = activeLensFeatureDropdown.value === field ? null : field;
-}
-
-function selectLensFeature(field, value) {
-    selectedLensFeature[field] = value;
-    activeLensFeatureDropdown.value = null;
-}
-
-
-// 6
-const activePolarizedDropdown = ref(null);
-
-const selectedPolarized = reactive({
-    polarizedDropdown: null,
-});
-
-const polarizedOptions = ['Yes', 'No'];
-
-function togglePolarizedDropdown(field) {
-    activePolarizedDropdown.value = activePolarizedDropdown.value === field ? null : field;
-}
-
-function selectPolarized(field, value) {
-    selectedPolarized[field] = value;
-    activePolarizedDropdown.value = null;
-}
-
 
 </script>
 

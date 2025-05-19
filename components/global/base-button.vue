@@ -89,7 +89,7 @@ const handleClick = (event) => {
         gray: "bg-white/20 backdrop-blur-sm text-black border border-white hover:bg-white/30",
       },
       link: {
-  primary: "text-[#000000]",
+  primary: "text-[#000000] ",
   blackunderline: "text-[#000000] border-b-2 border-black",
   whiteunderline: "text-[#FFFFFF] border-b-4 border-transparent hover:border-white",
   disable: "opacity-70 border-none cursor-not-allowed text-[#000000]",

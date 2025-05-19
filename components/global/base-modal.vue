@@ -3,19 +3,28 @@
     <div
       v-if="visible"
       ref="modal"
-      class="fixed z-[1000] bg-white border rounded shadow-lg sm:p-4 py-4 px-2  w-full max-w-[70%] md:max-w-[400px] max-h-screen overflow-auto "
+      class="relative fixed z-[1000] bg-white border rounded shadow-lg sm:p-6 py-4 px-2 w-full max-w-[70%] md:max-w-[400px] max-h-screen overflow-auto"
       :style="computedStyle"
     >
-      <div class="flex justify-between items-center mb-2 ">
-        <h2 class="text-base sm::text-lg font-semibold">{{ title }}</h2>
-        <button @click="$emit('close')" class="text-gray-500 hover:text-black">✕</button>
+      <div v-if="title" class="mb-4 pr-8">
+        <h2 class="text-base sm:text-4xl font-semibold">{{ title }}</h2>
       </div>
+
+      <button
+        @click="$emit('close')"
+        class="absolute top-5 right-6 text-gray-500 hover:text-black"
+      >
+        ✕
+      </button>
+
       <div class="flex flex-col gap-4">
         <slot />
       </div>
     </div>
   </Teleport>
 </template>
+
+
 
 <script setup>
 import { ref, watch, nextTick, onMounted, onUnmounted } from 'vue'

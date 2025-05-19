@@ -9,8 +9,8 @@
     <transition name="slide">
       <div 
         v-if="isOpen" 
-        class="fixed top-0 right-0 h-full bg-white shadow-xl z-50 flex flex-col px-6 py-8"
-        :style="{ width: width }"
+        class="fixed top-0 right-0 h-full bg-white shadow-xl z-50 flex flex-col px-6 py-8 w-full sm:w-auto max-w-[500px]"
+        
       >
         <div class="flex justify-between items-center shrink-0 mb-6">
           <slot name="header">
@@ -48,9 +48,5 @@ defineExpose({ openSidebar, closeSidebar });
 
 defineProps({
   title: String,
-  width: {
-    type: String,
-    default: "500px"
-  }
 });
 </script>
