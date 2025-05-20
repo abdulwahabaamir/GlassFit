@@ -19,11 +19,11 @@
                 </div>
 
                 <div class="flex flex-row justify-center mt-2 mb-12">
-                    <base-button label="View More" theme="link" type="blackunderline" @click="" class="w-[80px]"/>
-                        
+                    <base-button label="View More" theme="link" type="blackunderline" @click="" class="w-[80px]" />
+
                 </div>
 
-                <div class="mt-6 w-full overflow-x-auto hidden sm:block">
+                <div class="mt-6 w-full overflow-x-auto hidden md:block">
                     <div class="flex flex-wrap justify-between items-start gap-4">
                         <span class="text-xl sm:text-2xl font-semibold">Frame measurements</span>
 
@@ -82,7 +82,7 @@
                 </div>
 
 
-                <div class="mt-10 w-full hidden sm:block">
+                <div class="mt-10 w-full hidden md:block">
                     <span class="text-lg sm:text-2xl font-semibold">Frame specs</span>
 
                     <table class="w-full border-collapse table-auto mt-2 ">
@@ -129,10 +129,10 @@
                 <!-- Frame Color Selector -->
                 <span class="text-2xl font-semibold mt-6 mb-2">Choose frame color</span>
                 <div class="flex flex-col sm:flex-row gap-2 mb-4">
-                    <div v-for="(images, index) in Object.keys(frameImages)" :key="index" @click="selectImage(index)"
-                        class="cursor-pointer size-[82px] "
-                        :class="{ 'border border-[#000000]': selectedImage == index }">
-                        <img :src="frameImages[index][0]" alt="Frame preview" class="size-[80px] " />
+                    <div v-for="(images, index) in frameImages[currentGlassesId]?.length || 0" :key="index"
+                        @click="selectImage(index)" class="cursor-pointer size-[82px]"
+                        :class="{ 'border border-[#000000]': selectedImage === index }">
+                        <img :src="frameImages[currentGlassesId][index][0]" alt="Frame preview" class="size-[80px]" />
                     </div>
                 </div>
 
@@ -179,36 +179,48 @@
                         ophthalmologist.
                     </h1>
                 </div>
-                <base-button label="Add to Cart" theme="default_black" type="primary" @click="$router.push('/review')"/>
-                <base-button label="Select Lenses" theme="ghost" type="primary" @click=""/>
-                    
+                <base-button label="Add to Cart" theme="default_black" type="primary"
+                    @click="$router.push('/review')" />
+                <base-button label="Select Lenses" theme="ghost" type="primary" @click="scrollToLenses" />
+                <!-- <base-button label="Select Lenses" theme="ghost" type="primary" @click="" /> -->
+
+
+
                 <div class="mt-10">
-  <span class="text-2xl font-semibold">Vision information</span>
-  <div class="flex flex-row items-center justify-between pt-4">
-    <div class="flex items-center gap-1 sm:gap-2">
-      <input
-        id="default-radio-1"
-        type="radio"
-        name="vision"
-        class="size-[18px]"
-        value="single vision"
-        v-model="selectedVisionInformation"
-      />
-      <label for="default-radio-1" class="text-sm sm:text-base font-normal">Single vision</label>
-    </div>
-    <div class="flex items-center gap-1 sm:gap-2">
-      <input
-        id="default-radio-2"
-        type="radio"
-        name="vision"
-        class="size-[18px]"
-        value="progressive vision"
-        v-model="selectedVisionInformation"
-      />
-      <label for="default-radio-2" class="text-sm sm:text-base font-normal">Progressive vision</label>
-    </div>
-  </div>
-</div>
+                    <span class="text-xl sm:text-2xl font-semibold">Choose your vision need</span>
+
+                    <div v-for="(vision, index) in visionOptions" :key="index" @click="selectVision(index)"
+                        selectedVision
+                        class="flex flex-col sm:flex-row  gap-6 p-6 md:px-2 lg:p-6 mt-4 border  sm:items-center cursor-pointer"
+                        :class="{
+                            'border-[#000000] ': selectedVision === index,
+                            'border-[#D9D9D9]': selectedVision !== index
+                        }">
+                        <img :src="vision.image" :alt="vision.type"
+                            class="w-[115px] h-[91px] md:w-[90px] md:h-[70px] lg:w-[115px] lg:h-[91px]">
+                        <div class="flex flex-col">
+                            <span class="text-xl font-semibold">{{ vision.type }}</span>
+                            <span class="text-base font-normal text-justify">{{ vision.description }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- <div class="mt-10">
+                    <span class="text-2xl font-semibold">Vision information</span>
+                    <div class="flex flex-row items-center justify-between pt-4">
+                        <div class="flex items-center gap-1 sm:gap-2">
+                            <input id="default-radio-1" type="radio" name="vision" class="size-[18px]"
+                                value="single vision" v-model="selectedVisionInformation" />
+                            <label for="default-radio-1" class="text-sm sm:text-base font-normal">Single vision</label>
+                        </div>
+                        <div class="flex items-center gap-1 sm:gap-2">
+                            <input id="default-radio-2" type="radio" name="vision" class="size-[18px]"
+                                value="progressive vision" v-model="selectedVisionInformation" />
+                            <label for="default-radio-2" class="text-sm sm:text-base font-normal">Progressive
+                                vision</label>
+                        </div>
+                    </div>
+                </div> -->
 
 
                 <div class="flex flex-col  gap-2 mt-8">
@@ -287,7 +299,9 @@
                                     </div>
                                 </td>
 
-                                <td class="border-2 border-[#E8EBED] p-1 sm:p-2 text-xs sm:text-base">None</td>
+                                <td class="border-2 border-[#E8EBED] p-1 sm:p-2 text-xs sm:text-base">
+                                    <input type="text" class="w-full bg-transparent focus:outline-none" />
+                                </td>
                             </tr>
 
                             <tr>
@@ -334,7 +348,10 @@
                                     </div>
                                 </td>
 
-                                <td class="border-2 border-[#E8EBED] p-1 sm:p-2 text-xs sm:text-base">None</td>
+                                <td class="border-2 border-[#E8EBED] p-1 sm:p-2 text-xs sm:text-base">
+                                    <input type="text" class="w-full bg-transparent focus:outline-none" />
+                                </td>
+
                             </tr>
                         </tbody>
                     </table>
@@ -373,7 +390,7 @@
                 </div>
 
 
-                <div class="mt-6 w-full overflow-x-auto sm:hidden">
+                <div class="mt-6 w-full overflow-x-auto md:hidden">
                     <div class="flex flex-wrap justify-between items-start gap-4">
                         <span class="text-xl sm:text-2xl font-semibold">Frame measurements</span>
 
@@ -432,7 +449,7 @@
                 </div>
 
 
-                <div class="mt-10 w-full  sm:hidden">
+                <div class="mt-10 w-full  md:hidden">
                     <span class="text-lg sm:text-2xl font-semibold">Frame specs</span>
 
                     <table class="w-full border-collapse table-auto mt-2 ">
@@ -459,31 +476,7 @@
                     </table>
                 </div>
 
-
-
-
-
-                <div>
-                    <span class="text-xl sm:text-2xl font-semibold">Choose your vision need</span>
-
-                    <div v-for="(vision, index) in visionOptions" :key="index" @click="selectVision(index)"
-                        selectedVision
-                        class="flex flex-col sm:flex-row  gap-6 p-6 md:px-2 lg:p-6 mt-4 border  sm:items-center cursor-pointer"
-                        :class="{
-                            'border-[#000000] ': selectedVision === index,
-                            'border-[#D9D9D9]': selectedVision !== index
-                        }">
-                        <img :src="vision.image" :alt="vision.type"
-                            class="w-[115px] h-[91px] md:w-[90px] md:h-[70px] lg:w-[115px] lg:h-[91px]">
-                        <div class="flex flex-col">
-                            <span class="text-xl font-semibold">{{ vision.type }}</span>
-                            <span class="text-base font-normal text-justify">{{ vision.description }}</span>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="mt-8 flex flex-col gap-4 ">
+                <div ref="lensSection" class="flex flex-col gap-4">
                     <span class="text-base sm:text-lg md:text-2xl font-semibold">Choose your lens color</span>
                     <div class="flex flex-col sm:flex-row  gap-6 md:gap-2  lg:gap-6">
                         <div v-for="(lens, index) in lensOptions" :key="index" @click="selectLens(index)"
@@ -507,15 +500,20 @@
 </template>
 <script setup>
 const route = useRoute();
-const selectedVisionInformation = ref('single');
 
-watch(selectedVisionInformation, (newValue) => {
-  console.log('Selected Vision Information:', newValue);
-});
+const lensSection = ref(null)
+
+const scrollToLenses = () => {
+    lensSection.value?.scrollIntoView({ behavior: 'smooth' })
+}
+// const selectedVisionInformation = ref('single');
+
+// watch(selectedVisionInformation, (newValue) => {
+//     console.log('Selected Vision Information:', newValue);
+// });
 
 
-const id = computed(() => route.query.id);
-console.log('glasses id', id.value)
+
 
 const activeDropdown = ref(null);
 
@@ -568,50 +566,50 @@ const frameSpecs = [
 
 // frame color options
 const frameImages = ref({
-    0: [
-        '/icons/d0.png',
-        '/icons/d1.png',
-        '/icons/d2.png',
-        '/icons/d3.png',
-        '/icons/d4.png',
-
-
-    ],
     1: [
-        '/icons/g1.png',
-        '/icons/g1.png',
-        '/icons/g1.png',
-        '/icons/g1.png',
-        '/icons/g1.png',
-
+        ["/icons/d0.png", "/icons/d1.png", "/icons/d2.png", "/icons/d3.png", "/icons/d4.png"], // frameColor 0
+        ["/icons/g1.png", "/icons/g1.png", "/icons/g1.png", "/icons/g1.png", "/icons/g1.png"], // frameColor 1
+        ["/icons/g4.png", "/icons/g4.png", "/icons/g4.png", "/icons/g4.png", "/icons/g4.png"], // frameColor 2
+        ["/icons/g3.png", "/icons/g3.png", "/icons/g3.png", "/icons/g3.png", "/icons/g3.png"], // frameColor 3
     ],
     2: [
-        '/icons/g4.png',
-        '/icons/g4.png',
-        '/icons/g4.png',
-        '/icons/g4.png',
-        '/icons/g4.png',
+        ["/icons/d0.png", "/icons/d1.png", "/icons/d2.png", "/icons/d3.png", "/icons/d4.png"],
+        ["/icons/g1.png", "/icons/g1.png", "/icons/g1.png", "/icons/g1.png", "/icons/g1.png"],
+        ["/icons/g4.png", "/icons/g4.png", "/icons/g4.png", "/icons/g4.png", "/icons/g4.png"],
+        ["/icons/g3.png", "/icons/g3.png", "/icons/g3.png", "/icons/g3.png", "/icons/g3.png"],
+    ]
+});
+const selectedImage = ref(0); // Default to first frame color
+const currentGlassesId = ref(null);
 
-
-    ],
-    3: [
-        '/icons/g3.png',
-        '/icons/g3.png',
-        '/icons/g3.png',
-        '/icons/g3.png',
-        '/icons/g3.png',
-    ],
+// Compute active images based on selected ID and frame color
+const activeImages = computed(() => {
+    if (!currentGlassesId.value || !frameImages.value[currentGlassesId.value]) {
+        return [];
+    }
+    return frameImages.value[currentGlassesId.value][selectedImage.value];
 });
 
+// Set the initial glasses ID from route
+onMounted(() => {
+    currentGlassesId.value = Number(route.query.id) || 1;
+});
 
-const selectedImage = ref(null);
-const activeImages = ref([]);
-
+// Function to select a frame color
 const selectImage = (index) => {
     selectedImage.value = index;
-    activeImages.value = frameImages.value[index] || [];
-    console.log('Active Image', activeImages.value)
 };
+
+// const id = computed(() => route.query.id);
+// console.log('glasses id', id.value)
+// const selectedImage = ref(null);
+// const activeImages = ref([]);
+
+// const selectImage = (index) => {
+//     selectedImage.value = index;
+//     activeImages.value = frameImages.value[index] || [];
+//     console.log('Active Image', activeImages.value)
+// };
 
 
 
@@ -636,7 +634,7 @@ const selectVision = (index) => {
     selectedVision.value = index;
     selectedVisionValue.value = visionOptions.value[index].type
     console.log('Selected vision:', visionOptions.value[index]);
-    console.log('Selected vision Type:', selectedVisionValue.value );
+    console.log('Selected vision Type:', selectedVisionValue.value);
 
 };
 
@@ -667,7 +665,7 @@ const selectLens = (index) => {
     selectedLens.value = index;
     selectedLensValue.value = lensOptions.value[index].color;
     console.log('Selected lens:', lensOptions.value[index]);
-    console.log('Selected lens Color:', selectedLensValue.value );
+    console.log('Selected lens Color:', selectedLensValue.value);
 };
 
 </script>
