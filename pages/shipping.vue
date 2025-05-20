@@ -6,38 +6,86 @@
       </h1>
 
       <base-input v-model="form.name" name="fullname" label="Your Full Name" rules="required" />
-      <base-input v-model="form.phoneno" name="phoneno" label="Phone No" rules="required"/>
+      <base-input v-model="form.phoneno" name="phoneno" label="Phone No" rules="required" />
       <base-input v-model="form.email" name="email" label="Email" rules="required|email" />
-      <base-input v-model="form.addressline1" name="addressline1" label="Address Line 1"  rules="required"/>
-      <base-input v-model="form.addressline2" name="addressline2" label="Address Line 2" rules="required"/>
-      <base-input v-model="form.zipcode" name="zipcode" label="Zip Code" rules="required"/>
-      <!-- <base-input v-model="form.country" name="country" label="Country" wrapper-classes="w-full" /> -->
-      <label for="country" class="text-base font-medium">Country</label>
-      <select v-model="form.country" id="country"
-        class="h-[51px] px-[20px] bg-white border   focus:ring-1 focus:ring-gray-400  outline-none w-full">
-        <option disabled value="">Please select one</option>
-        <option v-for="country in countries" :key="country.code">
-          {{ country.name }}
-        </option>
-      </select>
+      <base-input v-model="form.addressline1" name="addressline1" label="Address Line 1" rules="required" />
+      <base-input v-model="form.addressline2" name="addressline2" label="Address Line 2" rules="required" />
+      <base-input v-model="form.zipcode" name="zipcode" label="Zip Code" rules="required" />
 
-      <base-button label="Continue" theme="default_black" type="primary" @click="$router.push('/bag')" class="w-[180px]" /> 
+      
+      <div class="relative" @click.stop>
+        <label class="block mb-1 text-base font-medium">Select a country</label>
+
+        <button @click="toggleDropdown"
+          class="border border-gray-300 flex items-center  p-[20px]  w-full text-left flex justify-between items-center"
+          :class="{ 'focus-within:ring-1 focus-within:ring-gray-400': isOpen, 'text-gray-400': !form.country }">
+          <span>{{ form.country }}</span>
+          <img src="/icons/dropdown2.png" alt="">
+
+        </button>
+        <div v-show="isOpen"
+          class="absolute z-50  w-full max-h-60 overflow-y-auto bg-white border border-gray-400  shadow-lg">
+          <input v-model="searchTerm" type="text" placeholder="Search countries..."
+            class="w-full p-3 sticky top-0 bg-white z-10 outline-none" @click.stop />
+          <div v-for="country in filteredCountries" :key="country" @click="selectCountry(country)"
+            class="p-2.5 hover:bg-gray-100 cursor-pointer" :class="{ 'bg-gray-200': form.country === country }">
+            {{ country }}
+          </div>
+        </div>
+      </div>
+
+
+
+
+      <base-button label="Continue" theme="default_black" type="primary" @click="$router.push('/bag')"
+        class="w-[180px]" />
     </div>
   </div>
 </template>
 
 <script setup>
+import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { getNames } from 'country-list'
 
 const countries = ref([])
-onMounted(async () => {
-  try {
-    const res = await fetch('/countries.json')
-    if (!res.ok) throw new Error('Failed to load db.json')
-    countries.value = await res.json()
-  } catch (err) {
-    console.error('Error loading countries:', err)
-  }
+const isOpen = ref(false)
+const searchTerm = ref('')
+
+const filteredCountries = computed(() => {
+  if (!searchTerm.value) return countries.value
+  return countries.value.filter(country =>
+    country.toLowerCase().includes(searchTerm.value.toLowerCase())
+  )
 })
+
+const toggleDropdown = () => {
+  isOpen.value = !isOpen.value
+  if (isOpen.value) {
+    searchTerm.value = ''
+    document.addEventListener('click', closeDropdown)
+  } else {
+    document.removeEventListener('click', closeDropdown)
+  }
+}
+
+const selectCountry = (country) => {
+  form.value.country = country
+  closeDropdown()
+}
+
+const closeDropdown = () => {
+  isOpen.value = false
+  document.removeEventListener('click', closeDropdown)
+}
+
+onMounted(() => {
+  countries.value = getNames().sort()
+})
+
+onUnmounted(() => {
+  document.removeEventListener('click', closeDropdown)
+})
+
 const form = ref({
   name: '',
   phoneno: '',

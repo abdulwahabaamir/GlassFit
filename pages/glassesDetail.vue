@@ -171,9 +171,17 @@
                         Find Your Size
                     </base-button>
                 </div>
-                <div class="flex flex-row gap-4 mb-4">
-                    <input id="default-checkbox" type="checkbox" value="" class="size-6 mt-[7px] ">
-                    <h1 class=" flex flex-row text-justify w-[94%]">
+                <div class="flex items-start gap-4 mb-4 ">
+                     <label class="relative inline-block size-[24px] mt-1.5">
+                        <input v-model="rememberMePrescriptionValues" type="checkbox"
+                            class="peer appearance-none w-full h-full border border-[#E4E4E7]  cursor-pointer checked:bg-white" />
+                        <svg class="absolute top-0 left-0 w-full h-full hidden peer-checked:block pointer-events-none"
+                            viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </label>
+                    <h1 class=" flex flex-row text-justify w-[95%]">
                         By clicking this box, I confirm that the prescription values entered above are taken from a
                         unexpired written prescription issued to me, signed by a licensed optometrist or
                         ophthalmologist.
@@ -214,7 +222,15 @@
                             to read your
                             prescription</span><img src="/icons/i.png" class="size-4"></div>
                     <div class="flex items-center gap-2">
-                        <input id="default-checkbox-2" type="checkbox" value="" class="size-4 sm:size-6 ">
+                         <label class="relative inline-block size-[24px]">
+                        <input v-model="rememberMePrescriptionBothEye" type="checkbox"
+                            class="peer appearance-none w-full h-full border border-[#E4E4E7]  cursor-pointer checked:bg-white" />
+                        <svg class="absolute top-0 left-0 w-full h-full hidden peer-checked:block pointer-events-none"
+                            viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </label>
                         <span class="text-sm sm:text-base font-normal ">Same prescription for both eyes</span>
                     </div>
                 </div>
@@ -223,15 +239,15 @@
                     <table class="min-w-full">
                         <thead>
                             <tr class="">
-                                <th class="border-2 border-[#E8EBED] "></th>
+                                <th class="border-2 border-[#E8EBED] w-1/4 "></th>
                                 <th
-                                    class="border-t-2 border-l-2 border-[#E8EBED] bg-[#F1F3F4] p-1 sm:p-2 text-left text-xs sm:text-base font-normal">
+                                    class="border-t-2 border-l-2 border-[#E8EBED] bg-[#F1F3F4] p-1 sm:p-2 text-left text-xs sm:text-base font-normal  w-1/4">
                                     Sphere (SPH)</th>
                                 <th
-                                    class="border-t-2 border-[#E8EBED] bg-[#F1F3F4] p-1 sm:p-2 text-left text-xs sm:text-base font-normal">
+                                    class="border-t-2 border-[#E8EBED] bg-[#F1F3F4] p-1 sm:p-2 text-left text-xs sm:text-base font-normal  w-1/4">
                                     Cylinder (CYL)</th>
                                 <th
-                                    class="border-t-2 border-r-2 border-[#E8EBED] bg-[#F1F3F4] p-1 sm:p-2 text-left text-xs sm:text-base font-normal">
+                                    class="border-t-2 border-r-2 border-[#E8EBED] bg-[#F1F3F4] p-1 sm:p-2 text-left text-xs sm:text-base font-normal w-1/4">
                                     Axis</th>
                             </tr>
                         </thead>
@@ -366,7 +382,15 @@
                 </div>
 
                 <div class="flex items-center gap-2 mt-2 mb-8">
-                    <input id="default-checkbox-3" type="checkbox" value="" class="size-6 ">
+                     <label class="relative inline-block size-[24px]">
+                        <input v-model="rememberMe2PD" type="checkbox"
+                            class="peer appearance-none w-full h-full border border-[#E4E4E7]  cursor-pointer checked:bg-white" />
+                        <svg class="absolute top-0 left-0 w-full h-full hidden peer-checked:block pointer-events-none"
+                            viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </label>
                     <span class="text-base font-normal ">I have 2 PD numbers</span>
                 </div>
 
@@ -483,6 +507,9 @@
 const route = useRoute();
 
 const lensSection = ref(null)
+const rememberMePrescriptionValues = ref(false)
+const rememberMePrescriptionBothEye = ref(false)
+const rememberMe2PD = ref(false)
 
 const scrollToLenses = () => {
     lensSection.value?.scrollIntoView({ behavior: 'smooth' })
