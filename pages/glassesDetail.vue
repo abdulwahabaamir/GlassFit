@@ -150,19 +150,19 @@
                         <img src="/icons/blacktick.png" class="h-[7.5px] w-[11px]">
                         <span class="text-base font-normal">Prescription eligible</span>
                     </div>
-                    <div class="flex flex-row gap-2 items-start"> <!-- Changed to items-start -->
-                        <div class="flex gap-2 items-center flex-shrink-0"> <!-- Wrapped tick and text -->
+                    <div class="flex flex-row gap-2 items-start"> 
+                        <div class="flex gap-2 items-center flex-shrink-0"> 
                             <img src="/icons/blacktick.png" class="h-[7.5px] w-[11px]">
                             <span class="text-base font-normal">Free shipping and returns</span>
                         </div>
-                        <img src="/icons/questionmark.png" class="size-[16px] mt-[2px]"> <!-- Added small margin-top -->
+                        <img src="/icons/questionmark.png" class="size-[16px] mt-[2px]"> 
                     </div>
-                    <div class="flex flex-row gap-2 items-start"> <!-- Changed to items-start -->
-                        <div class="flex gap-2 items-center flex-shrink-0"> <!-- Wrapped tick and text -->
+                    <div class="flex flex-row gap-2 items-start"> 
+                        <div class="flex gap-2 items-center flex-shrink-0"> 
                             <img src="/icons/blacktick.png" class="h-[7.5px] w-[11px]">
                             <span class="text-base font-normal">100% money back guaranteed</span>
                         </div>
-                        <img src="/icons/questionmark.png" class="size-[16px] mt-[2px]"> <!-- Added small margin-top -->
+                        <img src="/icons/questionmark.png" class="size-[16px] mt-[2px]">
                     </div>
                 </div>
                 <div class="flex flex-row gap-10 items-center my-6">
@@ -182,7 +182,6 @@
                 <base-button label="Add to Cart" theme="default_black" type="primary"
                     @click="$router.push('/review')" />
                 <base-button label="Select Lenses" theme="ghost" type="primary" @click="scrollToLenses" />
-                <!-- <base-button label="Select Lenses" theme="ghost" type="primary" @click="" /> -->
 
 
 
@@ -204,24 +203,6 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- <div class="mt-10">
-                    <span class="text-2xl font-semibold">Vision information</span>
-                    <div class="flex flex-row items-center justify-between pt-4">
-                        <div class="flex items-center gap-1 sm:gap-2">
-                            <input id="default-radio-1" type="radio" name="vision" class="size-[18px]"
-                                value="single vision" v-model="selectedVisionInformation" />
-                            <label for="default-radio-1" class="text-sm sm:text-base font-normal">Single vision</label>
-                        </div>
-                        <div class="flex items-center gap-1 sm:gap-2">
-                            <input id="default-radio-2" type="radio" name="vision" class="size-[18px]"
-                                value="progressive vision" v-model="selectedVisionInformation" />
-                            <label for="default-radio-2" class="text-sm sm:text-base font-normal">Progressive
-                                vision</label>
-                        </div>
-                    </div>
-                </div> -->
-
 
                 <div class="flex flex-col  gap-2 mt-8">
                     <span class="text-xl sm:text-2xl font-semibold">Enter your prescription</span>
@@ -506,11 +487,7 @@ const lensSection = ref(null)
 const scrollToLenses = () => {
     lensSection.value?.scrollIntoView({ behavior: 'smooth' })
 }
-// const selectedVisionInformation = ref('single');
 
-// watch(selectedVisionInformation, (newValue) => {
-//     console.log('Selected Vision Information:', newValue);
-// });
 
 
 
@@ -571,12 +548,6 @@ const frameImages = ref({
         ["/icons/g1.png", "/icons/g1.png", "/icons/g1.png", "/icons/g1.png", "/icons/g1.png"], // frameColor 1
         ["/icons/g4.png", "/icons/g4.png", "/icons/g4.png", "/icons/g4.png", "/icons/g4.png"], // frameColor 2
         ["/icons/g3.png", "/icons/g3.png", "/icons/g3.png", "/icons/g3.png", "/icons/g3.png"], // frameColor 3
-    ],
-    2: [
-        ["/icons/d0.png", "/icons/d1.png", "/icons/d2.png", "/icons/d3.png", "/icons/d4.png"],
-        ["/icons/g1.png", "/icons/g1.png", "/icons/g1.png", "/icons/g1.png", "/icons/g1.png"],
-        ["/icons/g4.png", "/icons/g4.png", "/icons/g4.png", "/icons/g4.png", "/icons/g4.png"],
-        ["/icons/g3.png", "/icons/g3.png", "/icons/g3.png", "/icons/g3.png", "/icons/g3.png"],
     ]
 });
 const selectedImage = ref(0); // Default to first frame color
@@ -600,16 +571,7 @@ const selectImage = (index) => {
     selectedImage.value = index;
 };
 
-// const id = computed(() => route.query.id);
-// console.log('glasses id', id.value)
-// const selectedImage = ref(null);
-// const activeImages = ref([]);
 
-// const selectImage = (index) => {
-//     selectedImage.value = index;
-//     activeImages.value = frameImages.value[index] || [];
-//     console.log('Active Image', activeImages.value)
-// };
 
 
 
