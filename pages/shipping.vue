@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-white w-full flex justify-center">
+  <div class="bg-white w-full flex justify-center ">
     <div class="pt-40 pb-20 w-[80%] sm:w-[65%] max-w-4xl flex flex-col gap-6">
       <h1 class="font-semibold text-2xl sm:text-4xl text-black mb-2">
         Shipping Information

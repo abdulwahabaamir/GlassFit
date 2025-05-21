@@ -16,7 +16,7 @@
 
       <slot name="suffix">
         <span v-if="type === 'password' && showIcon && !disabled" class="cursor-pointer" @click="togglePassword">
-          <img :src="isPasswordVisible ? '/icons/eye.svg' : '/icons/closed-eye.png'" alt="Toggle" class="size-[16px]" />
+          <img :src="isPasswordVisible ? '/icons/eye-open.png' : '/icons/closed-eye.png'" alt="Toggle" class="size-[16px]" />
         </span>
       </slot>
     </div>

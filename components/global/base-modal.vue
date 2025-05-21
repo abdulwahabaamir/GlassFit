@@ -7,7 +7,7 @@
     >
       <div
         ref="modal"
-        class="absolute bg-white border shadow-lg p-4 w-full max-w-[400px] flex flex-col gap-2"
+        class="absolute bg-white border shadow-lg p-4 w-full max-w-[400px] flex flex-col gap-4"
         :style="computedStyle"
         @click.stop
       >

@@ -99,7 +99,7 @@
           <img src="/icons/pexels-donaldtong94-39716.jpg" alt="" class="w-1/2 object-cover " />
         </div>
         <div class="flex gap-4 h-[54%]">
-          <img src="/icons/pexels-alexandr-borecky-128389-393044.jpg" alt="" class="w-[30%] object-cover " />
+          <img src="/icons/pexels-alexandr-borecky-128389-393044.jpg" alt="" class="w-[30%] object-cover border border-gray-100" />
           <img src="/icons/pexels-alexandr-borecky-128389-393043.jpg" alt="" class="w-[70%] object-cover " />
         </div>
       </div>

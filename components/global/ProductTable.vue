@@ -22,7 +22,16 @@
         <tbody class="text-sm font-normal bg-[#FFFFFF]">
           <tr v-for="product in products" :key="product.id" class="border-b ">
             <td class="px-3 sm:px-4 md:px-6 py-4 flex items-center gap-3  ">
-              <input type="checkbox" class="size-5">
+              <!-- <input type="checkbox" class="size-5"> -->
+               <label class="relative inline-block size-[19px]">
+                        <input v-model="product.checked" type="checkbox"
+                            class="peer appearance-none w-full h-full border border-[#E4E4E7] rounded-md cursor-pointer checked:bg-white" />
+                        <svg class="absolute top-0 left-0 w-full h-full hidden peer-checked:block pointer-events-none"
+                            viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </label>
               <img :src="product.icon" alt="" class="size-7">
               <span class="font-medium truncate max-w-[120px] md:max-w-[180px]">{{ product.name }}</span>
             </td>
@@ -61,6 +70,8 @@ defineProps({
     required: true,
   },
 });
+
+
 
 defineEmits(['edit', 'delete']);
 </script>

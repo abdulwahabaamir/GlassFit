@@ -3,8 +3,8 @@
         <div class="w-full h-[61px] bg-[#FFFFFF] flex items-center justify-between  px-6 sm:px-10">
             <span class="text-lg font-bold">Glass Fit</span>
             <div class="flex items-center gap-2 sm:gap-4">
-                <button class="flex items-center gap-2 sm:gap-4">
-                    <img src="/icons/logout.png" alt="" class="size-[12px]">
+                <button class="flex items-center gap-2 sm:gap-4" @click="LogoutAdmin">
+                    <img src="/icons/logout.png" alt="Logout" class="size-[12px]">
                     <span class="text-sm font-normal">Logout</span>
                 </button>
                 <img src="/icons/profileimage.png" alt="" class="size-[36px]">
@@ -176,6 +176,13 @@
 </template>
 
 <script setup>
+import { useRouter } from 'vue-router' 
+const router = useRouter()
+function LogoutAdmin(){
+  router.push('/login') 
+    
+};
+
 const products = ref([
     {
         id: 1,
