@@ -6,7 +6,9 @@
       </h1>
 
       <base-input v-model="form.name" name="fullname" label="Your Full Name" rules="required" />
-      <base-input v-model="form.phoneno" name="phoneno" label="Phone No" rules="required" />
+      <!-- <base-input v-model="form.phoneno" name="phoneno" label="Phone No" rules="required" /> -->
+       <!-- <vue-tel-input v-model="form.phoneno" mode="international"></vue-tel-input> -->
+      <PhoneInput v-model="form.phoneNumber" />
       <base-input v-model="form.email" name="email" label="Email" rules="required|email" />
       <base-input v-model="form.addressline1" name="addressline1" label="Address Line 1" rules="required" />
       <base-input v-model="form.addressline2" name="addressline2" label="Address Line 2" rules="required" />
@@ -37,8 +39,10 @@
 
 
 
-      <base-button label="Continue" theme="default_black" type="primary" @click="$router.push('/bag')"
+      <base-button label="Continue" theme="default_black" type="primary" @click="DisplayProductDetail"
         class="w-[180px]" />
+      <!-- <base-button label="Continue" theme="default_black" type="primary" @click="$router.push('/bag')"
+        class="w-[180px]" /> -->
     </div>
   </div>
 </template>
@@ -46,10 +50,30 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { getNames } from 'country-list'
-
+import { VueTelInput} from 'vue-tel-input'
+import "vue-tel-input/dist/vue-tel-input.css"
 const countries = ref([])
 const isOpen = ref(false)
 const searchTerm = ref('')
+const form = ref({
+  name: '',
+  phoneNumber: '',
+  email: '',
+  addressline1: '',
+  addressline2: '',
+  zipcode: '',
+  country: '',
+});
+function DisplayProductDetail() {
+  console.log(form.value.name);
+  console.log(form.value.phoneNumber);
+  console.log(form.value.email);
+  console.log(form.value.addressline1);
+  console.log(form.value.addressline2);
+  console.log(form.value.zipcode);
+  console.log(form.value.country);
+
+};
 
 const filteredCountries = computed(() => {
   if (!searchTerm.value) return countries.value
@@ -86,13 +110,5 @@ onUnmounted(() => {
   document.removeEventListener('click', closeDropdown)
 })
 
-const form = ref({
-  name: '',
-  phoneno: '',
-  email: '',
-  addressline1: '',
-  addressline2: '',
-  zipcode: '',
-  country: '',
-});
+
 </script>
