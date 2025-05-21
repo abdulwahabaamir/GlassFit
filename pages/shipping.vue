@@ -6,7 +6,7 @@
       </h1>
 
       <base-input v-model="form.name" name="fullname" label="Your Full Name" rules="required" />
-      <base-input v-model="form.phoneno" name="phoneno" label="Phone No" rules="required" />
+      <PhoneInput v-model="form.phoneno" />
       <base-input v-model="form.email" name="email" label="Email" rules="required|email" />
       <base-input v-model="form.addressline1" name="addressline1" label="Address Line 1" rules="required" />
       <base-input v-model="form.addressline2" name="addressline2" label="Address Line 2" rules="required" />
@@ -33,11 +33,7 @@
           </div>
         </div>
       </div>
-
-
-
-
-      <base-button label="Continue" theme="default_black" type="primary" @click="$router.push('/bag')"
+      <base-button label="Continue" theme="default_black" type="primary" @click="DisplayShippingDetailAndNavigateToBag"
         class="w-[180px]" />
     </div>
   </div>
@@ -46,11 +42,23 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { getNames } from 'country-list'
+import { useRouter } from 'vue-router' 
+const router = useRouter()
 
 const countries = ref([])
 const isOpen = ref(false)
 const searchTerm = ref('')
-
+function DisplayShippingDetailAndNavigateToBag() {
+  console.log(form.value.name)
+  console.log(form.value.phoneno)
+  console.log(form.value.email)
+  console.log(form.value.addressline1)
+  console.log(form.value.addressline2)
+  console.log(form.value.zipcode)
+  console.log(form.value.country)
+  
+  router.push('/bag') 
+}
 const filteredCountries = computed(() => {
   if (!searchTerm.value) return countries.value
   return countries.value.filter(country =>
@@ -88,7 +96,7 @@ onUnmounted(() => {
 
 const form = ref({
   name: '',
-  phoneno: '',
+  phoneNumber: '',
   email: '',
   addressline1: '',
   addressline2: '',
