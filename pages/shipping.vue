@@ -1,44 +1,61 @@
 <template>
-  <div class="bg-white w-full  flex justify-center">
+  <div class="bg-white w-full flex justify-center">
     <div class="pt-40 pb-20 w-[80%] sm:w-[65%] max-w-4xl flex flex-col gap-6">
-      <h1 class="font-semibold text-2xl sm:text-3xl sm:text-4xl text-black mb-2">
+      <h1 class="font-semibold text-2xl sm:text-4xl text-black mb-2">
         Shipping Information
       </h1>
 
       <base-input v-model="form.name" name="fullname" label="Your Full Name" rules="required" />
-      <PhoneInput v-model="form.phoneno" />
+      <PhoneInput v-model="form.phoneNumber" />
       <base-input v-model="form.email" name="email" label="Email" rules="required|email" />
       <base-input v-model="form.addressline1" name="addressline1" label="Address Line 1" rules="required" />
       <base-input v-model="form.addressline2" name="addressline2" label="Address Line 2" rules="required" />
       <base-input v-model="form.zipcode" name="zipcode" label="Zip Code" rules="required" />
 
-      
       <div class="relative" @click.stop>
         <label class="block mb-1 text-base font-medium">Select a country</label>
-
-        <button @click="toggleDropdown"
-          class="border border-gray-300 flex items-center  p-[20px]  w-full text-left flex justify-between items-center"
-          :class="{ 'focus-within:ring-1 focus-within:ring-gray-400': isOpen, 'text-gray-400': !form.country }">
-          <span>{{ form.country }}</span>
+        <button 
+          @click="toggleDropdown"
+          class="border border-gray-300 flex items-center p-3 w-full text-left justify-between"
+          :class="{ 'focus-within:ring-1 focus-within:ring-gray-400': isOpen, 'text-gray-400': !form.country }"
+          aria-haspopup="true"
+          :aria-expanded="isOpen"
+        >
+          <span>{{ form.country || 'Select a country' }}</span>
           <img src="/icons/dropdown2.png" alt="">
-
         </button>
-        <div v-show="isOpen"
-          class="absolute z-50  w-full max-h-60 overflow-y-auto bg-white border border-gray-400  shadow-lg">
-          <input v-model="searchTerm" type="text" placeholder="Search countries..."
-            class="w-full p-3 sticky top-0 bg-white z-10 outline-none" @click.stop />
-          <div v-for="country in filteredCountries" :key="country" @click="selectCountry(country)"
-            class="p-2.5 hover:bg-gray-100 cursor-pointer" :class="{ 'bg-gray-200': form.country === country }">
+        <div 
+          v-show="isOpen"
+          class="absolute z-50 w-full max-h-60 overflow-y-auto bg-white border border-gray-400 shadow-lg"
+        >
+          <input 
+            v-model="searchTerm" 
+            type="text" 
+            placeholder="Search countries..."
+            class="w-full p-3 sticky top-0 bg-white z-10 outline-none" 
+            @click.stop 
+          />
+          <div 
+            v-for="country in filteredCountries" 
+            :key="country" 
+            @click="selectCountry(country)"
+            class="p-2.5 hover:bg-gray-100 cursor-pointer" 
+            :class="{ 'bg-gray-200': form.country === country }"
+          >
             {{ country }}
           </div>
         </div>
       </div>
-      <base-button label="Continue" theme="default_black" type="primary" @click="DisplayShippingDetailAndNavigateToBag"
-        class="w-[180px]" />
+      <base-button 
+        label="Continue" 
+        theme="default_black" 
+        type="primary" 
+        @click="DisplayShippingDetailAndNavigateToBag"
+        class="w-[180px]" 
+      />
     </div>
   </div>
 </template>
-
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { getNames } from 'country-list'
@@ -50,7 +67,7 @@ const isOpen = ref(false)
 const searchTerm = ref('')
 function DisplayShippingDetailAndNavigateToBag() {
   console.log(form.value.name)
-  console.log(form.value.phoneno)
+  console.log(form.value.phoneNumber)
   console.log(form.value.email)
   console.log(form.value.addressline1)
   console.log(form.value.addressline2)
