@@ -31,9 +31,9 @@
                     class="border-b border-black font-semibold cursor-pointer">
                     Learn More
                 </a></span>
-            <div class="flex flex-col sm:flex-row gap-4 py-6 items-center">
-                <base-button label="Continue" theme="default_black" type="primary" @click="$router.push('/shipping')" class="w-[180px]" />  
-                <base-button label="Edit Information" theme="ghost" type="primary" @click="" class="w-[180px]" />
+            <div class="flex flex-col sm:flex-row gap-4 py-8 ">
+                <base-button label="Continue" theme="default_black" type="primary" @click="$router.push('/shipping')" class="w-full sm:w-[180px]" />  
+                <base-button label="Edit Information" theme="ghost" type="primary" @click="" class="w-full sm:w-[180px]" />
             </div>
 
         </div>

@@ -5,7 +5,7 @@
         </div>
 
 
-        <div class="px-10 md:px-6 lg:px-20 flex flex flex-col md:flex-row mt-10 gap-8 ">
+        <div class="px-8 sm:px-10 md:px-6 lg:px-20 flex flex flex-col md:flex-row mt-10 gap-8 ">
             <!-- first div -->
             <div class="md:w-[60%] lg:w-[70%]">
                 <span class="font-semibold text-4xl">Bag</span>
@@ -105,10 +105,10 @@
 
 
 
-            <!-- second div for complete payment -->
-            <div class="md:w-[30%] flex justify-center mt-10 md:mt-0">
+            <!-- second div for complete paymentbg- -->
+            <div class="md:w-[30%] h-full flex justify-center mt-10 md:mt-0 bg-red-100">
                 <div
-                    class="bg-[#F5F5F5] h-[738px] w-[400px] md:w-[300px] lg:w-[400px] p-6 md:p-4 lg:p-6 flex flex-col gap-2">
+                    class="bg-[#F5F5F5]  h-full w-full md:w-auto lg:w-[400px] p-4 sm:p-6 md:p-4 lg:p-6 flex flex-col gap-2">
                     <div class="w-full">
                         <!-- Toggle Button -->
                         <div class="bg-[#FEFEFE] h-[50px] flex px-4 items-center justify-between cursor-pointer select-none"
@@ -126,7 +126,7 @@
                         }">
                             <div class="mt-2 p-4 bg-[#FEFEFE]">
                                 <input v-model="promoCode" type="text" placeholder="Enter promo code"
-                                    class="w-full p-2 border border-gray-300 rounded focus:outline-none  focus:ring-1 focus:ring-gray-400">
+                                    class="w-full h-[50px] p-2 border border-gray-300  focus:outline-none  focus:ring-1 focus:ring-gray-400">
                                 <base-button theme="default_black" type="primary" @click="applyPromo"
                                     class="mt-4 w-full">
                                     Apply Code
@@ -147,8 +147,8 @@
                         </button>
                     </div>
 
-                    <div class="bg-[#FEFEFE] h-full px-4 py-2">
-                        <div class="flex flex-col justify-evenly text-base font-normal h-full">
+                    <div class="bg-[#FEFEFE] h-auto px-4 py-2">
+                        <div class="flex flex-col gap-3 py-2 text-base font-normal h-full">
                             <div v-for="(item, index) in orderSummary" :key="index" class="flex justify-between">
                                 <span>{{ item.label }}</span>
                                 <span>{{ item.value }}</span>
@@ -164,7 +164,7 @@
                             <span class="font-normal text-base text-[#08833D] text-center mt-2">You saved $285.00 in
                                 total</span>
 
-                            <span class="font-normal text-base text-center text-justify">
+                            <span class="font-normal text-base text-center text-center">
                                 Or, pay over time in interest-free instalments with: Apple Pay, Affirm, Klarna or
                                 PayPal.
                             </span>

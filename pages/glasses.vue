@@ -3,13 +3,13 @@
     <div class="hidden md:block relative w-auto h-[350px] bg-cover bg-top " style="background-image: url('/icons/glasses.png');"></div>
     <div class="md:hidden relative w-auto h-[230px] bg-cover bg-top " style="background-image: url('/icons/glasses_s.png');"></div>
 
-    <div class=" px-[40px] sm:px-[100px] py-[70px] w-[100%] ">
+    <div class=" px-[40px] sm:px-[100px] py-[40px] sm:py-[70px] w-[100%] ">
       <div class="flex flex-col text-center mb-[30px]">
         <h1 class="text-base font-normal">TREASURED FINDS</h1>
         <h1 class="text-xl sm:text-4xl font-semibold">Trendsetters' Choices</h1>
       </div>
 
-      <div class="flex justify-between items-center mb-[20px] justify-between ">
+      <div class="flex justify-between items-center mb-[10px] sm:mb-[20px] justify-between">
         <base-button theme="ghost" type="primary" class="flex flex-row items-center justify-between  w-[95px] sm:w-[136px]">
           <img src="/icons/filter.png" class="size-4" alt="Filter icon" />
           <span class="text-sm sm:text-base font-medium">All Filters</span>

@@ -46,12 +46,13 @@
           </div>
         </div>
       </div>
+
       <base-button 
         label="Continue" 
         theme="default_black" 
         type="primary" 
         @click="DisplayShippingDetailAndNavigateToBag"
-        class="w-[180px]" 
+        class="w-full sm:w-[180px]" 
       />
     </div>
   </div>

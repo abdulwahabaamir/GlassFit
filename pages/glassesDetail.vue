@@ -1,9 +1,9 @@
 <template>
-    <div class="bg-white py-[90px] ">
+    <div class="bg-white pt-[90px] pb-[50px]">
         <div class=" w-full h-[40px] flex flex-row  bg-[#F5F5F5] items-center justify-center ">
             <span class="font-semibold text-xs sm:text-base">50% off Lens Upgrades (Code: Lense50)</span>
         </div>
-        <div class="px-8 sm:px-10 md:px-8 lg:px-20 flex flex flex-col md:flex-row mt-10 gap-6 md:gap-2 lg:gap-6">
+        <div class="px-8 sm:px-10 md:px-8 lg:px-20 flex flex flex-col md:flex-row mt-10 gap-6 md:gap-2 lg:gap-6 ">
 
             <div class="md:w-[50%]">
                 <!-- Main Image -->
@@ -127,10 +127,10 @@
                     </div>
                 </div>
                 <!-- Frame Color Selector -->
-                <span class="text-2xl font-semibold mt-6 mb-2">Choose frame color</span>
-                <div class="flex flex-col sm:flex-row gap-2 mb-4">
+                <span class="text-lg  sm:text-2xl font-semibold mt-6 mb-2">Choose frame color</span>
+                <div class="flex flex-wrap gap-2 mb-4">
                     <div v-for="(images, index) in frameImages[currentGlassesId]?.length || 0" :key="index"
-                        @click="selectImage(index)" class="cursor-pointer size-[82px]"
+                        @click="selectImage(index)" class="cursor-pointer size-[82px] bg-[#F2F2F2]"
                         :class="{ 'border border-[#000000]': selectedImage === index }">
                         <img :src="frameImages[currentGlassesId][index][0]" alt="Frame preview" class="size-[80px]" />
                     </div>
@@ -150,15 +150,15 @@
                         <img src="/icons/blacktick.png" class="h-[7.5px] w-[11px]">
                         <span class="text-base font-normal">Prescription eligible</span>
                     </div>
-                    <div class="flex flex-row gap-2 items-start"> 
-                        <div class="flex gap-2 items-center flex-shrink-0"> 
+                    <div class="flex flex-row gap-2 items-start">
+                        <div class="flex gap-2 items-center flex-shrink-0">
                             <img src="/icons/blacktick.png" class="h-[7.5px] w-[11px]">
                             <span class="text-base font-normal">Free shipping and returns</span>
                         </div>
-                        <img src="/icons/questionmark.png" class="size-[16px] mt-[2px]"> 
+                        <img src="/icons/questionmark.png" class="size-[16px] mt-[2px]">
                     </div>
-                    <div class="flex flex-row gap-2 items-start"> 
-                        <div class="flex gap-2 items-center flex-shrink-0"> 
+                    <div class="flex flex-row gap-2 items-start">
+                        <div class="flex gap-2 items-center flex-shrink-0">
                             <img src="/icons/blacktick.png" class="h-[7.5px] w-[11px]">
                             <span class="text-base font-normal">100% money back guaranteed</span>
                         </div>
@@ -172,7 +172,7 @@
                     </base-button>
                 </div>
                 <div class="flex items-start gap-4 mb-4 ">
-                     <label class="relative inline-block size-[24px] mt-1.5">
+                    <label class="relative inline-block size-[24px] mt-1.5">
                         <input v-model="rememberMePrescriptionValues" type="checkbox"
                             class="peer appearance-none w-full h-full border border-[#E4E4E7]  cursor-pointer checked:bg-white" />
                         <svg class="absolute top-0 left-0 w-full h-full hidden peer-checked:block pointer-events-none"
@@ -194,43 +194,44 @@
 
 
                 <div class="mt-10">
-                    <span class="text-xl sm:text-2xl font-semibold">Choose your vision need</span>
+                    <span class="text-lg sm:text-2xl font-semibold">Choose your vision need</span>
 
                     <div v-for="(vision, index) in visionOptions" :key="index" @click="selectVision(index)"
                         selectedVision
-                        class="flex flex-col sm:flex-row  gap-6 p-6 md:px-2 lg:p-6 mt-4 border  sm:items-center cursor-pointer"
+                        class="flex  h-[110px] sm:h-[130px] items-center px-4 gap-6  mt-4 border  cursor-pointer"
                         :class="{
                             'border-[#000000] ': selectedVision === index,
                             'border-[#D9D9D9]': selectedVision !== index
                         }">
                         <img :src="vision.image" :alt="vision.type"
-                            class="w-[115px] h-[91px] md:w-[90px] md:h-[70px] lg:w-[115px] lg:h-[91px]">
+                            class="w-[60px] h-[50px] sm:w-[90px] sm:h-[70px] lg:w-[115px] lg:h-[91px]">
                         <div class="flex flex-col">
-                            <span class="text-xl font-semibold">{{ vision.type }}</span>
-                            <span class="text-base font-normal text-justify">{{ vision.description }}</span>
+                            <span class="text-sm sm:text-xl font-semibold">{{ vision.type }}</span>
+                            <span class="text-xs sm:text-base font-normal text-justify">{{ vision.description }}</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="flex flex-col  gap-2 mt-8">
-                    <span class="text-xl sm:text-2xl font-semibold">Enter your prescription</span>
-                    <span class="text-base font-normal text-[#818A8F] text-justify">Add you prescription values, we’ll
+                    <span class="text-lg sm:text-2xl font-semibold">Enter your prescription</span>
+                    <span class="text-sm sm:text-base font-normal text-[#818A8F] text-justify mb-2">Add you prescription
+                        values, we’ll
                         show you the
                         perfect lens for your vision needs.</span>
 
                     <div class="flex items-center gap-1  sm:gap-2"><span class="text-base sm:text-lg font-semibold">How
                             to read your
                             prescription</span><img src="/icons/i.png" class="size-4"></div>
-                    <div class="flex items-center gap-2">
-                         <label class="relative inline-block size-[24px]">
-                        <input v-model="rememberMePrescriptionBothEye" type="checkbox"
-                            class="peer appearance-none w-full h-full border border-[#E4E4E7]  cursor-pointer checked:bg-white" />
-                        <svg class="absolute top-0 left-0 w-full h-full hidden peer-checked:block pointer-events-none"
-                            viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3" stroke-linecap="round"
-                            stroke-linejoin="round">
-                            <polyline points="20 6 9 17 4 12" />
-                        </svg>
-                    </label>
+                    <div class="flex items-center gap-2 ">
+                        <label class="relative inline-block size-[24px]">
+                            <input v-model="rememberMePrescriptionBothEye" type="checkbox"
+                                class="peer appearance-none w-full h-full border border-[#E4E4E7]  cursor-pointer checked:bg-white" />
+                            <svg class="absolute top-0 left-0 w-full h-full hidden peer-checked:block pointer-events-none"
+                                viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                        </label>
                         <span class="text-sm sm:text-base font-normal ">Same prescription for both eyes</span>
                     </div>
                 </div>
@@ -359,7 +360,7 @@
                         distance?</span><img src="/icons/i.png" class="size-[12px] sm:size-[16px]"></div>
 
                 <div class="w-full max-w-md border border-[#E8EBED] rounded relative">
-                    <div class="grid grid-cols-2 items-center px-2 sm:px-4 py-2">
+                    <div class="grid grid-cols-2 items-center px-2 sm:px-4 py-3">
                         <div class="font-semibold text-xs sm:text-base">PD (Pupillary distance)</div>
                         <!-- Dropdown trigger + menu -->
                         <div class="relative flex justify-between items-center border-l border-[#E8EBED] pl-4 cursor-pointer  "
@@ -370,10 +371,10 @@
 
                             <!-- Dropdown menu -->
                             <div v-if="activeDropdown_2 === 'pd_2'"
-                                class="absolute left-0 top-full mt-2 w-28 bg-white shadow-md border border-gray-200 rounded z-10">
+                                class="absolute left-0 top-full mt-2 w-28 bg-white shadow-md border border-gray-200  z-10">
                                 <button v-for="option in pdOptions_2" :key="option"
                                     @click.stop="selectOption_2('pd_2', option)"
-                                    class="block w-full text-left px-4 py-2 hover:bg-gray-100">
+                                    class="block w-full text-left px-2 sm:px-4 py-1 sm:py-2 hover:bg-gray-100">
                                     {{ option }}
                                 </button>
                             </div>
@@ -382,7 +383,7 @@
                 </div>
 
                 <div class="flex items-center gap-2 mt-2 mb-8">
-                     <label class="relative inline-block size-[24px]">
+                    <label class="relative inline-block size-[24px]">
                         <input v-model="rememberMe2PD" type="checkbox"
                             class="peer appearance-none w-full h-full border border-[#E4E4E7]  cursor-pointer checked:bg-white" />
                         <svg class="absolute top-0 left-0 w-full h-full hidden peer-checked:block pointer-events-none"
@@ -397,7 +398,7 @@
 
                 <div class="mt-6 w-full overflow-x-auto md:hidden">
                     <div class="flex flex-wrap justify-between items-start gap-4">
-                        <span class="text-xl sm:text-2xl font-semibold">Frame measurements</span>
+                        <span class="text-lg sm:text-2xl font-semibold">Frame measurements</span>
 
                         <div class="flex flex-col sm:flex-row items-start gap-2 sm:gap-4">
                             <span class="text-sm sm:text-base font-normal">Not sure what's your size?</span>
@@ -454,7 +455,7 @@
                 </div>
 
 
-                <div class="mt-10 w-full  md:hidden">
+                <div class="my-10 w-full  md:hidden">
                     <span class="text-lg sm:text-2xl font-semibold">Frame specs</span>
 
                     <table class="w-full border-collapse table-auto mt-2 ">
@@ -482,17 +483,17 @@
                 </div>
 
                 <div ref="lensSection" class="flex flex-col gap-4">
-                    <span class="text-base sm:text-lg md:text-2xl font-semibold">Choose your lens color</span>
-                    <div class="flex flex-col sm:flex-row  gap-6 md:gap-2  lg:gap-6">
+                    <span class="text-lg sm:text-2xl font-semibold">Choose your lens color</span>
+                    <div class="flex   gap-2 sm:gap-4 md:gap-2 lg:gap-4  xl:gap-6">
                         <div v-for="(lens, index) in lensOptions" :key="index" @click="selectLens(index)"
-                            class="w-[164px] h-[213px] flex flex-col items-center justify-center gap-2 cursor-pointer border"
+                            class="w-auto h-auto p-2 sm:p-4 lg:p-6 flex flex-col items-center justify-center gap-2 cursor-pointer border"
                             :class="{
-                                'border-[#000000] ': selectedLens === index,
-                                'border-[#D9D9D9]': selectedLens !== index
+                                ' border-[#000000] ': selectedLens === index,
+                                ' border-[#D9D9D9]': selectedLens !== index
                             }">
-                            <img :src="lens.image" :alt="lens.color">
-                            <span class="text-xl font-semibold">{{ lens.color }}</span>
-                            <span class="text-base font-normal">{{ lens.type }}</span>
+                            <img :src="lens.image" :alt="lens.color" class="size-[45px] sm:size-[75px]">
+                            <span class="text-sm sm:text-xl font-semibold">{{ lens.color }}</span>
+                            <span class="text-xs sm:text-base font-normal">{{ lens.type }}</span>
                         </div>
                     </div>
                 </div>
