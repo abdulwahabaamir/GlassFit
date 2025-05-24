@@ -15,6 +15,7 @@ export default {
     const { $API, $axios } = useNuxtApp();
     try {
       let res = await $axios.post($API.USER_LOGIN, payload);
+      
       console.log(res.data.token, "This is access token")
       if (res.status == 200) {
         let accessToken = res.data.token || res.data.data?.token || res.data;
@@ -60,16 +61,17 @@ export default {
     }
   },
 
-  async logoutUser() {
-    const { $API, $axios } = useNuxtApp();
-    try {
-      let res = await $axios.post($API.USER_LOGOUT);
-      return res;
-    } catch (error) {
-      console.log(error);
-      return error;
-    }
-  },
+ async logoutUser() {
+  const { $API, $axios } = useNuxtApp();
+  try {
+    let res = await $axios.post($API.USER_LOGOUT);
+    localStorage.removeItem("accessToken");
+    return res;
+  } catch (error) {
+    console.log(error);
+    return error;
+  }
+},
   
 };
 

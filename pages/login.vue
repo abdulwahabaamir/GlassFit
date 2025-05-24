@@ -24,12 +24,17 @@
                     class=" text-[#000000] font-normal text-sm hover:scale-95 transition duration-300 ease-in-out">Forgot
                     password?</button>
             </div>
-            <base-button label="Sign In" theme="default_black" type="primary" @click="$router.push('/products')" />
+            <base-button label="Sign In" theme="default_black" type="primary" @click="loginadmin" :loading="isLoggingIn" />
         </div>
     </div>
 </template>
 
 <script setup>
+import { useAdminAuthStore } from "~/store/admin_auth";
+const adminAuthStore = useAdminAuthStore();
+const router = useRouter();
+const isLoggingIn = ref(false);
+
 definePageMeta({
     layout: 'empty',
 });
@@ -40,4 +45,31 @@ const signin = ref({
     password: '',
 
 });
+
+const loginadmin = async () => {
+  try {
+    isLoggingIn.value = true;
+    const payload = {
+      email: signin.value.email,
+      password: signin.value.password,
+    };
+    const response = await adminAuthStore.loginAdmin(payload);
+    
+    if (response.status === 200) {
+      console.log("Login successful:", response.data);
+      signin.value = { email: '', password: '' };
+      switchToProducts()
+    } else {
+      console.log("Login failed:", response.message);
+    }
+  } catch (error) {
+    console.error("Error during login:", error);
+  } finally {
+    isLoggingIn.value = false;
+  }
+};
+
+function switchToProducts(){
+    router.push('/products')
+}
 </script>

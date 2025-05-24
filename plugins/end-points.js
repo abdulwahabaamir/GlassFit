@@ -10,6 +10,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     USER_LOGOUT: `/users/logout`,
 
     //Admin Auth
+    ADMIN_REGISTER: `/admin/register`,
     ADMIN_LOGIN: `/admin/login`,
     ADMIN_LOGOUT: `/admin/logout`,
 

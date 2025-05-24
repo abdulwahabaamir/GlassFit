@@ -176,12 +176,35 @@
 </template>
 
 <script setup>
+import { useAdminAuthStore } from "~/store/admin_auth";
+const adminAuthStore = useAdminAuthStore();
 import { useRouter } from 'vue-router' 
 const router = useRouter()
-function LogoutAdmin(){
+const isLoggingOut = ref(false);
+
+function switchToLogin(){
   router.push('/login') 
     
 };
+
+const LogoutAdmin = async () => {
+  try {
+    isLoggingOut.value = true;
+    const response = await adminAuthStore.logoutAdmin();
+
+    if (response.status === 200) {
+      console.log("Logout successful:", response.data);
+      switchToLogin();
+    } else {
+      console.log("Logout failed:", response.message);
+    }
+  } catch (error) {
+    console.error("Error during logout:", error);
+  } finally {
+    isLoggingOut.value = false;
+  }
+};
+
 
 const products = ref([
     {

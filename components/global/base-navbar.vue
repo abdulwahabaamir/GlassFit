@@ -49,7 +49,7 @@
         rules="required|password" />
       <base-input v-model="register.confirmpassword" type="password" name="confirmpassword"
         placeholder="Confirm Password" :rules="`confirm-password:${register.password}`" />
-      <base-button label=" Signup" theme="default_black" type="primary" @click="registerUser" class="w-[83px]" />
+      <base-button label=" Signup" theme="default_black" type="primary" @click="registerUser" :loading="isRegistering" class="w-[83px]" />
       <div>
         <span class="font-normal text-sm sm:text-base">Already have an account, </span>
         <a @click="switchToLogin" class="border-b border-black cursor-pointer font-normal text-sm sm:text-base">
@@ -62,7 +62,7 @@
     <BaseModal :visible="isForgetPasswordModalOpen" title="Forget Password" :position="modalPosition"
       @close="isForgetPasswordModalOpen = false">
       <base-input v-model="forgetpassword.email" name="email" placeholder="Email address" rules="required|email" />
-      <base-button label="Submit" theme="default_black" type="primary" @click="forgetpassworduser" class="w-[95px]" />
+      <base-button label="Submit" theme="default_black" type="primary" @click="forgetpassworduser"  :loading="isSendingOTP" class="w-[95px]" />
     </BaseModal>
 
     <!-- Login Modal -->
@@ -72,7 +72,7 @@
         rules="required|password" />
       <div class="flex justify-between ">
         <base-button label="Login" theme="default_black" type="primary" @click="loginuser"
-          class="w-[65px] sm:w-[83px]" />
+          class="w-[65px] sm:w-[83px]" :loading="isLoggingIn" />
         <base-button label="Forgot password?" theme="link" type="primary" @click="switchToForgetPassword"
           class="w-[135px]" />
       </div>
@@ -90,13 +90,13 @@
           alt="" class="size-5"></span>
       <span class="font-normal text-base">james.bennett@email.com</span>
       <div class="flex justify-between">
-        <base-button label="Logout" theme="default_black" type="primary" @click="logoutuser" class="w-[95px]" />
+        <base-button label="Logout" theme="default_black" type="primary" @click="logoutuser" :loading="isLoggingOut" class="w-[95px]" />
         <base-button label="Change password" theme="link" type="primary" @click="switchToChangePassword"
           class="w-[140px]" />
       </div>
     </BaseModal>
 
-    <!-- Change Password Modal -->
+    <!-- Reset Password Modal -->
     <BaseModal :visible="isChangePasswordModalOpen" title="Set new password" :position="modalPosition"
       @close="isChangePasswordModalOpen = false">
       <base-input v-model="reset.email" name="email" placeholder="Email address" rules="required|email" />
@@ -104,7 +104,7 @@
         rules="required|password" />
       <base-input v-model="reset.confirmPassword" type="password" name="confirmPassword"
         placeholder="Confirm New Password" :rules="`confirm-password:${reset.newPassword}`" />
-      <base-button label="Set New Password" theme="default_black" type="primary" @click="resetpassworduser"
+      <base-button label="Set New Password" theme="default_black" type="primary" @click="resetpassworduser" :loading="isResettingPassword"
         class="w-[160px]" />
     </BaseModal>
 
@@ -113,7 +113,7 @@
       @close="isVerifyOTPPasswordModalOpen = false">
       <base-input v-model="verifypassword.email" type="email" name="email" placeholder="Enter Email" />
       <base-input v-model="verifypassword.otp" name="confirmpassword" placeholder="Enter Password OTP" />
-      <base-button label="Verify Password OTP" theme="default_black" type="primary" @click="verifyotppassworduser"
+      <base-button label="Verify Password OTP" theme="default_black" type="primary" :loading="isVerifyingOTP" @click="verifyotppassworduser"
         class="w-[160px]" />
     </BaseModal>
 
@@ -148,11 +148,6 @@ const verifypassword = ref({
   otp: '',
 });
 
-const change = ref({
-  password: '',
-  confirmpassword: ''
-});
-
 const reset = ref({
   email: '',
   newPassword: '',
@@ -161,8 +156,16 @@ const reset = ref({
 
 const userAuthStore = useUserAuthStore();
 
+const isRegistering = ref(false);
+const isLoggingIn = ref(false);
+const isResettingPassword = ref(false);
+const isSendingOTP = ref(false);
+const isVerifyingOTP = ref(false);
+const isLoggingOut = ref(false);
+
 const registerUser = async () => {
   try {
+     isRegistering.value = true;
     const payload = {
       name: register.value.name,
       email: register.value.email,
@@ -172,6 +175,7 @@ const registerUser = async () => {
     const response = await userAuthStore.registerUser(payload);
     // console.log(payload);
     if (response.status === 201) {
+       register.value = { name: '', email: '', password: '', confirmpassword: '' };
       console.log("User Registration successful:", response.config.data);
       switchToLogin();
     } else {
@@ -179,47 +183,59 @@ const registerUser = async () => {
     }
   } catch (error) {
     console.error("Error during  user registration:", error);
+  } finally {
+    isRegistering.value = false;
   }
 };
 
 const loginuser = async () => {
   try {
+    isLoggingIn.value = true;
     const payload = {
       email: login.value.email,
       password: login.value.password,
     };
     const response = await userAuthStore.loginUser(payload);
+    
     if (response.status === 200) {
-      console.log("Login successful :", response.data);
-      switchToProfile()
+      console.log("Login successful:", response.data);
+      // Clear form fields
+      login.value = { email: '', password: '' };
+      switchToProfile();
     } else {
       console.log("Login failed:", response.message);
     }
   } catch (error) {
     console.error("Error during login:", error);
+  } finally {
+    isLoggingIn.value = false;
   }
 };
 
 const forgetpassworduser = async () => {
   try {
+    isSendingOTP.value = true;
     const payload = {
       email: forgetpassword.value.email,
     };
     const response = await userAuthStore.forgetpasswordUser(payload);
 
     if (response.status === 200) {
-      console.log("Forget Password successfully send to email:", response.data);
-      switchToVerifyOTPPassword()
+      console.log("Forget Password successfully sent to email:", response.data);
+      switchToVerifyOTPPassword();
     } else {
       console.log("Forget Password failed:", response.message);
     }
   } catch (error) {
     console.error("Error during forget password:", error);
+  } finally {
+    isSendingOTP.value = false;
   }
 };
 
 const verifyotppassworduser = async () => {
   try {
+    isVerifyingOTP.value = true;
     const payload = {
       email: verifypassword.value.email,
       otp: verifypassword.value.otp,
@@ -227,18 +243,23 @@ const verifyotppassworduser = async () => {
     const response = await userAuthStore.verifypasswordUser(payload);
 
     if (response.status === 200) {
-      console.log("Verify OTP  Password successfully :", response.data);
-      switchToChangePassword()
+      console.log("Verify OTP Password successfully:", response.data);
+      // Clear form fields
+      verifypassword.value = { email: '', otp: '' };
+      switchToChangePassword();
     } else {
       console.log("OTP Password failed:", response.message);
     }
   } catch (error) {
     console.error("Error during OTP password:", error);
+  } finally {
+    isVerifyingOTP.value = false;
   }
 };
 
 const resetpassworduser = async () => {
   try {
+    isResettingPassword.value = true;
     const payload = {
       email: reset.value.email,
       newPassword: reset.value.newPassword,
@@ -247,34 +268,37 @@ const resetpassworduser = async () => {
     const response = await userAuthStore.resetpasswordUser(payload);
 
     if (response.status === 200) {
-      console.log(" Password Change successfully :", response.data);
-      switchToLogin()
+      console.log("Password Change successful:", response.data);
+      // Clear form fields
+      reset.value = { email: '', newPassword: '', confirmPassword: '' };
+      switchToLogin();
     } else {
-      console.log(" Password Change failed:", response.message);
+      console.log("Password Change failed:", response.message);
     }
   } catch (error) {
-    console.error("Error during password Change :", error);
+    console.error("Error during password change:", error);
+  } finally {
+    isResettingPassword.value = false;
   }
 };
 
-
-
 const logoutuser = async () => {
   try {
+    isLoggingOut.value = true;
     const response = await userAuthStore.logoutUser();
 
     if (response.status === 200) {
-      console.log("Logout successfully :", response.data);
-      switchToLogin()
+      console.log("Logout successful:", response.data);
+      switchToLogin();
     } else {
       console.log("Logout failed:", response.message);
     }
   } catch (error) {
-    console.error("Error during Logout:", error);
+    console.error("Error during logout:", error);
+  } finally {
+    isLoggingOut.value = false;
   }
 };
-
-
 
 
 const isLoginModalOpen = ref(false)
@@ -295,7 +319,19 @@ function openModal() {
     height: rect.height,
     width: rect.width,
   };
-  isLoginModalOpen.value = true;
+  
+  // Check if access token exists in local storage
+  const accessToken = localStorage.getItem("accessToken");
+  
+  if (accessToken) {
+    // User is logged in, show profile modal
+    isProfileModalOpen.value = true;
+    isLoginModalOpen.value = false;
+  } else {
+    // User is not logged in, show login modal
+    isLoginModalOpen.value = true;
+    isProfileModalOpen.value = false;
+  }
 }
 
 function switchToSignup() {
