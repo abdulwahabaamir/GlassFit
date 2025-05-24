@@ -49,7 +49,7 @@
         rules="required|password" />
       <base-input v-model="register.confirmpassword" type="password" name="confirmpassword"
         placeholder="Confirm Password" :rules="`confirm-password:${register.password}`" />
-      <base-button label=" Signup" theme="default_black" type="primary" @click="switchToLogin" class="w-[83px]" />
+      <base-button label=" Signup" theme="default_black" type="primary" @click="registerUser" class="w-[83px]" />
       <div>
         <span class="font-normal text-sm sm:text-base">Already have an account, </span>
         <a @click="switchToLogin" class="border-b border-black cursor-pointer font-normal text-sm sm:text-base">
@@ -62,8 +62,7 @@
     <BaseModal :visible="isForgetPasswordModalOpen" title="Forget Password" :position="modalPosition"
       @close="isForgetPasswordModalOpen = false">
       <base-input v-model="forgetpassword.email" name="email" placeholder="Email address" rules="required|email" />
-      <base-button label="Submit" theme="default_black" type="primary" @click="switchToChangePassword"
-        class="w-[95px]" />
+      <base-button label="Submit" theme="default_black" type="primary" @click="forgetpassworduser" class="w-[95px]" />
     </BaseModal>
 
     <!-- Login Modal -->
@@ -72,7 +71,7 @@
       <base-input v-model="login.password" type="password" name="password" placeholder="Password"
         rules="required|password" />
       <div class="flex justify-between ">
-        <base-button label="Login" theme="default_black" type="primary" @click="switchToProfile"
+        <base-button label="Login" theme="default_black" type="primary" @click="loginuser"
           class="w-[65px] sm:w-[83px]" />
         <base-button label="Forgot password?" theme="link" type="primary" @click="switchToForgetPassword"
           class="w-[135px]" />
@@ -91,7 +90,7 @@
           alt="" class="size-5"></span>
       <span class="font-normal text-base">james.bennett@email.com</span>
       <div class="flex justify-between">
-        <base-button label="Logout" theme="default_black" type="primary" @click="switchToLogin" class="w-[95px]" />
+        <base-button label="Logout" theme="default_black" type="primary" @click="logoutuser" class="w-[95px]" />
         <base-button label="Change password" theme="link" type="primary" @click="switchToChangePassword"
           class="w-[140px]" />
       </div>
@@ -100,15 +99,23 @@
     <!-- Change Password Modal -->
     <BaseModal :visible="isChangePasswordModalOpen" title="Set new password" :position="modalPosition"
       @close="isChangePasswordModalOpen = false">
-      <base-input v-model="change.password" type="password" name="password" placeholder="Password"
+      <base-input v-model="reset.email" name="email" placeholder="Email address" rules="required|email" />
+      <base-input v-model="reset.newPassword" type="password" name="newPassword" placeholder="Enter New Password"
         rules="required|password" />
-      <base-input v-model="change.confirmpassword" type="password" name="confirmpassword" placeholder="Confirm Password"
-        :rules="`confirm-password:${register.password}`" />
-      <base-button label="Set New Password" theme="default_black" type="primary" @click="switchToLogin"
+      <base-input v-model="reset.confirmPassword" type="password" name="confirmPassword"
+        placeholder="Confirm New Password" :rules="`confirm-password:${reset.newPassword}`" />
+      <base-button label="Set New Password" theme="default_black" type="primary" @click="resetpassworduser"
         class="w-[160px]" />
     </BaseModal>
 
-
+    <!-- Verify Password OTP Modal -->
+    <BaseModal :visible="isVerifyOTPPasswordModalOpen" title="Verify Password OTP" :position="modalPosition"
+      @close="isVerifyOTPPasswordModalOpen = false">
+      <base-input v-model="verifypassword.email" type="email" name="email" placeholder="Enter Email" />
+      <base-input v-model="verifypassword.otp" name="confirmpassword" placeholder="Enter Password OTP" />
+      <base-button label="Verify Password OTP" theme="default_black" type="primary" @click="verifyotppassworduser"
+        class="w-[160px]" />
+    </BaseModal>
 
 
   </div>
@@ -117,12 +124,165 @@
 <script setup>
 import { useRoute } from 'vue-router'
 import { ref, nextTick } from 'vue'
+import { useUserAuthStore } from "~/store/user_auth";
+
+const register = ref({
+  name: '',
+  email: '',
+  password: '',
+  confirmpassword: '',
+});
+
+const login = ref({
+  email: '',
+  password: '',
+
+});
+
+const forgetpassword = ref({
+  email: '',
+});
+
+const verifypassword = ref({
+  email: '',
+  otp: '',
+});
+
+const change = ref({
+  password: '',
+  confirmpassword: ''
+});
+
+const reset = ref({
+  email: '',
+  newPassword: '',
+  confirmPassword: ''
+});
+
+const userAuthStore = useUserAuthStore();
+
+const registerUser = async () => {
+  try {
+    const payload = {
+      name: register.value.name,
+      email: register.value.email,
+      password: register.value.password,
+      confirmPassword: register.value.confirmpassword,
+    };
+    const response = await userAuthStore.registerUser(payload);
+    // console.log(payload);
+    if (response.status === 201) {
+      console.log("User Registration successful:", response.config.data);
+      switchToLogin();
+    } else {
+      console.log("User Registration failed:", response);
+    }
+  } catch (error) {
+    console.error("Error during  user registration:", error);
+  }
+};
+
+const loginuser = async () => {
+  try {
+    const payload = {
+      email: login.value.email,
+      password: login.value.password,
+    };
+    const response = await userAuthStore.loginUser(payload);
+    if (response.status === 200) {
+      console.log("Login successful :", response.data);
+      switchToProfile()
+    } else {
+      console.log("Login failed:", response.message);
+    }
+  } catch (error) {
+    console.error("Error during login:", error);
+  }
+};
+
+const forgetpassworduser = async () => {
+  try {
+    const payload = {
+      email: forgetpassword.value.email,
+    };
+    const response = await userAuthStore.forgetpasswordUser(payload);
+
+    if (response.status === 200) {
+      console.log("Forget Password successfully send to email:", response.data);
+      switchToVerifyOTPPassword()
+    } else {
+      console.log("Forget Password failed:", response.message);
+    }
+  } catch (error) {
+    console.error("Error during forget password:", error);
+  }
+};
+
+const verifyotppassworduser = async () => {
+  try {
+    const payload = {
+      email: verifypassword.value.email,
+      otp: verifypassword.value.otp,
+    };
+    const response = await userAuthStore.verifypasswordUser(payload);
+
+    if (response.status === 200) {
+      console.log("Verify OTP  Password successfully :", response.data);
+      switchToChangePassword()
+    } else {
+      console.log("OTP Password failed:", response.message);
+    }
+  } catch (error) {
+    console.error("Error during OTP password:", error);
+  }
+};
+
+const resetpassworduser = async () => {
+  try {
+    const payload = {
+      email: reset.value.email,
+      newPassword: reset.value.newPassword,
+      confirmPassword: reset.value.confirmPassword,
+    };
+    const response = await userAuthStore.resetpasswordUser(payload);
+
+    if (response.status === 200) {
+      console.log(" Password Change successfully :", response.data);
+      switchToLogin()
+    } else {
+      console.log(" Password Change failed:", response.message);
+    }
+  } catch (error) {
+    console.error("Error during password Change :", error);
+  }
+};
+
+
+
+const logoutuser = async () => {
+  try {
+    const response = await userAuthStore.logoutUser();
+
+    if (response.status === 200) {
+      console.log("Logout successfully :", response.data);
+      switchToLogin()
+    } else {
+      console.log("Logout failed:", response.message);
+    }
+  } catch (error) {
+    console.error("Error during Logout:", error);
+  }
+};
+
+
+
 
 const isLoginModalOpen = ref(false)
 const isSignupModalOpen = ref(false)
 const isForgetPasswordModalOpen = ref(false)
 const isProfileModalOpen = ref(false)
 const isChangePasswordModalOpen = ref(false)
+const isVerifyOTPPasswordModalOpen = ref(false)
 
 const triggerRef = ref(null);
 const modalPosition = ref(null);
@@ -139,52 +299,44 @@ function openModal() {
 }
 
 function switchToSignup() {
-    isLoginModalOpen.value = false
-    isSignupModalOpen.value = true
+  isLoginModalOpen.value = false
+  isSignupModalOpen.value = true
 }
+
 function switchToProfile() {
-    isLoginModalOpen.value = false
-    isProfileModalOpen.value = true
+  isLoginModalOpen.value = false
+  isProfileModalOpen.value = true
 }
+
 
 function switchToChangePassword() {
-    isProfileModalOpen.value = false
-    isForgetPasswordModalOpen.value = false
-    isChangePasswordModalOpen.value = true
+  isProfileModalOpen.value = false
+  isForgetPasswordModalOpen.value = false
+  isVerifyOTPPasswordModalOpen.value = false
+  isChangePasswordModalOpen.value = true
 }
 
-
 function switchToLogin() {
-    isSignupModalOpen.value = false
-    isProfileModalOpen.value = false
-    isChangePasswordModalOpen.value = false
-    isLoginModalOpen.value = true
+  isSignupModalOpen.value = false
+  isProfileModalOpen.value = false
+  isChangePasswordModalOpen.value = false
+  isLoginModalOpen.value = true
 }
 
 function switchToForgetPassword() {
-    isLoginModalOpen.value = false
-    isForgetPasswordModalOpen.value = true
+  isLoginModalOpen.value = false
+  isForgetPasswordModalOpen.value = true
 }
 
-const change = ref({
-  password: '',
-  confirmpassword: ''
-});
+function switchToVerifyOTPPassword() {
+  isForgetPasswordModalOpen.value = false
+  isVerifyOTPPasswordModalOpen.value = true
+}
 
-const register = ref({
-  name: '',
-  email: '',
-  password: '',
-  confirmpassword: '',
-});
-const login = ref({
-  email: '',
-  password: '',
 
-});
-const forgetpassword = ref({
-  email: '',
-});
+
+
+
 
 
 

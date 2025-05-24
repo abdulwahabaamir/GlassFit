@@ -1,6 +1,8 @@
 // nuxt.config.ts
 export default defineNuxtConfig({
   compatibilityDate: "2024-08-19",
+  devtools: { enabled: true },
+  ssr: false,
   modules: [
     '@nuxtjs/tailwindcss',
     '@pinia/nuxt',
@@ -13,10 +15,15 @@ export default defineNuxtConfig({
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Funnel Display"', 'sans-serif'], 
+            sans: ['"Funnel Display"', 'sans-serif'],
           },
         },
       },
+    },
+  },
+  runtimeConfig: {
+    public: {
+      baseURL: process.env.BASE_URL || "https://glass-backend-phr1.onrender.com/api/v1",
     },
   },
 });

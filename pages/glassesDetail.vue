@@ -396,7 +396,7 @@
                 </div>
 
 
-                <div class="mt-6 w-full overflow-x-auto md:hidden">
+                <div class="w-full overflow-x-auto md:hidden">
                     <div class="flex flex-wrap justify-between items-start gap-4">
                         <span class="text-lg sm:text-2xl font-semibold">Frame measurements</span>
 
