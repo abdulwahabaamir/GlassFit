@@ -188,13 +188,23 @@ function switchToLogin(){
 };
 
 const LogoutAdmin = async () => {
+  const { $toast } = useNuxtApp();
+
   try {
     isLoggingOut.value = true;
     const response = await adminAuthStore.logoutAdmin();
 
     if (response.status === 200) {
-      console.log("Logout successful:", response.data);
-      switchToLogin();
+      console.log("Logout successful:", response);
+      $toast.success(response?.data?.message, {
+        autoClose: 2000,
+      });
+      setTimeout(() => {
+        switchToLogin();
+      }, 2000);
+
+
+      
     } else {
       console.log("Logout failed:", response.message);
     }

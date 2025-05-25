@@ -39,7 +39,7 @@ definePageMeta({
     layout: 'empty',
 });
 
-const rememberMe = ref(true)
+const rememberMe = ref(false)
 const signin = ref({
     email: '',
     password: '',
@@ -47,6 +47,7 @@ const signin = ref({
 });
 
 const loginadmin = async () => {
+  const { $toast } = useNuxtApp();
   try {
     isLoggingIn.value = true;
     const payload = {
@@ -56,14 +57,22 @@ const loginadmin = async () => {
     const response = await adminAuthStore.loginAdmin(payload);
     
     if (response.status === 200) {
-      console.log("Login successful:", response.data);
-      signin.value = { email: '', password: '' };
-      switchToProducts()
+      console.log("Login successful:", response);
+      $toast.success(response?.data?.message, {
+        autoClose: 3000,
+      });
+
+       setTimeout(() => {
+        switchToProducts();
+        signin.value = { email: '', password: '' };
+      }, 2000);   
     } else {
-      console.log("Login failed:", response.message);
+      console.log("Login failed:", response);
+       $toast.error(response?.response?.data?.message);
     }
   } catch (error) {
     console.error("Error during login:", error);
+    $toast.error(error || "Error during admin login");
   } finally {
     isLoggingIn.value = false;
   }

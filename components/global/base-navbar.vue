@@ -164,6 +164,7 @@ const isVerifyingOTP = ref(false);
 const isLoggingOut = ref(false);
 
 const registerUser = async () => {
+  const { $toast } = useNuxtApp();
   try {
      isRegistering.value = true;
     const payload = {
@@ -175,20 +176,24 @@ const registerUser = async () => {
     const response = await userAuthStore.registerUser(payload);
     // console.log(payload);
     if (response.status === 201) {
+      $toast.success(response?.data?.message)
        register.value = { name: '', email: '', password: '', confirmpassword: '' };
-      console.log("User Registration successful:", response.config.data);
+      console.log("User Registration successful:", response);
       switchToLogin();
     } else {
       console.log("User Registration failed:", response);
+       $toast.error(response?.response?.data?.message);
     }
   } catch (error) {
     console.error("Error during  user registration:", error);
+    $toast.error(error || "Error during user registration");
   } finally {
     isRegistering.value = false;
   }
 };
 
 const loginuser = async () => {
+  const { $toast } = useNuxtApp();
   try {
     isLoggingIn.value = true;
     const payload = {
@@ -198,21 +203,27 @@ const loginuser = async () => {
     const response = await userAuthStore.loginUser(payload);
     
     if (response.status === 200) {
+      $toast.success(response?.data?.message)
       console.log("Login successful:", response.data);
       // Clear form fields
       login.value = { email: '', password: '' };
       switchToProfile();
     } else {
       console.log("Login failed:", response.message);
+       $toast.error(response?.response?.data?.message);
+
     }
   } catch (error) {
     console.error("Error during login:", error);
+    $toast.error(error || "Error during user login");
+
   } finally {
     isLoggingIn.value = false;
   }
 };
 
 const forgetpassworduser = async () => {
+  const { $toast } = useNuxtApp();
   try {
     isSendingOTP.value = true;
     const payload = {
@@ -221,19 +232,24 @@ const forgetpassworduser = async () => {
     const response = await userAuthStore.forgetpasswordUser(payload);
 
     if (response.status === 200) {
+      $toast.success(response?.data?.message)
       console.log("Forget Password successfully sent to email:", response.data);
       switchToVerifyOTPPassword();
     } else {
       console.log("Forget Password failed:", response.message);
+       $toast.error(response?.response?.data?.message);
     }
   } catch (error) {
     console.error("Error during forget password:", error);
+    $toast.error(error || "Error during user forget password");
+
   } finally {
     isSendingOTP.value = false;
   }
 };
 
 const verifyotppassworduser = async () => {
+  const { $toast } = useNuxtApp();
   try {
     isVerifyingOTP.value = true;
     const payload = {
@@ -243,21 +259,26 @@ const verifyotppassworduser = async () => {
     const response = await userAuthStore.verifypasswordUser(payload);
 
     if (response.status === 200) {
+      $toast.success(response?.data?.message)
       console.log("Verify OTP Password successfully:", response.data);
       // Clear form fields
       verifypassword.value = { email: '', otp: '' };
       switchToChangePassword();
     } else {
       console.log("OTP Password failed:", response.message);
+       $toast.error(response?.response?.data?.message);
     }
   } catch (error) {
     console.error("Error during OTP password:", error);
+    $toast.error(error || "Error during verify otp password");
+
   } finally {
     isVerifyingOTP.value = false;
   }
 };
 
 const resetpassworduser = async () => {
+  const { $toast } = useNuxtApp();
   try {
     isResettingPassword.value = true;
     const payload = {
@@ -268,33 +289,45 @@ const resetpassworduser = async () => {
     const response = await userAuthStore.resetpasswordUser(payload);
 
     if (response.status === 200) {
+      $toast.success(response?.data?.message)
+
       console.log("Password Change successful:", response.data);
       // Clear form fields
       reset.value = { email: '', newPassword: '', confirmPassword: '' };
       switchToLogin();
     } else {
       console.log("Password Change failed:", response.message);
+       $toast.error(response?.response?.data?.message);
+
     }
   } catch (error) {
     console.error("Error during password change:", error);
+    $toast.error(error || "Error during user reset password");
+
   } finally {
     isResettingPassword.value = false;
   }
 };
 
 const logoutuser = async () => {
+  const { $toast } = useNuxtApp();
   try {
     isLoggingOut.value = true;
     const response = await userAuthStore.logoutUser();
 
     if (response.status === 200) {
+      $toast.success(response?.data?.message)
       console.log("Logout successful:", response.data);
       switchToLogin();
     } else {
       console.log("Logout failed:", response.message);
+       $toast.error(response?.response?.data?.message);
+
     }
   } catch (error) {
     console.error("Error during logout:", error);
+    $toast.error(error || "Error during user logout");
+
   } finally {
     isLoggingOut.value = false;
   }
