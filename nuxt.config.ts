@@ -7,6 +7,16 @@ export default defineNuxtConfig({
     '@nuxtjs/tailwindcss',
     '@pinia/nuxt',
   ],
+  components: [
+    {
+      path: "~/components/global/",
+      pathPrefix: false,
+    },
+    {
+      path: '~/components/icons/',
+      pathPrefix: false, 
+    },
+  ],
   css: [
     '@/assets/css/main.css'
   ],

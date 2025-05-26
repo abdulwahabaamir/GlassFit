@@ -1,6 +1,5 @@
 export default defineNuxtPlugin((nuxtApp) => {
   const url = {
-
     //User Auth
     USER_REGISTER: `/users/register`,
     USER_LOGIN: `/users/login`,
@@ -15,11 +14,11 @@ export default defineNuxtPlugin((nuxtApp) => {
     ADMIN_LOGOUT: `/admin/logout`,
 
     //Product
-    CREATE_PRODUCTS:`/products/create`,
-    GET_PRODUCT:`/products/`,
-    GET_ALL_PRODUCT: `/products`,
-    UPDATE_PRODUCT: `/products/update/`,
-    DELETE_PRODUCT: `/products/delete/`,
+    CREATE_PRODUCT: `/products/create`,
+    GET_ALL_PRODUCTS: `/products`,
+    GET_PRODUCT: (id) => `/products/${id}`,
+    UPDATE_PRODUCT: (id) => `/products/update/${id}`,
+    DELETE_PRODUCT: (id) => `/products/delete/${id}`,
   };
   nuxtApp.provide("API", url);
 });

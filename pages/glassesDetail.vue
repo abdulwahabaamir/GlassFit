@@ -122,7 +122,8 @@
                     <span class="font-semibold text-2xl ">$224</span>
                     <div
                         class="bg-[#EAB02F] flex flex-row w-[107px] h-[24px] rounded-sm justify-center items-center gap-2">
-                        <img src="/icons/whitetick.png" alt="" class="w-[11px] h-[7.5px]">
+                        <!-- <img src="/icons/whitetick.png" alt="" class="w-[11px] h-[7.5px]"> -->
+                        <TickIcon color="white" />
                         <span class="text-xs font-normal text-[#FFFFFF]">Price Match</span>
                     </div>
                 </div>
@@ -142,27 +143,27 @@
                     <b class="font-semibold mx-1">Klarna</b>,
                     <b class="font-semibold mx-1">PayPal</b> or
                     <b class="font-semibold mx-1">Affirm</b>
-                    <img src="/icons/questionmark.png" alt="Info" class="w-4 h-4 ml-1 inline-block" />
+                    <QuestionMarkIcon />
                 </span>
 
                 <div>
                     <div class="flex flex-row gap-2 items-center">
-                        <img src="/icons/blacktick.png" class="h-[7.5px] w-[11px]">
+                        <TickIcon />
                         <span class="text-base font-normal">Prescription eligible</span>
                     </div>
                     <div class="flex flex-row gap-2 items-start">
                         <div class="flex gap-2 items-center flex-shrink-0">
-                            <img src="/icons/blacktick.png" class="h-[7.5px] w-[11px]">
+                            <TickIcon />
                             <span class="text-base font-normal">Free shipping and returns</span>
                         </div>
-                        <img src="/icons/questionmark.png" class="size-[16px] mt-[2px]">
+                        <QuestionMarkIcon />
                     </div>
                     <div class="flex flex-row gap-2 items-start">
                         <div class="flex gap-2 items-center flex-shrink-0">
-                            <img src="/icons/blacktick.png" class="h-[7.5px] w-[11px]">
+                            <TickIcon />
                             <span class="text-base font-normal">100% money back guaranteed</span>
                         </div>
-                        <img src="/icons/questionmark.png" class="size-[16px] mt-[2px]">
+                        <QuestionMarkIcon />
                     </div>
                 </div>
                 <div class="flex flex-row gap-10 items-center my-6">
@@ -221,7 +222,7 @@
 
                     <div class="flex items-center gap-1  sm:gap-2"><span class="text-base sm:text-lg font-semibold">How
                             to read your
-                            prescription</span><img src="/icons/i.png" class="size-4"></div>
+                            prescription</span><I_Icon/></div>
                     <div class="flex items-center gap-2 ">
                         <label class="relative inline-block size-[24px]">
                             <input v-model="rememberMePrescriptionBothEye" type="checkbox"
@@ -263,8 +264,7 @@
                                         <button @click.stop="toggleDropdown('sphRight')"
                                             class="w-full text-left flex items-center justify-between px-1 sm:px-3 sm:py-1 text-sm sm:text-base font-normal">
                                             {{ selected.sphRight || '0.00' }}
-                                            <img src="/icons/dropdown2.png" alt="dropdown"
-                                                class="w-[12px] sm:w-[19px] h-[6px] sm:h-[9px]">
+                                            <Dropdown2_Icon/>
                                         </button>
                                         <div v-if="activeDropdown === 'sphRight'"
                                             class="absolute left-0 mt-1 w-full bg-white shadow-lg  z-10">
@@ -283,8 +283,7 @@
                                         <button @click.stop="toggleDropdown('cylRight')"
                                             class="w-full text-left flex items-center justify-between px-1 sm:px-3 sm:py-1 text-sm sm:text-base font-normal ">
                                             {{ selected.cylRight || '0.00' }}
-                                            <img src="/icons/dropdown2.png" alt="dropdown"
-                                                class="w-[12px] sm:w-[19px] h-[6px] sm:h-[9px]">
+                                            <Dropdown2_Icon/>
                                         </button>
                                         <div v-if="activeDropdown === 'cylRight'"
                                             class="absolute left-0 mt-1 w-full bg-white shadow-lg  z-10">
@@ -312,8 +311,7 @@
                                         <button @click.stop="toggleDropdown('sphLeft')"
                                             class="w-full text-left flex items-center justify-between px-1 sm:px-3 sm:py-1 text-sm sm:text-base font-normal">
                                             {{ selected.sphLeft || '0.00' }}
-                                            <img src="/icons/dropdown2.png" alt="dropdown"
-                                                class="w-[12px] sm:w-[19px] h-[6px] sm:h-[9px]">
+                                            <Dropdown2_Icon/>
                                         </button>
                                         <div v-if="activeDropdown === 'sphLeft'"
                                             class="absolute left-0 mt-1 w-full bg-white shadow-lg  z-10">
@@ -332,8 +330,7 @@
                                         <button @click.stop="toggleDropdown('cylLeft')"
                                             class="w-full text-left flex items-center justify-between px-1 sm:px-3 sm:py-1 text-sm sm:text-base font-normal">
                                             {{ selected.cylLeft || '0.00' }}
-                                            <img src="/icons/dropdown2.png" alt="dropdown"
-                                                class="w-[12px] sm:w-[19px] h-[6px] sm:h-[9px]">
+                                            <Dropdown2_Icon/>
                                         </button>
                                         <div v-if="activeDropdown === 'cylLeft'"
                                             class="absolute left-0 mt-1 w-full bg-white shadow-lg  z-10">
@@ -357,7 +354,7 @@
 
                 <div class="flex items-center gap-2"><span class="text-xs sm:text-lg font-semibold">How to measure your
                         pupillary
-                        distance?</span><img src="/icons/i.png" class="size-[12px] sm:size-[16px]"></div>
+                        distance?</span><I_Icon/></div>
 
                 <div class="w-full max-w-md border border-[#E8EBED] rounded relative">
                     <div class="grid grid-cols-2 items-center px-2 sm:px-4 py-3">
@@ -366,8 +363,7 @@
                         <div class="relative flex justify-between items-center border-l border-[#E8EBED] pl-4 cursor-pointer  "
                             @click="toggleDropdown_2('pd_2')">
                             <span class="text-xs sm:text-base font-normal">{{ selected_2.pd_2 || '63' }}</span>
-                            <img src="/icons/dropdown.png" alt="dropdown"
-                                class="w-[12px] sm:w-[19px] h-[6px] sm:h-[9px]">
+                                <Dropdown2_Icon/>
 
                             <!-- Dropdown menu -->
                             <div v-if="activeDropdown_2 === 'pd_2'"

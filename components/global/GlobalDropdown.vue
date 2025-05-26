@@ -11,7 +11,7 @@
       <span class="text-xs sm:text-base font-normal">
         {{ current }}
       </span>
-      <img src="/icons/dropdown3.png" alt="▼" class="w-[14px] h-[10px]" />
+      <Polygon_Icon/>
     </div>
 
     <div

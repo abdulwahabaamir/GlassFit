@@ -14,9 +14,7 @@ export default {
   async loginAdmin(payload) {
     const { $API, $axios } = useNuxtApp();
     try {
-      let res = await $axios.post($API.ADMIN_LOGIN, payload);
-      
-      console.log(res.data.token, "This is access token")
+      let res = await $axios.post($API.ADMIN_LOGIN, payload);      
       if (res.status == 200) {
         let accessToken = res.data.token || res.data.data?.token || res.data;
         localStorage.setItem("accessToken",accessToken)

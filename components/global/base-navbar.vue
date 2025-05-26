@@ -7,23 +7,26 @@
 
       <ul class="hidden gap-10 md:gap-4 lg:gap-[50px]  md:flex flex-row  items-center">
         <li v-for="item in navbar_options" :key="item.name" class="cursor-pointer">
-          <NuxtLink :to="item.path" class="text-black text-base font-normal hover:text-[#9C71FC]">
+          <NuxtLink :to="item.path" class="text-black text-base md:text-sm lg:text-base font-normal hover:text-[#9C71FC]">
             {{ item.name }}
           </NuxtLink>
         </li>
       </ul>
 
-      <div class="flex flex-row gap-6 sm:gap-12 md:gap-6 lg:gap-12 items-center ">
-        <button @click="">
-          <img src="/icons/Group.png" class="size-5 sm:size-6 " alt="Icon 1" />
-        </button>
-        <button ref="triggerRef" @click="openModal" class="p-2">
-          <img src="/icons/Group-1.png" class="h-5 w-[15px]" alt="Icon" />
-        </button>
-        <button @click="">
-          <img src="/icons/Group-2.png" class="size-5 sm:size-6" alt="Icon 3" />
+      <div class="flex flex-row gap-3 sm:gap-12 md:gap-5 lg:gap-8 items-center ">
+
+        <button @click="" class="size-[50px] flex items-center justify-center">
+          <SearchIcon />
         </button>
 
+        <button ref="triggerRef" @click="openModal" class="size-[50px] flex items-center justify-center"
+          :class="{ 'bg-black': isProfileActive, 'bg-white': !isProfileActive }">
+          <ProfileIcon :isActive="isProfileActive" />
+        </button>
+
+        <button @click="" class="size-[50px] flex items-center justify-center ">
+          <CartIcon />
+        </button>
 
         <button @click="isOpen = !isOpen" class="md:hidden text-black focus:outline-none ">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -49,7 +52,8 @@
         rules="required|password" />
       <base-input v-model="register.confirmpassword" type="password" name="confirmpassword"
         placeholder="Confirm Password" :rules="`confirm-password:${register.password}`" />
-      <base-button label=" Signup" theme="default_black" type="primary" @click="registerUser" :loading="isRegistering" class="w-[83px]" />
+      <base-button label=" Signup" theme="default_black" type="primary" @click="registerUser" :loading="isRegistering"
+        class="w-[83px]" />
       <div>
         <span class="font-normal text-sm sm:text-base">Already have an account, </span>
         <a @click="switchToLogin" class="border-b border-black cursor-pointer font-normal text-sm sm:text-base">
@@ -62,7 +66,8 @@
     <BaseModal :visible="isForgetPasswordModalOpen" title="Forget Password" :position="modalPosition"
       @close="isForgetPasswordModalOpen = false">
       <base-input v-model="forgetpassword.email" name="email" placeholder="Email address" rules="required|email" />
-      <base-button label="Submit" theme="default_black" type="primary" @click="forgetpassworduser"  :loading="isSendingOTP" class="w-[95px]" />
+      <base-button label="Submit" theme="default_black" type="primary" @click="forgetpassworduser"
+        :loading="isSendingOTP" class="w-[95px]" />
     </BaseModal>
 
     <!-- Login Modal -->
@@ -71,8 +76,8 @@
       <base-input v-model="login.password" type="password" name="password" placeholder="Password"
         rules="required|password" />
       <div class="flex justify-between ">
-        <base-button label="Login" theme="default_black" type="primary" @click="loginuser"
-          class="w-[65px] sm:w-[83px]" :loading="isLoggingIn" />
+        <base-button label="Login" theme="default_black" type="primary" @click="loginuser" class="w-[65px] sm:w-[83px]"
+          :loading="isLoggingIn" />
         <base-button label="Forgot password?" theme="link" type="primary" @click="switchToForgetPassword"
           class="w-[135px]" />
       </div>
@@ -90,7 +95,8 @@
           alt="" class="size-5"></span>
       <span class="font-normal text-base">james.bennett@email.com</span>
       <div class="flex justify-between">
-        <base-button label="Logout" theme="default_black" type="primary" @click="logoutuser" :loading="isLoggingOut" class="w-[95px]" />
+        <base-button label="Logout" theme="default_black" type="primary" @click="logoutuser" :loading="isLoggingOut"
+          class="w-[95px]" />
         <base-button label="Change password" theme="link" type="primary" @click="switchToChangePassword"
           class="w-[140px]" />
       </div>
@@ -104,8 +110,8 @@
         rules="required|password" />
       <base-input v-model="reset.confirmPassword" type="password" name="confirmPassword"
         placeholder="Confirm New Password" :rules="`confirm-password:${reset.newPassword}`" />
-      <base-button label="Set New Password" theme="default_black" type="primary" @click="resetpassworduser" :loading="isResettingPassword"
-        class="w-[160px]" />
+      <base-button label="Set New Password" theme="default_black" type="primary" @click="resetpassworduser"
+        :loading="isResettingPassword" class="w-[160px]" />
     </BaseModal>
 
     <!-- Verify Password OTP Modal -->
@@ -113,8 +119,8 @@
       @close="isVerifyOTPPasswordModalOpen = false">
       <base-input v-model="verifypassword.email" type="email" name="email" placeholder="Enter Email" />
       <base-input v-model="verifypassword.otp" name="confirmpassword" placeholder="Enter Password OTP" />
-      <base-button label="Verify Password OTP" theme="default_black" type="primary" :loading="isVerifyingOTP" @click="verifyotppassworduser"
-        class="w-[160px]" />
+      <base-button label="Verify Password OTP" theme="default_black" type="primary" :loading="isVerifyingOTP"
+        @click="verifyotppassworduser" class="w-[160px]" />
     </BaseModal>
 
 
@@ -125,6 +131,15 @@
 import { useRoute } from 'vue-router'
 import { ref, nextTick } from 'vue'
 import { useUserAuthStore } from "~/store/user_auth";
+const isProfileActive = computed(() => {
+  return isLoginModalOpen.value ||
+    isSignupModalOpen.value ||
+    isForgetPasswordModalOpen.value ||
+    isProfileModalOpen.value ||
+    isChangePasswordModalOpen.value ||
+    isVerifyOTPPasswordModalOpen.value;
+});
+
 
 const register = ref({
   name: '',
@@ -166,7 +181,7 @@ const isLoggingOut = ref(false);
 const registerUser = async () => {
   const { $toast } = useNuxtApp();
   try {
-     isRegistering.value = true;
+    isRegistering.value = true;
     const payload = {
       name: register.value.name,
       email: register.value.email,
@@ -174,18 +189,14 @@ const registerUser = async () => {
       confirmPassword: register.value.confirmpassword,
     };
     const response = await userAuthStore.registerUser(payload);
-    // console.log(payload);
     if (response.status === 201) {
       $toast.success(response?.data?.message)
-       register.value = { name: '', email: '', password: '', confirmpassword: '' };
-      console.log("User Registration successful:", response);
+      register.value = { name: '', email: '', password: '', confirmpassword: '' };
       switchToLogin();
     } else {
-      console.log("User Registration failed:", response);
-       $toast.error(response?.response?.data?.message);
+      $toast.error(response?.response?.data?.message);
     }
   } catch (error) {
-    console.error("Error during  user registration:", error);
     $toast.error(error || "Error during user registration");
   } finally {
     isRegistering.value = false;
@@ -201,20 +212,16 @@ const loginuser = async () => {
       password: login.value.password,
     };
     const response = await userAuthStore.loginUser(payload);
-    
+
     if (response.status === 200) {
       $toast.success(response?.data?.message)
-      console.log("Login successful:", response.data);
-      // Clear form fields
       login.value = { email: '', password: '' };
       switchToProfile();
     } else {
-      console.log("Login failed:", response.message);
-       $toast.error(response?.response?.data?.message);
+      $toast.error(response?.response?.data?.message);
 
     }
   } catch (error) {
-    console.error("Error during login:", error);
     $toast.error(error || "Error during user login");
 
   } finally {
@@ -233,14 +240,11 @@ const forgetpassworduser = async () => {
 
     if (response.status === 200) {
       $toast.success(response?.data?.message)
-      console.log("Forget Password successfully sent to email:", response.data);
       switchToVerifyOTPPassword();
     } else {
-      console.log("Forget Password failed:", response.message);
-       $toast.error(response?.response?.data?.message);
+      $toast.error(response?.response?.data?.message);
     }
   } catch (error) {
-    console.error("Error during forget password:", error);
     $toast.error(error || "Error during user forget password");
 
   } finally {
@@ -260,16 +264,13 @@ const verifyotppassworduser = async () => {
 
     if (response.status === 200) {
       $toast.success(response?.data?.message)
-      console.log("Verify OTP Password successfully:", response.data);
-      // Clear form fields
+
       verifypassword.value = { email: '', otp: '' };
       switchToChangePassword();
     } else {
-      console.log("OTP Password failed:", response.message);
-       $toast.error(response?.response?.data?.message);
+      $toast.error(response?.response?.data?.message);
     }
   } catch (error) {
-    console.error("Error during OTP password:", error);
     $toast.error(error || "Error during verify otp password");
 
   } finally {
@@ -291,17 +292,13 @@ const resetpassworduser = async () => {
     if (response.status === 200) {
       $toast.success(response?.data?.message)
 
-      console.log("Password Change successful:", response.data);
-      // Clear form fields
       reset.value = { email: '', newPassword: '', confirmPassword: '' };
       switchToLogin();
     } else {
-      console.log("Password Change failed:", response.message);
-       $toast.error(response?.response?.data?.message);
+      $toast.error(response?.response?.data?.message);
 
     }
   } catch (error) {
-    console.error("Error during password change:", error);
     $toast.error(error || "Error during user reset password");
 
   } finally {
@@ -317,15 +314,12 @@ const logoutuser = async () => {
 
     if (response.status === 200) {
       $toast.success(response?.data?.message)
-      console.log("Logout successful:", response.data);
       switchToLogin();
     } else {
-      console.log("Logout failed:", response.message);
-       $toast.error(response?.response?.data?.message);
+      $toast.error(response?.response?.data?.message);
 
     }
   } catch (error) {
-    console.error("Error during logout:", error);
     $toast.error(error || "Error during user logout");
 
   } finally {
@@ -352,16 +346,13 @@ function openModal() {
     height: rect.height,
     width: rect.width,
   };
-  
-  // Check if access token exists in local storage
+
   const accessToken = localStorage.getItem("accessToken");
-  
+
   if (accessToken) {
-    // User is logged in, show profile modal
     isProfileModalOpen.value = true;
     isLoginModalOpen.value = false;
   } else {
-    // User is not logged in, show login modal
     isLoginModalOpen.value = true;
     isProfileModalOpen.value = false;
   }

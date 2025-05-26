@@ -5,10 +5,10 @@
         <thead class="text-left border-b border-[#EAECF0] text-xs font-medium">
           <tr>
             <th class="px-3 sm:px-4 md:px-6 py-3 flex gap-2 items-center min-w-[230px] ">
-              <img src="/icons/Checkbox.png" alt="Select all" class="size-5 cursor-pointer">
+              <CheckBoxBase/>
               <span class="flex gap-1 items-center whitespace-nowrap">
                 Company Name 
-                <img src="/icons/arrow-down.png" alt="" class="size-4">
+                <DownArrowIcon/>
               </span>
             </th>
             <th class="px-3 sm:px-4 md:px-6 py-3 whitespace-nowrap min-w-[100px]">Product Price</th>
@@ -49,10 +49,10 @@
             <td class="px-3 sm:px-4 md:px-6 py-4 whitespace-nowrap">
               <div class="flex gap-4">
                 <button @click="$emit('edit', product)" class="p-1 ">
-                  <img src="/icons/edit-2.png" alt="Edit" class="size-4">
+                  <Edit_icon/>
                 </button>
                 <button @click="$emit('delete', product)" class="p-1 ">
-                  <img src="/icons/trash-2.png" alt="Delete" class="size-4">
+                  <DeleteIcon/>
                 </button>
               </div>
             </td>

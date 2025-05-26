@@ -57,7 +57,6 @@ const loginadmin = async () => {
     const response = await adminAuthStore.loginAdmin(payload);
     
     if (response.status === 200) {
-      console.log("Login successful:", response);
       $toast.success(response?.data?.message, {
         autoClose: 3000,
       });
@@ -67,11 +66,9 @@ const loginadmin = async () => {
         signin.value = { email: '', password: '' };
       }, 2000);   
     } else {
-      console.log("Login failed:", response);
        $toast.error(response?.response?.data?.message);
     }
   } catch (error) {
-    console.error("Error during login:", error);
     $toast.error(error || "Error during admin login");
   } finally {
     isLoggingIn.value = false;

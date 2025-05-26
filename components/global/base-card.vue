@@ -5,10 +5,12 @@
         class="absolute top-6 right-6 z-10 w-[20px] h-[20px]"
         @click="toggleFavorite"
       >
-        <img 
+      <RedFavouriteIcon v-if="isFavorite" />
+          <FavouriteIcon v-else/>
+        <!-- <img 
           :src="isFavorite ? '/icons/heart_clicked.png' : '/icons/heart.png'" 
           :alt="isFavorite ? 'favorited' : 'not favorited'" 
-        />
+        /> -->
       </button>
 
       <NuxtLink :to="to" class="h-full w-full" >

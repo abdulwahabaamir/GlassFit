@@ -9,14 +9,14 @@
     <transition name="slide">
       <div 
         v-if="isOpen" 
-        class="fixed top-0 right-0 h-full bg-white shadow-xl z-50 flex flex-col px-6 py-8 w-full sm:w-auto max-w-[500px]"
+        class="fixed top-0 right-0 h-full bg-white shadow-xl z-50 flex flex-col px-5 py-8 w-full sm:w-auto max-w-[500px]"
         
       >
         <div class="flex justify-between items-center shrink-0 mb-6">
           <slot name="header">
             <h2 class="text-3xl font-bold ">{{ title }}</h2>
           </slot>
-          <button @click="closeSidebar" ><img src="/icons/back.png" alt="" class="size-6"></button>
+          <button @click="closeSidebar" ><CrossIcon/></button>
         </div>
 
         <div class="flex-1 overflow-auto pr-2">

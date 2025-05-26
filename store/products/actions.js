@@ -1,0 +1,58 @@
+export default {
+
+  async createProduct(payload) {
+    const { $API, $axios } = useNuxtApp();
+    try {
+      let res = await $axios.post($API.CREATE_PRODUCT, payload);
+      return res;
+    } catch (error) {
+      console.log(error);
+      return error;
+    }
+  },
+
+  async getAllProducts() {
+    const { $API, $axios } = useNuxtApp();
+    try {
+      let res = await $axios.get($API.GET_ALL_PRODUCTS);
+      return res;
+    } catch (error) {
+      console.log(error);
+      return error;
+    }
+  },
+
+  async getProduct(id) {
+    const { $API, $axios } = useNuxtApp();
+    try {
+      let res = await $axios.get($API.GET_PRODUCT(id));
+      return res;
+    } catch (error) {
+      console.log(error);
+      return error;
+    }
+  },
+
+  async updateProduct({ id,payload }) {
+    const { $API, $axios } = useNuxtApp();
+    try {
+      let res = await $axios.put($API.UPDATE_PRODUCT(id), payload);
+      return res;
+    } catch (error) {
+      console.log(error);
+      return error;
+    }
+  },
+
+  async deleteProduct(id) {
+    const { $API, $axios } = useNuxtApp();
+    try {
+      let res = await $axios.delete($API.DELETE_PRODUCT(id));
+      return res;
+    } catch (error) {
+      console.log(error);
+      return error;
+    }
+  },
+
+};

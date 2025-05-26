@@ -17,11 +17,11 @@
                     <div class="flex flex-col gap-2">
                         <div
                             class="w-[110px] sm:w-[126px] h-[50px] border border-[#000000] flex justify-evenly items-center">
-                            <img src="/icons/delete.png" alt="" class="size-4">
+                            <DeleteIcon />
                             <div class="relative flex justify-between items-center  cursor-pointer  "
                                 @click="toggleDropdown_2('pd_2')">
                                 <span class="text-base font-normal mr-4">{{ selected_2.pd_2 || '1' }}</span>
-                                <img src="/icons/dropdown2.png" alt="dropdown" class="w-[15px] h-[7.5px]">
+                                <Dropdown2_Icon />
 
                                 <!-- Dropdown menu -->
                                 <div v-if="activeDropdown_2 === 'pd_2'"
@@ -41,8 +41,8 @@
 
                     <div class="size-[50px] border border-[#000000] rounded-full flex items-center justify-center">
                         <button class=" size-[18px]" @click="toggleFavorite">
-                            <img :src="isFavorite ? '/icons/heart_clicked.png' : '/icons/heart.png'"
-                                :alt="isFavorite ? 'favorited' : 'not favorited'" />
+                            <RedFavouriteIcon v-if="isFavorite" />
+                            <FavouriteIcon v-else />
                         </button>
                     </div>
                 </div>
@@ -106,7 +106,7 @@
 
 
             <!-- second div for complete paymentbg- -->
-            <div class="md:w-[30%] h-full flex justify-center mt-10 md:mt-0 bg-red-100">
+            <div class="md:w-[30%] h-full flex justify-center mt-10 md:mt-0">
                 <div
                     class="bg-[#F5F5F5]  h-full w-full md:w-auto lg:w-[400px] p-4 sm:p-6 md:p-4 lg:p-6 flex flex-col gap-2">
                     <div class="w-full">
@@ -114,9 +114,8 @@
                         <div class="bg-[#FEFEFE] h-[50px] flex px-4 items-center justify-between cursor-pointer select-none"
                             @click="isOpen = !isOpen">
                             <span class="text-base font-normal">ADD YOUR PROMO CODE</span>
-                            <img src="/icons/dropdown2.png" alt="dropdown"
-                                class="w-[15px] h-[7.5px] transition-transform duration-200"
-                                :class="{ 'transform rotate-180': isOpen }">
+                            <Dropdown2_Icon 
+                                :class="{ 'transform rotate-180': isOpen }"/>
                         </div>
 
                         <!-- Dropdown Content -->
@@ -169,23 +168,25 @@
                                 PayPal.
                             </span>
 
-                            <base-button label="Complete Order" theme="default_color" type="red" @click="" class="w-full mt-2" />
+                            <base-button label="Complete Order" theme="default_color" type="red" @click=""
+                                class="w-full mt-2" />
 
 
                             <span class="text-sm font-normal text-center">Or use instant check out with:</span>
 
-                            <base-button theme="default_color" type="yellow" @click=""
-                                class="w-full ">
-                                <img src="/icons/paypal.png" alt="">
+                            <base-button theme="default_color" type="yellow" @click="" class="w-full ">
+                               <Paypal_Icon/>
+                               <span class="text-[#507E8E] text-lg font-medium">PayPal</span>
                             </base-button>
 
-                            <base-button theme="default_color" type="green" @click=""
-                                class="w-full ">     
-                                    <span class="flex items-center gap-2 mr-6 text-base md:text-sm lg:text-base"><img src="/icons/check.png" alt="" class="size-5 " /> Verify with</span>
-                                    <span class="flex items-center text-base md:text-sm lg:text-base">
-                                        <img src="/icons/ID.png" alt="" class="size-4 " />
-                                        me
-                                    </span>
+                            <base-button theme="default_color" type="green" @click="" class="w-full ">
+                                <span class="flex items-center gap-2 mr-6 text-base md:text-sm lg:text-base">
+                                    <CheckIcon/> Verify with</span>
+                                <span class="flex items-center text-base md:text-sm lg:text-base">
+                                    <!-- <img src="/icons/ID.png" alt="" class="size-4 " /> -->
+                                     <ID_Icon/>
+                                    me
+                                </span>
                             </base-button>
 
                         </div>

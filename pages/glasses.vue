@@ -11,7 +11,7 @@
 
       <div class="flex justify-between items-center mb-[10px] sm:mb-[20px] justify-between">
         <base-button theme="ghost" type="primary" class="flex flex-row items-center justify-between  w-[95px] sm:w-[136px]">
-          <img src="/icons/filter.png" class="size-4" alt="Filter icon" />
+          <FilterIcon />
           <span class="text-sm sm:text-base font-medium">All Filters</span>
         </base-button>
 
@@ -19,7 +19,7 @@
           <h1 class="text-gray-400 text-sm sm:text-base font-normal ">251 Results</h1>
           <button class="flex items-center gap-2">
             <span class="text-xs sm:text-base font-normal">Sort by: Top Sellers</span>
-            <img src="/icons/down_arrow.png" class="w-[8px] h-[4px]" alt="Down arrow" />
+            <DropdownIcon />
           </button>
         </div>
       </div>

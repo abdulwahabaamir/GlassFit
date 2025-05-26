@@ -11,27 +11,44 @@
         <div class="flex flex-col sm:flex-row  gap-2 md:gap-4 mt-[15px] md:mt-0  w-[80%] md:w-[50%] items-center">
           <base-input v-model="email" name="email" placeholder="Email address" rules="required|email"
             wrapper-classes="w-[90%] sm:w-[75%] lg:w-[430px]" />
-          <base-button label="Sign Up" theme="default_white" type="primary" @click="" class=" w-[90%] sm:w-[25%]  lg:w-[100px]  " />
-            
+          <base-button label="Sign Up" theme="default_white" type="primary" @click=""
+            class=" w-[90%] sm:w-[25%]  lg:w-[100px]  " />
+
         </div>
       </div>
 
-      <div>
-        <ul class="grid grid-cols-1 sm:grid-cols-2  md:grid-cols-4 gap-6 lg:gap-12 pt-12 sm:pt-6  ">
-          <li v-for="item in footer_options" :key="item.name">
-            <div class="flex flex-col items-center ">
-              <img :src="item.icon" class="w-6 h-6 mb-2" />
-              <span class="text-base font-semibold ">
-                {{ item.name }}
-              </span>
-            </div>
-          </li>
-        </ul>
+      <div class="grid grid-cols-1 sm:grid-cols-2  md:grid-cols-4 gap-6 lg:gap-12 pt-12 sm:pt-6  ">
+        <div class="flex flex-col items-center gap-2">
+          <SecureCheckoutIcon />
+          <span class="text-base font-semibold ">
+            Secure Checkout
+          </span>
+        </div>
+        <div class="flex flex-col items-center gap-2">
+          <ResponsibleShippingIcon />
+          <span class="text-base font-semibold ">
+            Responsible Shipping
+          </span>
+        </div>
+        <div class="flex flex-col items-center gap-2">
+          <PickUpInStoreIcon />
+          <span class="text-base font-semibold ">
+            Pick up in Store
+          </span>
+        </div>
+        <div class="flex flex-col items-center gap-2">
+          <StoreAppointments />
+          <span class="text-base font-semibold ">
+            Store Appointments
+          </span>
+        </div>
       </div>
     </div>
 
     <div class="h-[42px] bg-[#E2E2E5] flex justify-center items-center">
+
       <img src="/icons/bank_list.png" alt="Bank List" class="w-[200px] md:w-[341px]" />
+      <!-- <PaymentOptionsIcon/> -->
     </div>
   </div>
 </template>
@@ -40,10 +57,5 @@
 import { ref } from 'vue';
 
 const email = ref('');
-const footer_options = ref([
-  { name: "Secure Checkout", icon: "/icons/Frame.png" },
-  { name: "Responsible Shipping", icon: "/icons/Frame-2.png" },
-  { name: "Pick up in Store", icon: "/icons/Frame-1.png" },
-  { name: "Store Appointments", icon: "/icons/Frame-3.png" }
-]);
+
 </script>

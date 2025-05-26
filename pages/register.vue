@@ -50,10 +50,8 @@ const registerAdmin = async () => {
       confirmPassword: signup.value.confirmpassword,
     };
     const response = await adminAuthStore.registerAdmin(payload);
-    console.log(response)
 
     if (response.status === 201) {
-      console.log("Admin Registration successful:", response);
       $toast.success(response?.data?.message, {
         autoClose: 3000,
       });
@@ -66,12 +64,10 @@ const registerAdmin = async () => {
       }, 3000);
 
     } else {
-      // console.log("Admin Registration failed:", response.response.data.message);
       $toast.error(response?.response?.data?.message);
 
     }
   } catch (error) {
-    // console.error("Error during admin registration:", error);
     $toast.error(error || "Error during admin registration");
 
   } finally {
