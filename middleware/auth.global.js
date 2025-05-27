@@ -1,11 +1,16 @@
 export default defineNuxtRouteMiddleware((to) => {
-  const token = useCookie('accessToken');
+  if (process.client) {
+    const token =
+      localStorage.getItem("accessToken");
 
-  if (!token.value && to.path !== '/login') {
-    return navigateTo('/login');
-  }
+    if (to.path === '/login' || to.path === '/products') {
+      if (!token && to.path === '/products') {
+        return navigateTo('/login');
+      }
 
-  if (token.value && to.path === '/login') {
-    return navigateTo('/products');
+      if (token && to.path === '/login') {
+        return navigateTo('/products');
+      }
+    }
   }
 });
