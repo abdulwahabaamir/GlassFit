@@ -1,5 +1,6 @@
 <template>
   <div>
+
     <div class=" md:hidden relative bg-cover bg-top min-h-screen w-full"
       style="background-image: url('/icons/image_s.png');">
       <div class="absolute top-[65%] left-10 flex flex-col gap-6 w-[65%]  transform -translate-y-1/2 ">
@@ -28,8 +29,40 @@
       </div>
     </div>
 
-    <div class="flex h-auto flex-col md:flex-row md:h-[600px]">
 
+    <div class="flex flex-col md:flex-row">
+  <div class="relative w-full h-[600px] m-[1px] overflow-hidden">
+    <BoyImage customClass="absolute inset-0 w-full h-full object-cover" />
+    <base-button 
+      label="Men" 
+      theme="default_white" 
+      type="primary"
+      class="absolute bottom-[7%] left-1/2 transform -translate-x-1/2 w-[90%]" 
+    />
+  </div>
+
+  <div class="relative w-full h-[600px] m-[1px] overflow-hidden">
+    <GirlImage customClass="absolute inset-0 w-full h-full object-cover" />
+    <base-button 
+      label="Women" 
+      theme="default_white" 
+      type="primary"
+      class="absolute bottom-[7%] left-1/2 transform -translate-x-1/2 w-[90%]" 
+    />
+  </div>
+
+  <div class="relative w-full h-[600px] m-[1px] overflow-hidden">
+    <KidImage customClass="absolute inset-0 w-full h-full object-cover" />
+    <base-button 
+      label="Kids" 
+      theme="default_white" 
+      type="primary"
+      class="absolute bottom-[7%] left-1/2 transform -translate-x-1/2 w-[90%]" 
+    />
+  </div>
+</div>
+
+    <!-- <div class="flex h-auto flex-col md:flex-row md:h-[600px]">
       <div class="relative bg-cover bg-top w-full h-[600px] m-[1px] " style="background-image: url('/icons/pic1.png');">
         <base-button label="Men" theme="default_white" type="primary"
           classes="absolute bottom-[7%] left-1/2 transform -translate-x-1/2 w-[90%] max-w-auto" />
@@ -45,7 +78,7 @@
           classes="absolute bottom-[7%] left-1/2 transform -translate-x-1/2 w-[90%] max-w-auto" />
       </div>
 
-    </div>
+    </div> -->
 
     <div class="relative bg-cover bg-top h-[75vh] sm:h-[700px] w-full "
       style="background-image: url('/icons/prescription2.png');">
@@ -99,7 +132,8 @@
           <img src="/icons/pexels-donaldtong94-39716.jpg" alt="" class="w-1/2 object-cover " />
         </div>
         <div class="flex gap-4 h-[54%]">
-          <img src="/icons/pexels-alexandr-borecky-128389-393044.jpg" alt="" class="w-[30%] object-cover border border-gray-100" />
+          <img src="/icons/pexels-alexandr-borecky-128389-393044.jpg" alt=""
+            class="w-[30%] object-cover border border-gray-100" />
           <img src="/icons/pexels-alexandr-borecky-128389-393043.jpg" alt="" class="w-[70%] object-cover " />
         </div>
       </div>

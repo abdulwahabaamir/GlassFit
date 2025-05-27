@@ -12,26 +12,30 @@ export default {
   },
 
   async loginAdmin(payload) {
-    const { $API, $axios } = useNuxtApp();
-    try {
-      let res = await $axios.post($API.ADMIN_LOGIN, payload);      
-      if (res.status == 200) {
-        let accessToken = res.data.token || res.data.data?.token || res.data;
-        localStorage.setItem("accessToken",accessToken)
-      }
-      return res;
-    } catch (error) {
-      console.log(error);
-      return error;
+  const { $API, $axios } = useNuxtApp();
+  try {
+    const res = await $axios.post($API.ADMIN_LOGIN, payload);
+    
+    if (res.status === 200) {
+      const accessToken = res.data.token || res.data.data?.token || res.data;
+
+      useCookie('accessToken').value = accessToken;
     }
-  },
+
+    return res;
+  } catch (error) {
+    console.log(error);
+    return error;
+  }
+},
+
 
 
  async logoutAdmin() {
   const { $API, $axios } = useNuxtApp();
   try {
     let res = await $axios.post($API.ADMIN_LOGOUT);
-    localStorage.removeItem("accessToken");
+    useCookie('accessToken').value = null;
     return res;
   } catch (error) {
     console.log(error);

@@ -177,6 +177,7 @@
 </template>
 
 <script setup>
+import { ref } from 'vue';
 import { useAdminAuthStore } from "~/store/admin_auth";
 import { useProductsStore } from "~/store/products";
 const adminAuthStore = useAdminAuthStore();
@@ -264,6 +265,21 @@ const handleDelete = (product) => {
 
 const frameColors = ref([]);
 const uploadPhotos = ref([]);
+const frames = ref([]);
+const frameColorsList = ref([]);
+// watch(frameColors, (newValue) => {
+//   frames.value = newValue.map(item => item.file);
+//   frameColorsList.value = newValue.map(item => item.color);
+// }, { deep: true });
+
+const uploadData = computed(() => {
+  return frameColors.value.map(item => ({
+    imageData: item.base64, // Base64 encoded image
+    color: item.color      // Associated color
+  }));
+});
+
+
 
 const search = ref('');
 const productname = ref('');
@@ -304,7 +320,6 @@ const selectedLensFeature = ref(null)
 const selectedPolarized = ref(null)
 
 // function CreateProduct() {
-
 // Drawer.value.closeSidebar();
 // console.log('product name', productname.value);
 // console.log('product price', productprice.value);
@@ -334,6 +349,7 @@ const isCreatingProduct = ref(false);
 const CreateProduct = async () => {
     console.log('frame image and color',frameColors.value);
     console.log('uploaded photos',uploadPhotos.value);
+    console.log('frame images and color',uploadData.value);
     const { $toast } = useNuxtApp();
     try {
         isCreatingProduct.value = true;
@@ -352,9 +368,9 @@ const CreateProduct = async () => {
             frameType: type.value,
             lensFeature: selectedLensFeature.value,
             polarized: selectedPolarized.value,
-            frameColor: frameColors,
-            photos: uploadPhotos,
-            frame: signup.value.name,
+            frameColor: frameColorsList.value,
+            photos: uploadPhotos.value,
+            frame: frames.value,
 
         };
         const response = await productStore.createProduct(payload);
@@ -394,7 +410,7 @@ function resetProductForm() {
     productname.value = '';
     productprice.value = '';
     description.value = '';
-    measurements.value = '';
+    // measurements.value = '';
     size.value = '';
     material.value = '';
     color.value = '';

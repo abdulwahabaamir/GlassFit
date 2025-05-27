@@ -32,7 +32,6 @@ import { ref } from "vue";
 
 const props = defineProps({
   modelValue: { type: Array, required: true },
-  label: { type: String, default: "" },
   showColorPicker: { type: Boolean, default: true },
 });
 
@@ -42,16 +41,32 @@ const fileInput = ref(null);
 
 const triggerFileInput = () => fileInput.value.click();
 
-const handleFilesChange = (e) => {
+const handleFilesChange = async (e) => {
   const files = Array.from(e.target.files);
-  const newImages = files.map((file) => ({
-    file,
-    url: URL.createObjectURL(file),
-    color: props.showColorPicker ? '#FFFFFF' : null // Default in hex
+  
+  // Process files to get base64 encoded strings
+  const newImages = await Promise.all(files.map(async (file) => {
+    const base64 = await fileToBase64(file);
+    return {
+      file, // Keep the original file if needed
+      url: URL.createObjectURL(file), // For preview
+      base64, // For database storage
+      color: props.showColorPicker ? '#FFFFFF' : null
+    };
   }));
 
   emit("update:modelValue", [...props.modelValue, ...newImages]);
   e.target.value = "";
+};
+
+// Helper function to convert file to base64
+const fileToBase64 = (file) => {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = error => reject(error);
+  });
 };
 
 const removeImage = (index) => {

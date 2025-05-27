@@ -16,6 +16,10 @@ export default defineNuxtConfig({
       path: '~/components/icons/',
       pathPrefix: false, 
     },
+    {
+      path: '~/components/images/',
+      pathPrefix: false, 
+    },
   ],
   css: [
     '@/assets/css/main.css'
