@@ -44,16 +44,23 @@
 
             <div class="flex flex-col gap-3">
                 <base-input v-model="productname" name="productname" label="Product Name" rules="required" />
-                <base-input v-model="productprice" name="productprice" type="number" label="Product Price" rules="required" />
+                <base-input v-model="productprice" name="productprice" type="number" label="Product Price"
+                    rules="required" />
                 <div>
                     <span class="text-base font-medium">Frame Color</span>
                     <div class="flex flex-wrap gap-2 mt-4">
-                        <div v-for="(img, index) in framePreviews" :key="index" class="relative">
-                            <img :src="img" class="w-20 h-20 object-cover rounded border" />
-                            <button @click="removeframe(index)"
-                                class="absolute top-1 right-1 bg-red-500 text-white rounded-full size-3 flex items-center justify-center text-xs transform translate-x-1/2 -translate-y-1/2 hover:bg-red-600">
-                                ×
-                            </button>
+                        <div v-for="(frame, index) in frames" :key="index" class="relative">
+                            <div class="flex flex-col items-center gap-2">
+                                <img :src="frame.preview" class="w-20 h-20 object-cover rounded border" />
+                                <div class="flex items-center gap-1">
+                                    <input type="color" v-model="frame.color"
+                                        class="size-[21px] cursor-pointer rounded-full appearance-none bg-transparent border p-0 overflow-hidden [&::-webkit-color-swatch]:rounded-full [&::-webkit-color-swatch]:border-none [&::-webkit-color-swatch-wrapper]:p-0" />
+                                </div>
+                                <button @click="removeFrame(index)"
+                                    class="absolute top-1 right-1 bg-red-500 text-white rounded-full size-3 flex items-center justify-center text-xs transform translate-x-1/2 -translate-y-1/2 hover:bg-red-600">
+                                    ×
+                                </button>
+                            </div>
                         </div>
                         <button @click="$refs.frameInput.click()"
                             class="w-20 h-20 border border-gray-300 rounded flex items-center justify-center hover:bg-gray-50">
@@ -63,7 +70,7 @@
                             class="hidden" />
                     </div>
 
-  
+
 
                 </div>
 
@@ -76,7 +83,7 @@
                         {{ size }}
                     </button>
                 </div>
-                
+
                 <div>
                     <span class="text-base font-medium">Upload Photo</span>
 
@@ -205,7 +212,8 @@
 
             <template #footer>
                 <div class="flex items-center gap-4 ">
-                    <base-button label="Add Product" theme="default_black" type="primary" @click="CreateProduct" :loading="isCreatingProduct" />
+                    <base-button label="Add Product" theme="default_black" type="primary" @click="CreateProduct"
+                        :loading="isCreatingProduct" />
                     <base-button label="Cancel" theme="ghost" type="primary" @click="Drawer.closeSidebar()" />
                 </div>
             </template>
@@ -353,33 +361,41 @@ const isCreatingProduct = ref(false);
 
 //frame  image
 const frameInput = ref(null);
-const selectedFrames = ref([]);
-const framePreviews = ref([]);  
+
+
+const frames = ref([]);
 
 const handleFrameChange = (event) => {
     const files = Array.from(event.target.files);
     files.forEach(file => {
-        selectedFrames.value.push(file);
         const reader = new FileReader();
         reader.onload = (e) => {
-            framePreviews.value.push(e.target.result);
+            frames.value.push({
+                file: file,
+                preview: e.target.result,
+                color: '#FFFFFF'
+            });
         };
         reader.readAsDataURL(file);
     });
 };
 
-const removeframe = (index) => {
-    selectedFrames.value.splice(index, 1);
-    framePreviews.value.splice(index, 1);
-    if (selectedFrames.value.length === 0 && frameInput.value) {
+const removeFrame = (index) => {
+    frames.value.splice(index, 1);
+    if (frames.value.length === 0 && frameInput.value) {
         frameInput.value.value = '';
     }
 };
 
+const getFrameColors = () => {
+    return frames.value.map(frame => frame.color);
+};
+
+
 // product image 
 const photoInput = ref(null);
 const selectedPhotos = ref([]);
-const photosPreviews = ref([]);  
+const photosPreviews = ref([]);
 const handlephotoChange = (event) => {
     const files = Array.from(event.target.files);
     files.forEach(file => {
@@ -405,9 +421,7 @@ const CreateProduct = async () => {
     try {
         isCreatingProduct.value = true;
         const formData = new FormData();
-        console.log(selectedPhotos.value);
 
-        // Add all your other form fields
         formData.append('name', productname.value);
         formData.append('price', productprice.value);
         formData.append('description', description.value);
@@ -423,14 +437,12 @@ const CreateProduct = async () => {
         formData.append('lensFeature', selectedLensFeature.value);
         formData.append('color', color.value);
         formData.append('polarized', selectedPolarized.value === 'Yes');
+        formData.append('frameColor', JSON.stringify(getFrameColors()));
         selectedPhotos.value.forEach((file, index) => {
-            formData.append('photos', file);  // Note: same field name 'photos'
-            // or if your backend expects specific naming:
-            // formData.append(`photos[${index}]`, file);
+            formData.append('photos', file);
         });
-         selectedFrames.value.forEach((file, index) => {
-            formData.append('frame', file);
-
+        frames.value.forEach((frame, index) => {
+            formData.append('frame', frame.file);
         });
 
 
@@ -443,8 +455,10 @@ const CreateProduct = async () => {
             $toast.success(response?.data?.message, {
                 autoClose: 3000,
             });
-            Drawer.value.closeSidebar();
-            resetProductForm();
+            setTimeout(() => {
+                Drawer.value.closeSidebar();
+
+            }, 3000);
 
         } else {
             $toast.error(response?.response?.data?.message || "Product creation failed");
@@ -458,30 +472,37 @@ const CreateProduct = async () => {
 };
 
 
-
-
-
-
-
-
 function resetProductForm() {
     productname.value = '';
     productprice.value = '';
     description.value = '';
-    // measurements.value = '';
     size.value = '';
     material.value = '';
     color.value = '';
     type.value = ''
-
     selectedSizes.value = [];
-
     selectedShape.value = null;
     selectedSpringHinges.value = null;
     selectedPB.value = null;
     selectedGender.value = null;
     selectedLensFeature.value = null;
     selectedPolarized.value = null;
+    measurements.value = {
+        lensWidth: { value: '', unit: 'mm' },
+        lensHeight: { value: '', unit: 'mm' },
+        bridgeWidth: { value: '', unit: 'mm' },
+        templeLength: { value: '', unit: 'mm' }
+    };
+    photosPreviews.value = [];
+    if (photoInput.value) {
+        photoInput.value.value = '';
+    }
+
+
+    frames.value = [];
+    if (frameInput.value) {
+        frameInput.value.value = '';
+    }
 }
 
 function onAddProductClick() {
