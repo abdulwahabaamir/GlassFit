@@ -36,8 +36,8 @@
                     Filters
                 </base-button>
             </div>
-
-            <ProductTable :products="products" @edit="handleEdit" @delete="handleDelete" />
+            
+            <ProductTable ref="productTable" />
         </div>
 
         <BaseDrawer ref="Drawer" title="Add New Product" width="">
@@ -470,6 +470,7 @@ const CreateProduct = async () => {
         isCreatingProduct.value = false;
     }
 };
+
 
 
 function resetProductForm() {

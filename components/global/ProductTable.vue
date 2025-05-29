@@ -1,58 +1,127 @@
 <template>
   <div class="mt-2 overflow-auto">
-    <div class="min-w-[800px] md:min-w-full"> 
-      <table class="w-full">
+    <div class="min-w-[800px] md:min-w-full">
+      <div v-if="allProductsDetail.length === 0" class="flex justify-center items-center mt-10">
+        <LoadingSpinner/>
+      </div>
+      <table v-else class="w-full">
         <thead class="text-left border-b border-[#EAECF0] text-xs font-medium">
           <tr>
-            <th class="px-3 sm:px-4 md:px-6 py-3 flex gap-2 items-center min-w-[230px] ">
-              <CheckBoxBase/>
+            <th
+              class="px-3 sm:px-4 md:px-6 py-3 flex gap-2 items-center min-w-[230px]"
+            >
               <span class="flex gap-1 items-center whitespace-nowrap">
-                Company Name 
-                <DownArrowIcon/>
+                Company Name
+                <DownArrowIcon />
               </span>
             </th>
-            <th class="px-3 sm:px-4 md:px-6 py-3 whitespace-nowrap min-w-[100px]">Product Price</th>
-            <th class="px-3 sm:px-4 md:px-6 py-3 whitespace-nowrap min-w-[100px]">Color</th>
-            <th class="px-3 sm:px-4 md:px-6 py-3 whitespace-nowrap min-w-[100px]">Size</th>
-            <th class="px-3 sm:px-4 md:px-6 py-3 whitespace-nowrap min-w-[120px]">Created At</th>
-            <th class="px-3 sm:px-4 md:px-6 py-3 whitespace-nowrap min-w-[100px]">No. of Sales</th>
-            <th class="px-3 sm:px-4 md:px-6 py-3 whitespace-nowrap min-w-[120px]">Actions</th>
+            <th
+              class="px-3 sm:px-4 md:px-6 py-3 whitespace-nowrap min-w-[100px]"
+            >
+              Product Price
+            </th>
+            <th
+              class="px-3 sm:px-4 md:px-6 py-3 whitespace-nowrap min-w-[100px]"
+            >
+              Color
+            </th>
+            <th
+              class="px-3 sm:px-4 md:px-6 py-3 whitespace-nowrap min-w-[100px]"
+            >
+              Size
+            </th>
+            <th
+              class="px-3 sm:px-4 md:px-6 py-3 whitespace-nowrap min-w-[120px]"
+            >
+              Created At
+            </th>
+            <th
+              class="px-3 sm:px-4 md:px-6 py-3 whitespace-nowrap min-w-[100px]"
+            >
+              No. of Sales
+            </th>
+            <th
+              class="px-3 sm:px-4 md:px-6 py-3 whitespace-nowrap min-w-[120px]"
+            >
+              Actions
+            </th>
           </tr>
         </thead>
         <tbody class="text-sm font-normal bg-[#FFFFFF]">
-          <tr v-for="product in products" :key="product.id" class="border-b ">
-            <td class="px-3 sm:px-4 md:px-6 py-4 flex items-center gap-3  ">
-              <!-- <input type="checkbox" class="size-5"> -->
-               <label class="relative inline-block size-[19px]">
-                        <input v-model="product.checked" type="checkbox"
-                            class="peer appearance-none w-full h-full border border-[#E4E4E7] rounded-md cursor-pointer checked:bg-white" />
-                        <svg class="absolute top-0 left-0 w-full h-full hidden peer-checked:block pointer-events-none"
-                            viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3" stroke-linecap="round"
-                            stroke-linejoin="round">
-                            <polyline points="20 6 9 17 4 12" />
-                        </svg>
-                    </label>
-              <img :src="product.icon" alt="" class="size-7">
-              <span class="font-medium truncate max-w-[120px] md:max-w-[180px]">{{ product.name }}</span>
+          
+          <tr
+            v-for="product in allProductsDetail"
+            :key="product._id"
+            class="border-b"
+          >
+            <td class="px-3 sm:px-4 md:px-6 py-4 flex items-center gap-3">
+              <img
+                v-if="product.photos && product.photos[0]"
+                :src="product.photos[0].url"
+                alt="Product image"
+                class="size-7 object-cover"
+                loading="lazy"
+              />
+              <span
+                class="font-medium truncate max-w-[120px] md:max-w-[180px]"
+                >{{ product.name }}</span
+              >
             </td>
-            <td class="px-3 sm:px-4 md:px-6 py-4 whitespace-nowrap">${{ product.price.toFixed(2) }}</td>
+            <td class="px-3 sm:px-4 md:px-6 py-4 whitespace-nowrap">
+              ${{ product.price?.toFixed(2) }}
+            </td>
             <td class="px-3 sm:px-4 md:px-6 py-4">
               <div class="flex gap-2 flex-wrap">
-                <span v-for="(color, i) in product.colors" :key="i"
-                  class="size-3.5 rounded-full border"
-                  :style="{ backgroundColor: color }"></span>
+                <template v-if="product.frame">
+                  <span
+                    v-for="(frame, index) in product.frame.slice(0, 3)"
+                    :key="index"
+                    class="size-3.5 rounded-full border border-gray-200"
+                    :style="{ backgroundColor: frame.color }"
+                    :title="frame.color"
+                  ></span>
+                </template>
+                <span v-else class="text-gray-400">N/A</span>
               </div>
             </td>
-            <td class="px-3 sm:px-4 md:px-6 py-4 whitespace-nowrap">{{ product.sizes.join(', ') }}</td>
-            <td class="px-3 sm:px-4 md:px-6 py-4 whitespace-nowrap">{{ product.createdAt }}</td>
-            <td class="px-3 sm:px-4 md:px-6 py-4 whitespace-nowrap">{{ product.sales.toLocaleString() }}</td>
+            <td class="px-3 sm:px-4 md:px-6 py-4 whitespace-nowrap">
+              {{
+                Array.isArray(product.sizes)
+                  ? product.sizes.join(", ")
+                  : product.sizes || "N/A"
+              }}
+            </td>
+            <td class="px-3 sm:px-4 md:px-6 py-4 whitespace-nowrap">
+              {{ formatDate(product.createdAt) }}
+            </td>
+            <td class="px-3 sm:px-4 md:px-6 py-4 whitespace-nowrap">
+              {{ product.salesCount?.toLocaleString() }}
+            </td>
             <td class="px-3 sm:px-4 md:px-6 py-4 whitespace-nowrap">
               <div class="flex gap-4">
-                <button @click="$emit('edit', product)" class="p-1 ">
-                  <Edit_icon/>
+                <button
+                  @click="editProduct(product)"
+                  class="p-1 hover:text-blue-500"
+                  :disabled="loadingStates[product._id]?.editing"
+                >
+                  <template v-if="loadingStates[product._id]?.editing">
+                    <LoadingSpinner class="w-4 h-4" />
+                  </template>
+                  <template v-else>
+                    <Edit_icon />
+                  </template>
                 </button>
-                <button @click="$emit('delete', product)" class="p-1 ">
-                  <DeleteIcon/>
+                <button
+                  @click="deleteProduct(product)"
+                  class="p-1 hover:text-red-500"
+                  :disabled="loadingStates[product._id]?.deleting"
+                >
+                  <template v-if="loadingStates[product._id]?.deleting">
+                    <LoadingSpinner class="w-4 h-4" />
+                  </template>
+                  <template v-else>
+                    <DeleteIcon />
+                  </template>
                 </button>
               </div>
             </td>
@@ -64,14 +133,83 @@
 </template>
 
 <script setup>
-defineProps({
-  products: {
-    type: Array,
-    required: true,
-  },
+import { ref, onMounted } from "vue";
+import { useProductsStore } from "~/store/products";
+const loadingStates = ref({});
+
+const productStore = useProductsStore();
+const allProductsDetail = ref([]);
+
+const formatDate = (dateString) => {
+  if (!dateString) return "N/A";
+  const date = new Date(dateString);
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+};
+
+const DisplayProducts = async () => {
+  try {
+    const response = await productStore.getAllProducts();
+    if (response.status === 200) {
+      allProductsDetail.value = response.data.products;
+      console.log("All product detail", allProductsDetail.value);
+    } else {
+      console.log("Products not found", response);
+    }
+  } catch (error) {
+    console.error("Error fetching products:", error);
+  }
+};
+
+const editProduct = async (product) => {
+  try {
+    loadingStates.value = {
+      ...loadingStates.value,
+      [product._id]: { ...loadingStates.value[product._id], editing: true },
+    };
+
+    console.log("Editing product:", product);
+
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+  } catch (error) {
+    console.error("Error editing product:", error);
+  } finally {
+    loadingStates.value = {
+      ...loadingStates.value,
+      [product._id]: { ...loadingStates.value[product._id], editing: false },
+    };
+  }
+};
+
+const deleteProduct = async (product) => {
+  const { $toast } = useNuxtApp();
+  try {
+    loadingStates.value = {
+      ...loadingStates.value,
+      [product._id]: { ...loadingStates.value[product._id], deleting: true },
+    };
+    const response = await productStore.deleteProduct(product._id);
+    if (response.status === 200) {
+      $toast.success(response?.data?.message);
+      await DisplayProducts();
+    } else {
+      $toast.error(response?.response?.data?.message);
+    }
+  } catch (error) {
+    console.error("Error deleting product:", error);
+    $toast.error(error || "Error during user registration");
+  } finally {
+    loadingStates.value = {
+      ...loadingStates.value,
+      [product._id]: { ...loadingStates.value[product._id], deleting: false },
+    };
+  }
+};
+
+onMounted(() => {
+  DisplayProducts();
 });
-
-
-
-defineEmits(['edit', 'delete']);
 </script>
