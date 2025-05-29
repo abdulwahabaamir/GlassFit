@@ -44,7 +44,7 @@
 
             <div class="flex flex-col gap-3">
                 <base-input v-model="productname" name="productname" label="Product Name" rules="required" />
-                <base-input v-model="productprice" name="productprice" label="Product Price" rules="required" />
+                <base-input v-model="productprice" name="productprice" type="number" label="Product Price" rules="required" />
                 <div>
                     <span class="text-base font-medium">Frame Color</span>
                     <div class="flex flex-wrap gap-2 mt-4">
