@@ -13,7 +13,7 @@
         </li>
       </ul>
 
-      <div class="flex flex-row gap-3 sm:gap-12 md:gap-5 lg:gap-8 items-center ">
+      <div class="flex flex-row gap-1 sm:gap-8 md:gap-5 lg:gap-8 items-center ">
 
         <button @click="" class="size-[50px] flex items-center justify-center">
           <SearchIcon />

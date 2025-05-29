@@ -4,10 +4,10 @@
             <span class="text-lg font-bold">Glass Fit</span>
             <div class="flex items-center gap-2 sm:gap-4">
                 <button class="flex items-center gap-2 sm:gap-4" @click="LogoutAdmin">
-                    <LogoutIcon/>
+                    <LogoutIcon />
                     <span class="text-sm font-normal">Logout</span>
                 </button>
-                <PersonImage/>
+                <PersonImage />
             </div>
         </div>
 
@@ -31,7 +31,7 @@
                 </base-input>
                 <base-button theme="default_white" type="primary" @click="">
                     <template #prefix>
-                        <Filter2_Icon/>
+                        <Filter2_Icon />
                     </template>
                     Filters
                 </base-button>
@@ -47,8 +47,26 @@
                 <base-input v-model="productprice" name="productprice" label="Product Price" rules="required" />
                 <div>
                     <span class="text-base font-medium">Frame Color</span>
-                    <ImageUploader v-model="frameColors" :show-color-picker="true" />
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <div v-for="(img, index) in framePreviews" :key="index" class="relative">
+                            <img :src="img" class="w-20 h-20 object-cover rounded border" />
+                            <button @click="removeframe(index)"
+                                class="absolute top-1 right-1 bg-red-500 text-white rounded-full size-3 flex items-center justify-center text-xs transform translate-x-1/2 -translate-y-1/2 hover:bg-red-600">
+                                ×
+                            </button>
+                        </div>
+                        <button @click="$refs.frameInput.click()"
+                            class="w-20 h-20 border border-gray-300 rounded flex items-center justify-center hover:bg-gray-50">
+                            <PlusIcon />
+                        </button>
+                        <input type="file" ref="frameInput" @change="handleFrameChange" multiple accept="image/*"
+                            class="hidden" />
+                    </div>
+
+  
+
                 </div>
+
                 <span class="text-base font-medium">Product Size</span>
                 <div class="flex flex-wrap gap-2 items-center">
                     <button v-for="size in sizes" :key="size" @click="toggleSize(size)" :class="[
@@ -58,9 +76,27 @@
                         {{ size }}
                     </button>
                 </div>
+                
                 <div>
                     <span class="text-base font-medium">Upload Photo</span>
-                    <ImageUploader v-model="uploadPhotos" :showColorPicker="false" />
+
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <div v-for="(img, index) in photosPreviews" :key="index" class="relative">
+                            <img :src="img" class="w-20 h-20 object-cover rounded border" />
+                            <button @click="removePhoto(index)"
+                                class="absolute top-1 right-1 bg-red-500 text-white rounded-full size-3 flex items-center justify-center text-xs transform translate-x-1/2 -translate-y-1/2 hover:bg-red-600">
+                                ×
+                            </button>
+                        </div>
+                        <button @click="$refs.photoInput.click()"
+                            class="w-20 h-20 border border-gray-300 rounded flex items-center justify-center hover:bg-gray-50">
+                            <PlusIcon />
+                        </button>
+                        <input type="file" ref="photoInput" @change="handlephotoChange" multiple accept="image/*"
+                            class="hidden" />
+                    </div>
+
+
                 </div>
 
                 <div>
@@ -77,9 +113,10 @@
                         <div>
                             <label class="block mb-1 text-base font-medium">Lens Width</label>
                             <div class="relative w-full">
-                                <input v-model="measurements.lensWidth" type="text"
-                                    class="border px-5 py-2.5 pr-10 focus:ring-1 focus:ring-gray-400 w-full outline-none " />
-                                <img src="/icons/frame_measure_4.png" alt="icon"
+                                <input v-model="measurements.lensWidth.value" type="text"
+                                    class="border px-5 py-2.5 pr-10 focus:ring-1 focus:ring-gray-400 w-full outline-none" />
+                                <input v-model="measurements.lensWidth.unit" type="hidden" value="mm" />
+                                <img src="/icons/frame_measure_3.png" alt="icon"
                                     class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-4" />
                             </div>
                         </div>
@@ -87,8 +124,9 @@
                         <div>
                             <label class="block mb-1 text-base font-medium">Lens Height</label>
                             <div class="relative w-full">
-                                <input v-model="measurements.lensHeight" type="text"
-                                    class="border px-5 py-2.5 pr-10 focus:ring-1 focus:ring-gray-400 w-full outline-none " />
+                                <input v-model="measurements.lensHeight.value" type="text"
+                                    class="border px-5 py-2.5 pr-10 focus:ring-1 focus:ring-gray-400 w-full outline-none" />
+                                <input v-model="measurements.lensHeight.unit" type="hidden" value="mm" />
                                 <img src="/icons/frame_measure_3.png" alt="icon"
                                     class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-4" />
                             </div>
@@ -97,8 +135,9 @@
                         <div>
                             <label class="block mb-1 text-base font-medium">Bridge Width</label>
                             <div class="relative w-full">
-                                <input v-model="measurements.bridgeWidth" type="text"
-                                    class="border px-5 py-2.5 pr-10 focus:ring-1 focus:ring-gray-400 w-full outline-none " />
+                                <input v-model="measurements.bridgeWidth.value" type="text"
+                                    class="border px-5 py-2.5 pr-10 focus:ring-1 focus:ring-gray-400 w-full outline-none" />
+                                <input v-model="measurements.bridgeWidth.unit" type="hidden" value="mm" />
                                 <img src="/icons/frame_measure_2.png" alt="icon"
                                     class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-4" />
                             </div>
@@ -107,12 +146,14 @@
                         <div>
                             <label class="block mb-1 text-base font-medium">Temple Length</label>
                             <div class="relative w-full">
-                                <input v-model="measurements.templeLength" type="text"
-                                    class="border px-5 py-2.5 pr-10 focus:ring-1 focus:ring-gray-400 w-full outline-none " />
+                                <input v-model="measurements.templeLength.value" type="text"
+                                    class="border px-5 py-2.5 pr-10 focus:ring-1 focus:ring-gray-400 w-full outline-none" />
+                                <input v-model="measurements.templeLength.unit" type="hidden" value="mm" />
                                 <img src="/icons/frame_measure_1.png" alt="icon"
                                     class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-4" />
                             </div>
                         </div>
+
                     </div>
 
                 </div>
@@ -150,13 +191,10 @@
                         </div>
 
                         <GlobalDropdown label="Gender" v-model="selectedGender" :options="genderOptions" />
-                        <div>
-                            <label class="block mb-1 text-base font-medium">Type</label>
-                            <input type="text" v-model="type"
-                                class="border px-5 py-2.5 focus:ring-1 focus:ring-gray-400 w-full outline-none " />
-                        </div>
 
-                        <GlobalDropdown label="Lens Feature" v-model="selectedLensFeature"
+                        <GlobalDropdown label="Type" v-model="selectedType" :options="typeOptions" />
+
+                        <GlobalDropdown label="Lens feature " v-model="selectedLensFeature"
                             :options="lensFeatureOptions" />
 
                         <GlobalDropdown label="Polarized" v-model="selectedPolarized" :options="polarizedOptions" />
@@ -167,7 +205,7 @@
 
             <template #footer>
                 <div class="flex items-center gap-4 ">
-                    <base-button label="Add Product" theme="default_black" type="primary" @click="CreateProduct" />
+                    <base-button label="Add Product" theme="default_black" type="primary" @click="CreateProduct" :loading="isCreatingProduct" />
                     <base-button label="Cancel" theme="ghost" type="primary" @click="Drawer.closeSidebar()" />
                 </div>
             </template>
@@ -185,9 +223,11 @@ const productStore = useProductsStore();
 import { useRouter } from 'vue-router'
 const router = useRouter()
 const isLoggingOut = ref(false);
+
 definePageMeta({
     layout: 'empty',
 });
+
 
 
 function switchToLogin() {
@@ -263,21 +303,7 @@ const handleDelete = (product) => {
 
 
 
-const frameColors = ref([]);
-const uploadPhotos = ref([]);
-const frames = ref([]);
-const frameColorsList = ref([]);
-// watch(frameColors, (newValue) => {
-//   frames.value = newValue.map(item => item.file);
-//   frameColorsList.value = newValue.map(item => item.color);
-// }, { deep: true });
 
-const uploadData = computed(() => {
-  return frameColors.value.map(item => ({
-    imageData: item.base64, // Base64 encoded image
-    color: item.color      // Associated color
-  }));
-});
 
 
 
@@ -291,91 +317,126 @@ const color = ref('');
 const type = ref('');
 
 const measurements = ref({
-    lensWidth: '',
-    lensHeight: '',
-    bridgeWidth: '',
-    templeLength: '',
+    lensWidth: { value: '', unit: 'mm' },
+    lensHeight: { value: '', unit: 'mm' },
+    bridgeWidth: { value: '', unit: 'mm' },
+    templeLength: { value: '', unit: 'mm' }
 });
 
 
 
 const Drawer = ref(null);
 
-const sizes = ['small', 'medium', 'large', 'XL', 'XXL'];
+const sizes = ['Small', 'Medium', 'Large', 'XL', 'XXL'];
 const selectedSizes = ref([]);
 
 const shapeOptions = ['Square', 'Rectangle', 'Circle']
 const springHingesOptions = ['Yes', 'No']
 const pbOptions = ['Yes', 'No']
-const genderOptions = ['Male', 'Female']
+const genderOptions = ['Men', 'Women', 'Unisex']
 const lensFeatureOptions = ['Square', 'Circle']
 const polarizedOptions = ['Yes', 'No']
+const typeOptions = ['Full-Rim', 'Half-Rim', 'Rimless']
 
 
 const selectedShape = ref(null)
 const selectedSpringHinges = ref(null)
 const selectedPB = ref(null)
 const selectedGender = ref(null)
+const selectedType = ref(null)
 const selectedLensFeature = ref(null)
 const selectedPolarized = ref(null)
 
-// function CreateProduct() {
-// Drawer.value.closeSidebar();
-// console.log('product name', productname.value);
-// console.log('product price', productprice.value);
-// console.log('frame size', selectedSizes.value);
-// console.log('product desc', description.value);
-// console.log('product lens width', lensWidth.value);
-// console.log('product lens height', lensHeight.value);
-// console.log('product bridge width', bridgeWidth.value);
-// console.log('product temple length', templeLength.value);
-// console.log('product desc', size.value);
-// console.log('product material', material.value);
-// console.log('product shape', selectedShape.value);
-// console.log('product spring hinges', selectedSpringHinges.value);
-// console.log('product PB', selectedPB.value);
-// console.log('product color', color.value);
-// console.log('product gender', selectedGender.value);
-// console.log('product type', type.value);
-// console.log('product lens feature', selectedLensFeature.value);
-// console.log('product polarized', selectedPolarized.value);
-// console.log('product frame color', frameColors);
-// console.log('product photos', uploadPhotos);
 
-// };
 
 const isCreatingProduct = ref(false);
 
+//frame  image
+const frameInput = ref(null);
+const selectedFrames = ref([]);
+const framePreviews = ref([]);  
+
+const handleFrameChange = (event) => {
+    const files = Array.from(event.target.files);
+    files.forEach(file => {
+        selectedFrames.value.push(file);
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            framePreviews.value.push(e.target.result);
+        };
+        reader.readAsDataURL(file);
+    });
+};
+
+const removeframe = (index) => {
+    selectedFrames.value.splice(index, 1);
+    framePreviews.value.splice(index, 1);
+    if (selectedFrames.value.length === 0 && frameInput.value) {
+        frameInput.value.value = '';
+    }
+};
+
+// product image 
+const photoInput = ref(null);
+const selectedPhotos = ref([]);
+const photosPreviews = ref([]);  
+const handlephotoChange = (event) => {
+    const files = Array.from(event.target.files);
+    files.forEach(file => {
+        selectedPhotos.value.push(file);
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            photosPreviews.value.push(e.target.result);
+        };
+        reader.readAsDataURL(file);
+    });
+};
+
+const removePhoto = (index) => {
+    selectedPhotos.value.splice(index, 1);
+    photosPreviews.value.splice(index, 1);
+    if (selectedPhotos.value.length === 0 && photoInput.value) {
+        photoInput.value.value = '';
+    }
+};
+
 const CreateProduct = async () => {
-    console.log('frame image and color',frameColors.value);
-    console.log('uploaded photos',uploadPhotos.value);
-    console.log('frame images and color',uploadData.value);
     const { $toast } = useNuxtApp();
     try {
         isCreatingProduct.value = true;
-        const payload = {
-            name: productname.value,
-            price: productprice.value,
-            description: description.value,
-            sizes: selectedSizes.value,
-            measurements: measurements.value,
-            size: size.value,
-            material: material.value,
-            shape: selectedShape.value,
-            springHinges: selectedSpringHinges.value,
-            progressiveEligible: selectedPB.value,
-            gender: selectedGender.value,
-            frameType: type.value,
-            lensFeature: selectedLensFeature.value,
-            polarized: selectedPolarized.value,
-            frameColor: frameColorsList.value,
-            photos: uploadPhotos.value,
-            frame: frames.value,
+        const formData = new FormData();
+        console.log(selectedPhotos.value);
 
-        };
-        const response = await productStore.createProduct(payload);
-        console.log(response)
-        console.log(payload)
+        // Add all your other form fields
+        formData.append('name', productname.value);
+        formData.append('price', productprice.value);
+        formData.append('description', description.value);
+        formData.append('sizes', selectedSizes.value);
+        formData.append('measurements', JSON.stringify(measurements.value));
+        formData.append('size', size.value);
+        formData.append('material', material.value);
+        formData.append('shape', selectedShape.value);
+        formData.append('springHinges', selectedSpringHinges.value === 'Yes');
+        formData.append('progressiveEligible', selectedPB.value === 'Yes');
+        formData.append('gender', selectedGender.value);
+        formData.append('frameType', selectedType.value);
+        formData.append('lensFeature', selectedLensFeature.value);
+        formData.append('color', color.value);
+        formData.append('polarized', selectedPolarized.value === 'Yes');
+        selectedPhotos.value.forEach((file, index) => {
+            formData.append('photos', file);  // Note: same field name 'photos'
+            // or if your backend expects specific naming:
+            // formData.append(`photos[${index}]`, file);
+        });
+         selectedFrames.value.forEach((file, index) => {
+            formData.append('frame', file);
+
+        });
+
+
+
+        const response = await productStore.createProduct(formData);
+        console.log(response);
 
         if (response.status === 201) {
             console.log("Product Created successful:", response);
@@ -385,20 +446,17 @@ const CreateProduct = async () => {
             Drawer.value.closeSidebar();
             resetProductForm();
 
-
         } else {
-            // console.log("Product Creation failed:", response.response.data.message);
-            $toast.error(response?.response?.data?.message);
-
+            $toast.error(response?.response?.data?.message || "Product creation failed");
         }
     } catch (error) {
-        // console.error("Error during Product Creation", error);
-        $toast.error(error || "Error during Product Creation");
-
+        console.error('Error creating product:', error);
+        $toast.error(error?.message || "Error during Product Creation");
     } finally {
         isCreatingProduct.value = false;
     }
 };
+
 
 
 
@@ -414,10 +472,7 @@ function resetProductForm() {
     size.value = '';
     material.value = '';
     color.value = '';
-    type.value = '';
-
-    frameColors.value = [];
-    uploadPhotos.value = [];
+    type.value = ''
 
     selectedSizes.value = [];
 

@@ -1,78 +1,86 @@
 <template>
   <div class="flex flex-wrap gap-2">
-    <div v-for="(img, index) in modelValue" :key="index" class="relative">
-      <div class="flex flex-col items-center gap-1">
-        <div class="relative size-[80px]">
-          <img :src="img.url" class="object-cover w-full h-full rounded border" />
-          <div v-if="showColorPicker && img.color" :style="{ backgroundColor: img.color, opacity: 0 }"
-            class="absolute inset-0 rounded pointer-events-none"></div>
-        </div>
-
-        <color-picker v-if="showColorPicker" v-model:pureColor="modelValue[index].color" format="hex" shape="circle"
-          use-type="pure" />
-      </div>
-
-      <button @click="removeImage(index)"
-        class="absolute top-1 right-1 bg-red-500 text-white rounded-full size-4 flex items-center justify-center text-xs">
+    <!-- Image Previews -->
+    <div v-for="(img, index) in previews" :key="index" class="relative">
+      <img :src="img" class="w-20 h-20 object-cover rounded border" />
+      <button
+        @click="removeImage(index)"
+        class="absolute top-0 right-0 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs transform translate-x-1/2 -translate-y-1/2"
+      >
         ×
       </button>
     </div>
 
-    <button class="border border-[#E8EBED] size-[80px] flex items-center justify-center" @click="triggerFileInput"
-      type="button">
-      <PlusIcon />
+    <!-- Upload Button -->
+    <button
+      @click="$refs.fileInput.click()"
+      class="w-20 h-20 border border-gray-300 rounded flex items-center justify-center hover:bg-gray-50"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
     </button>
 
-    <input ref="fileInput" type="file" accept="image/*" class="hidden" multiple @change="handleFilesChange" />
+    <!-- Hidden File Input -->
+    <input
+      ref="fileInput"
+      type="file"
+      accept="image/*"
+      class="hidden"
+      multiple
+      @change="handleFileChange"
+    />
   </div>
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref } from 'vue';
 
-const props = defineProps({
-  modelValue: { type: Array, required: true },
-  showColorPicker: { type: Boolean, default: true },
-});
+const previews = ref([]);
+const files = ref([]);
 
-const emit = defineEmits(["update:modelValue"]);
-
-const fileInput = ref(null);
-
-const triggerFileInput = () => fileInput.value.click();
-
-const handleFilesChange = async (e) => {
-  const files = Array.from(e.target.files);
+const handleFileChange = (e) => {
+  const newFiles = Array.from(e.target.files);
   
-  // Process files to get base64 encoded strings
-  const newImages = await Promise.all(files.map(async (file) => {
-    const base64 = await fileToBase64(file);
-    return {
-      file, // Keep the original file if needed
-      url: URL.createObjectURL(file), // For preview
-      base64, // For database storage
-      color: props.showColorPicker ? '#FFFFFF' : null
-    };
-  }));
-
-  emit("update:modelValue", [...props.modelValue, ...newImages]);
-  e.target.value = "";
-};
-
-// Helper function to convert file to base64
-const fileToBase64 = (file) => {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = error => reject(error);
+  // Add new files to existing files array
+  files.value = [...files.value, ...newFiles];
+  
+  // Create previews for new files
+  newFiles.forEach(file => {
+    const preview = URL.createObjectURL(file);
+    previews.value.push(preview);
   });
+
+  // Clear the input value to allow selecting the same file again
+  e.target.value = '';
 };
 
 const removeImage = (index) => {
-  const updatedImages = [...props.modelValue];
-  URL.revokeObjectURL(updatedImages[index].url);
-  updatedImages.splice(index, 1);
-  emit("update:modelValue", updatedImages);
+  // Revoke the object URL to free memory
+  URL.revokeObjectURL(previews.value[index]);
+  
+  // Remove from both arrays
+  previews.value.splice(index, 1);
+  files.value.splice(index, 1);
 };
+
+// Method to get all files (useful for parent component)
+const getFiles = () => {
+  return files.value;
+};
+
+// Method to clear all files
+const clearFiles = () => {
+  previews.value.forEach(preview => URL.revokeObjectURL(preview));
+  previews.value = [];
+  files.value = [];
+};
+
+// Expose methods and data to parent component
+defineExpose({ 
+  files: files.value, // This exposes the reactive array
+  getFiles,
+  clearFiles
+});
 </script>

@@ -3,7 +3,11 @@ export default {
   async createProduct(payload) {
     const { $API, $axios } = useNuxtApp();
     try {
-      let res = await $axios.post($API.CREATE_PRODUCT, payload);
+      let res = await $axios.post($API.CREATE_PRODUCT, payload, {
+        headers: {
+          'Content-Type':'multipart/form-data'
+        }
+      });
       return res;
     } catch (error) {
       console.log(error);
