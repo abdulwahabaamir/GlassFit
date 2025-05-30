@@ -149,6 +149,7 @@
         No products found
       </div>
     </div>
+    
   </div>
 </template>
 

@@ -9,7 +9,7 @@
     <transition name="slide">
       <div 
         v-if="isOpen" 
-        class="fixed top-0 right-0 h-full bg-white shadow-xl z-50 flex flex-col px-5 py-8 w-full sm:w-auto max-w-[500px]"
+        class="fixed top-0 right-0 h-full bg-white shadow-xl z-50 flex flex-col px-5 py-8 w-full max-w-[500px]"
         
       >
         <div class="flex justify-between items-center shrink-0 mb-6">
