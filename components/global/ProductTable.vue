@@ -1,10 +1,10 @@
 <template>
   <div class="mt-2 overflow-auto">
     <div class="min-w-[800px] md:min-w-full">
-      <div v-if="allProductsDetail.length === 0" class="flex justify-center items-center mt-10">
-        <LoadingSpinner/>
+      <div v-if="isLoading" class="flex justify-center items-center mt-10">
+        <LoadingSpinner />
       </div>
-      <table v-else class="w-full">
+      <table v-else-if="products.length > 0" class="w-full">
         <thead class="text-left border-b border-[#EAECF0] text-xs font-medium">
           <tr>
             <th
@@ -48,12 +48,8 @@
           </tr>
         </thead>
         <tbody class="text-sm font-normal bg-[#FFFFFF]">
-          
-          <tr
-            v-for="product in allProductsDetail"
-            :key="product._id"
-            class="border-b"
-          >
+          <tr v-for="product in products" :key="product._id" class="border-b">
+            <!-- photo and name  -->
             <td class="px-3 sm:px-4 md:px-6 py-4 flex items-center gap-3">
               <img
                 v-if="product.photos && product.photos[0]"
@@ -67,12 +63,16 @@
                 >{{ product.name }}</span
               >
             </td>
+            <!-- price -->
             <td class="px-3 sm:px-4 md:px-6 py-4 whitespace-nowrap">
               ${{ product.price?.toFixed(2) }}
             </td>
+
+            <!-- frame color -->
+
             <td class="px-3 sm:px-4 md:px-6 py-4">
               <div class="flex gap-2 flex-wrap">
-                <template v-if="product.frame">
+                <template v-if="product.frame?.length">
                   <span
                     v-for="(frame, index) in product.frame.slice(0, 3)"
                     :key="index"
@@ -80,25 +80,41 @@
                     :style="{ backgroundColor: frame.color }"
                     :title="frame.color"
                   ></span>
+                  <span
+                    v-if="product.frame.length > 3"
+                    class="text-xs text-gray-500"
+                  >
+                    +{{ product.frame.length - 3 }}
+                  </span>
                 </template>
+
                 <span v-else class="text-gray-400">N/A</span>
               </div>
             </td>
+
+            <!-- sizes -->
             <td class="px-3 sm:px-4 md:px-6 py-4 whitespace-nowrap">
-              {{
-                Array.isArray(product.sizes)
-                  ? product.sizes.join(", ")
-                  : product.sizes || "N/A"
-              }}
+              <span v-if="Array.isArray(product.sizes) && product.sizes.length">
+                {{ product.sizes.join(", ") }}
+              </span>
+              <span v-else-if="product.sizes && !Array.isArray(product.sizes)">
+                {{ product.sizes }}
+              </span>
+              <span v-else class="text-gray-400">N/A</span>
             </td>
+            <!-- date and time -->
             <td class="px-3 sm:px-4 md:px-6 py-4 whitespace-nowrap">
               {{ formatDate(product.createdAt) }}
             </td>
+            <!-- sales count  -->
             <td class="px-3 sm:px-4 md:px-6 py-4 whitespace-nowrap">
               {{ product.salesCount?.toLocaleString() }}
             </td>
+
             <td class="px-3 sm:px-4 md:px-6 py-4 whitespace-nowrap">
               <div class="flex gap-4">
+
+                <!-- edit button -->
                 <button
                   @click="editProduct(product)"
                   class="p-1 hover:text-blue-500"
@@ -111,71 +127,61 @@
                     <Edit_icon />
                   </template>
                 </button>
+
+                <!-- delete button  -->
                 <button
                   @click="deleteProduct(product)"
                   class="p-1 hover:text-red-500"
                   :disabled="loadingStates[product._id]?.deleting"
                 >
-                  <template v-if="loadingStates[product._id]?.deleting">
-                    <LoadingSpinner class="w-4 h-4" />
-                  </template>
-                  <template v-else>
-                    <DeleteIcon />
-                  </template>
+                  <LoadingSpinner
+                    v-if="loadingStates[product._id]?.deleting"
+                    class="w-4 h-4"
+                  />
+                  <DeleteIcon v-else />
                 </button>
               </div>
             </td>
           </tr>
         </tbody>
       </table>
+      <div v-else class="flex justify-center items-center mt-10">
+        No products found
+      </div>
     </div>
   </div>
 </template>
 
 <script setup>
 import { ref, onMounted } from "vue";
+import { storeToRefs } from "pinia";
+import { formatDate } from "~/utils/dateUtils";
 import { useProductsStore } from "~/store/products";
+const productStore = useProductsStore();
+const { products, isLoading } = storeToRefs(productStore);
 const loadingStates = ref({});
 
-const productStore = useProductsStore();
-const allProductsDetail = ref([]);
-
-const formatDate = (dateString) => {
-  if (!dateString) return "N/A";
-  const date = new Date(dateString);
-  return date.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
-};
-
-const DisplayProducts = async () => {
-  try {
-    const response = await productStore.getAllProducts();
-    if (response.status === 200) {
-      allProductsDetail.value = response.data.products;
-      console.log("All product detail", allProductsDetail.value);
-    } else {
-      console.log("Products not found", response);
-    }
-  } catch (error) {
-    console.error("Error fetching products:", error);
-  }
-};
 
 const editProduct = async (product) => {
+  const id= product._id
+  console.log("Editing product ID:", id);
   try {
     loadingStates.value = {
       ...loadingStates.value,
       [product._id]: { ...loadingStates.value[product._id], editing: true },
     };
 
-    console.log("Editing product:", product);
-
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+     const response = await productStore.getProduct(id);
+    if (response.status === 200) {
+      console.log(response.data.product);
+     
+    } else {
+      console.log(response);
+    }
+    
   } catch (error) {
     console.error("Error editing product:", error);
+    
   } finally {
     loadingStates.value = {
       ...loadingStates.value,
@@ -184,32 +190,32 @@ const editProduct = async (product) => {
   }
 };
 
+
+
+
+
 const deleteProduct = async (product) => {
   const { $toast } = useNuxtApp();
+  const productId = product._id;
+
+  loadingStates.value[productId] = { ...loadingStates.value[productId], deleting: true };
+
   try {
-    loadingStates.value = {
-      ...loadingStates.value,
-      [product._id]: { ...loadingStates.value[product._id], deleting: true },
-    };
-    const response = await productStore.deleteProduct(product._id);
+    const response = await productStore.deleteProduct(productId);
     if (response.status === 200) {
-      $toast.success(response?.data?.message);
-      await DisplayProducts();
+      $toast.success(response?.data?.message || "Product deleted successfully");
+      await productStore.getAllProducts(); 
     } else {
-      $toast.error(response?.response?.data?.message);
+      $toast.error(response?.response?.data?.message || "Deletion failed");
     }
   } catch (error) {
-    console.error("Error deleting product:", error);
-    $toast.error(error || "Error during user registration");
+    $toast.error(error?.message || "Error during deletion");
   } finally {
-    loadingStates.value = {
-      ...loadingStates.value,
-      [product._id]: { ...loadingStates.value[product._id], deleting: false },
-    };
+    loadingStates.value[productId] = { ...loadingStates.value[productId], deleting: false };
   }
 };
 
 onMounted(() => {
-  DisplayProducts();
+  productStore.getAllProducts();
 });
 </script>

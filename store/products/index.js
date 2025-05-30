@@ -2,10 +2,12 @@ import { defineStore } from "pinia";
 import actions from "./actions";
 export const useProductsStore = defineStore("product", {
   state: () => ({
-    count: 0,
+    products: [], 
+    isLoading: false,
+    error: null
   }),
   getters: {
-    doubleCount: (state) => state.count * 2,
+    productCount: (state) => state.products.length,
   },
   actions,
 });

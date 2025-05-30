@@ -15,16 +15,23 @@ export default {
     }
   },
 
-  async getAllProducts() {
-    const { $API, $axios } = useNuxtApp();
-    try {
-      let res = await $axios.get($API.GET_ALL_PRODUCTS);
-      return res;
-    } catch (error) {
-      console.log(error);
-      return error;
-    }
-  },
+   async getAllProducts() {
+      const { $API, $axios } = useNuxtApp();
+      try {
+        this.isLoading = true;
+        let res = await $axios.get($API.GET_ALL_PRODUCTS);
+        if (res.data && res.data.products) {
+          this.products = res.data.products;
+        }
+        return res;
+      } catch (error) {
+        this.error = error;
+        console.log(error);
+        return error;
+      } finally {
+        this.isLoading = false;
+      }
+    },
 
   async getProduct(id) {
     const { $API, $axios } = useNuxtApp();

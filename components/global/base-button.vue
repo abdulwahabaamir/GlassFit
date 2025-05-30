@@ -14,7 +14,7 @@
       <slot name="prefix">
         <component v-if="prefix && !loading" :is="prefix" class="w-4 h-4" />
       </slot>
-      <template v-if="!loading">
+      <template v-if="label">
         <slot>{{ label }}</slot>
       </template>
       <LoadingSpinner v-if="loading" />

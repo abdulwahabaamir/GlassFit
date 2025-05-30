@@ -267,47 +267,6 @@ const LogoutAdmin = async () => {
 };
 
 
-const products = ref([
-    {
-        id: 1,
-        name: 'Oakley 009417 Holbrook XL',
-        price: 224,
-        colors: ['#7CC6F4', '#FFFFFF'],
-        sizes: ['Small', 'Medium', 'XL', 'XXL'],
-        createdAt: '22/04/2025, 10:5 AM',
-        sales: 1354,
-        icon: '/icons/g1.png',
-    },
-    {
-        id: 2,
-        name: 'Radiant Sight Frames',
-        price: 52,
-        colors: ['#000000', '#D9D9D9'],
-        sizes: ['Medium', 'XL', 'XXL'],
-        createdAt: '22/04/2025, 10:5 AM',
-        sales: 1354,
-        icon: '/icons/gg1.png',
-
-    },
-    {
-        id: 3,
-        name: 'Pure Focus Eyewear',
-        price: 50,
-        colors: ['#E9F3E3', '#FFD6E8', '#C1E5FF', '#B8B8FF'],
-        sizes: ['Small', 'Medium'],
-        createdAt: '22/04/2025, 10:5 AM',
-        sales: 1354,
-        icon: '/icons/g3.png',
-    }
-])
-
-const handleEdit = (product) => {
-    console.log("Edit:", product);
-};
-
-const handleDelete = (product) => {
-    console.log("Delete:", product);
-};
 
 
 
@@ -451,6 +410,7 @@ const CreateProduct = async () => {
         console.log(response);
 
         if (response.status === 201) {
+            await productStore.getAllProducts();
             console.log("Product Created successful:", response);
             $toast.success(response?.data?.message, {
                 autoClose: 3000,
@@ -458,7 +418,7 @@ const CreateProduct = async () => {
             setTimeout(() => {
                 Drawer.value.closeSidebar();
 
-            }, 3000);
+            }, 2000);
 
         } else {
             $toast.error(response?.response?.data?.message || "Product creation failed");
