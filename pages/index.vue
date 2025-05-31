@@ -114,15 +114,18 @@
         <span class="text-gray-600 text-base font-normal">Peerless refinement.</span>
         <span class="text-gray-500 text-sm font-normal">European models shown</span>
 
-        <base-button theme="default_black" type="primary"
+        <base-button label="EXPLORE" theme="default_black" type="primary"
           class="flex items-center justify-between w-[120px] sm:w-[155px] gap-2">
+           <template #icon>
           <img src="/icons/arrow-right-solid.svg" class="size-4" alt="Arrow icon" />
-          <span class="text-base font-medium">EXPLORE</span>
+    
+  </template>
         </base-button>
 
-        <base-button theme="link" type="primary" class="flex items-center justify-between w-[160px] sm:w-[186px] gap-2">
+        <base-button label="BUILD AND RESERVE" theme="link" type="primary" class="flex items-center justify-between w-[160px] sm:w-[186px] gap-2">
+        <template #icon>
           <img src="/icons/dropdown2.png" class="w-4 h-2 -rotate-90" alt="Dropdown icon" />
-          <span class="text-base font-medium">BUILD AND RESERVE</span>
+        </template> 
         </base-button>
       </div>
 

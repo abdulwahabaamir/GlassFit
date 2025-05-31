@@ -16,13 +16,11 @@
     <div class="px-3 sm:px-10 mt-6 flex flex-col gap-6 sm:gap-4 w-full">
       <div class="flex items-center justify-between">
         <span class="text-xl sm:text-3xl font-bold">Products</span>
-        <button
-          @click="onAddProductClick"
-          class="rounded-lg bg-[#000000] text-[#FFFFFF] border-none flex items-center gap-[8px] py-[10px] px-[16px] transition duration-300 ease-in-out hover:scale-95"
-        >
-          <PlusIcon color="white" />
-          <span class="text-sm font-medium">Add Product</span>
-        </button>
+        <base-button label="Add Product" theme="default_black" type="primary" @click="onAddProductClick">
+          <template #icon>
+            <PlusIcon color="white" />
+          </template>
+        </base-button>
       </div>
 
       <div class="w-full flex gap-2">
@@ -32,11 +30,10 @@
             <span class="font-normal text-base text-[#667085]">Search</span>
           </template>
         </base-input>
-        <base-button theme="default_white" type="primary" @click="">
-          <template #prefix>
+        <base-button label="Filters" theme="default_white" type="primary" @click="" class="w-auto">
+          <template #icon>
             <Filter2_Icon />
           </template>
-          Filters
         </base-button>
       </div>
 

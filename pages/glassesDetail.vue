@@ -297,7 +297,7 @@
                                 </td>
 
                                 <td class="border-2 border-[#E8EBED] p-1 sm:p-2 text-xs sm:text-base">
-                                    <input type="text" class="w-full bg-transparent focus:outline-none" />
+                                    <input type="text" v-model="selected.axisRight" class="w-full bg-transparent focus:outline-none" />
                                 </td>
                             </tr>
 
@@ -344,7 +344,7 @@
                                 </td>
 
                                 <td class="border-2 border-[#E8EBED] p-1 sm:p-2 text-xs sm:text-base">
-                                    <input type="text" class="w-full bg-transparent focus:outline-none" />
+                                    <input type="text" v-model="selected.axisLeft" class="w-full bg-transparent focus:outline-none" />
                                 </td>
 
                             </tr>
@@ -514,15 +514,15 @@ const scrollToLenses = () => {
 
 
 
-
-
 const activeDropdown = ref(null);
 
 const selected = reactive({
     sphRight: null,
     cylRight: null,
+    axisRight: null,
     sphLeft: null,
     cylLeft: null,
+    axisLeft: null,
 });
 
 const sphOptions = ['+2.00', '+1.00', '0.00', '-1.00', '-2.00'];
@@ -535,7 +535,27 @@ function toggleDropdown(field) {
 function selectOption(field, value) {
     selected[field] = value;
     activeDropdown.value = null;
+    logSelectedValues();
 }
+
+function logSelectedValues() {
+    console.log('Selected Values:', {
+        rightEye: {
+            sph: selected.sphRight || '0.00',
+            cyl: selected.cylRight || '0.00',
+            axis: selected.axisRight || 'Not set'
+        },
+        leftEye: {
+            sph: selected.sphLeft || '0.00',
+            cyl: selected.cylLeft || '0.00',
+            axis: selected.axisLeft || 'Not set'
+        }
+    });
+}
+
+
+
+
 const activeDropdown_2 = ref(null);
 
 const selected_2 = reactive({

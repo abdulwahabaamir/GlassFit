@@ -11,10 +11,10 @@
     @click="handleClick"
   >
     <div class="flex items-center justify-center gap-2 w-full text-inherit text-base font-medium">
-      <slot name="prefix">
-        <component v-if="prefix && !loading" :is="prefix" class="w-4 h-4" />
+      <slot name="icon">
+      
       </slot>
-      <template v-if="label">
+      <template v-if="label || $slots.default">
         <slot>{{ label }}</slot>
       </template>
       <LoadingSpinner v-if="loading" />
@@ -93,4 +93,3 @@ const buttonClasses = computed(() => {
   return themes[props.theme][props.type] + " " + props.classes;
 });
 </script>
-
