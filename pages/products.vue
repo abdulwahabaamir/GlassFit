@@ -37,10 +37,13 @@
         </base-button>
       </div>
 
-      <ProductTable ref="productTable" />
+      <ProductTable 
+        ref="productTable" 
+        @edit-product="handleEditProduct"
+      />
     </div>
 
-    <BaseDrawer ref="Drawer" title="Add New Product" width="">
+    <BaseDrawer ref="Drawer" :title="isEditing ? 'Edit Product' : 'Add New Product'" width="">
       <div class="flex flex-col gap-3">
         <base-input
           v-model="productname"
@@ -68,7 +71,7 @@
                   <input
                     type="color"
                     v-model="frame.color"
-                    class="size-[21px] cursor-pointer rounded-full appearance-none bg-transparent border p-0 overflow-hidden [&::-webkit-color-swatch]:rounded-full [&::-webkit-color-swatch]:border-none [&::-webkit-color-swatch-wrapper]:p-0"
+                    class="size-[21px] cursor-pointer rounded-full appearance-none bg-transparent border-2 p-0 overflow-hidden [&::-webkit-color-swatch]:rounded-full [&::-webkit-color-swatch]:border-none [&::-webkit-color-swatch-wrapper]:p-0"
                   />
                 </div>
                 <button
@@ -330,7 +333,7 @@
       <template #footer>
         <div class="flex items-center gap-4">
           <base-button
-            label="Add Product"
+            :label="isEditing ? 'Update Product' : 'Add Product'"
             theme="default_black"
             type="primary"
             @click="CreateProduct"
@@ -406,6 +409,7 @@ const measurements = ref({
 });
 
 const Drawer = ref(null);
+const productTable = ref(null); 
 
 const sizes = ["Small", "Medium", "Large", "XL", "XXL"];
 const selectedSizes = ref([]);
@@ -427,11 +431,17 @@ const selectedLensFeature = ref(null);
 const selectedPolarized = ref(null);
 
 const isCreatingProduct = ref(false);
+const isEditing = ref(false);
+const currentProductId = ref("");
 
-//frame  image
+// Frame image
 const frameInput = ref(null);
-
 const frames = ref([]);
+
+// Product image
+const photoInput = ref(null);
+const selectedPhotos = ref([]);
+const photosPreviews = ref([]);
 
 const handleFrameChange = (event) => {
   const files = Array.from(event.target.files);
@@ -459,11 +469,6 @@ const getFrameColors = () => {
   return frames.value.map((frame) => frame.color);
 };
 
-// product image
-const photoInput = ref(null);
-const selectedPhotos = ref([]);
-const photosPreviews = ref([]);
-
 const handlephotoChange = (event) => {
   const files = Array.from(event.target.files);
   files.forEach((file) => {
@@ -484,8 +489,94 @@ const removePhoto = (index) => {
   }
 };
 
-const CreateProduct = async () => {
+const resetForm = () => {
+  productname.value = "";
+  productprice.value = "";
+  description.value = "";
+  size.value = "";
+  material.value = "";
+  color.value = "";
+  selectedSizes.value = [];
+  measurements.value = {
+    lensWidth: { value: "", unit: "mm" },
+    lensHeight: { value: "", unit: "mm" },
+    bridgeWidth: { value: "", unit: "mm" },
+    templeLength: { value: "", unit: "mm" },
+  };
+  selectedShape.value = null;
+  selectedSpringHinges.value = null;
+  selectedPB.value = null;
+  selectedGender.value = null;
+  selectedType.value = null;
+  selectedLensFeature.value = null;
+  selectedPolarized.value = null;
+  frames.value = [];
+  selectedPhotos.value = [];
+  photosPreviews.value = [];
+  isEditing.value = false;
+  currentProductId.value = "";
+};
+
+const onAddProductClick = () => {
+  resetForm();
+  Drawer.value.openSidebar();
+};
+
+const handleEditProduct = (product) => {
+  productname.value = product.name;
+  productprice.value = product.price;
+  description.value = product.description || "";
+  size.value = product.size || "";
+  material.value = product.material || "";
+  color.value = product.color || "";
+  
+  selectedSizes.value = Array.isArray(product.sizes) 
+    ? product.sizes 
+    : product.sizes ? [product.sizes] : [];
+  
+  if (product.measurements) {
+    measurements.value = {
+      lensWidth: product.measurements.lensWidth || { value: "", unit: "mm" },
+      lensHeight: product.measurements.lensHeight || { value: "", unit: "mm" },
+      bridgeWidth: product.measurements.bridgeWidth || { value: "", unit: "mm" },
+      templeLength: product.measurements.templeLength || { value: "", unit: "mm" },
+    };
+  }
+  
+  selectedShape.value = product.shape || null;
+  selectedSpringHinges.value = product.springHinges ? "Yes" : "No";
+  selectedPB.value = product.progressiveEligible ? "Yes" : "No";
+  selectedGender.value = product.gender || null;
+  selectedType.value = product.frameType || null;
+  selectedLensFeature.value = product.lensFeature || null;
+  selectedPolarized.value = product.polarized ? "Yes" : "No";
+  
+  frames.value = product.frame?.map(frame => ({
+    color: frame.color,
+    preview: frame.url, 
+    file: null 
+  })) || [];
+  
+  photosPreviews.value = product.photos?.map(photo => photo.url) || [];
+  selectedPhotos.value = [];
+  
+  isEditing.value = true;
+  currentProductId.value = product._id;
+  
+  Drawer.value.openSidebar();
+};
+
+const CreateProduct = async () => {  
+  if (isEditing.value) {
+    await updateProduct();
+  } else {
+    await addNewProduct();
+  }
+};
+
+const addNewProduct = async () => {
   const { $toast } = useNuxtApp();
+
   try {
     isCreatingProduct.value = true;
     const formData = new FormData();
@@ -506,24 +597,26 @@ const CreateProduct = async () => {
     formData.append("color", color.value);
     formData.append("polarized", selectedPolarized.value === "Yes");
     formData.append("frameColor", JSON.stringify(getFrameColors()));
-    selectedPhotos.value.forEach((file, index) => {
+    
+    selectedPhotos.value.forEach((file) => {
       formData.append("photos", file);
     });
-    frames.value.forEach((frame, index) => {
-      formData.append("frame", frame.file);
+    
+    frames.value.forEach((frame) => {
+      if (frame.file) {
+        formData.append("frame", frame.file);
+      }
     });
 
     const response = await productStore.createProduct(formData);
-    console.log(response);
 
     if (response.status === 201) {
       await productStore.getAllProducts();
-      console.log("Product Created successful:", response);
       $toast.success(response?.data?.message, {
         autoClose: 3000,
       });
-        Drawer.value.closeSidebar();
-
+      Drawer.value.closeSidebar();
+      resetForm();
     } else {
       $toast.error(
         response?.response?.data?.message || "Product creation failed"
@@ -537,42 +630,65 @@ const CreateProduct = async () => {
   }
 };
 
-function resetProductForm() {
-  productname.value = "";
-  productprice.value = "";
-  description.value = "";
-  size.value = "";
-  material.value = "";
-  color.value = "";
-  type.value = "";
-  selectedSizes.value = [];
-  selectedShape.value = null;
-  selectedSpringHinges.value = null;
-  selectedPB.value = null;
-  selectedGender.value = null;
-  selectedLensFeature.value = null;
-  selectedPolarized.value = null;
-  measurements.value = {
-    lensWidth: { value: "", unit: "mm" },
-    lensHeight: { value: "", unit: "mm" },
-    bridgeWidth: { value: "", unit: "mm" },
-    templeLength: { value: "", unit: "mm" },
-  };
-  photosPreviews.value = [];
-  if (photoInput.value) {
-    photoInput.value.value = "";
-  }
+const updateProduct = async () => {
+  const { $toast } = useNuxtApp();
+  try {
+    if (!currentProductId.value) {
+      throw new Error("No product ID found for update");
+    }
 
-  frames.value = [];
-  if (frameInput.value) {
-    frameInput.value.value = "";
-  }
-}
+    isCreatingProduct.value = true;
+    const formData = new FormData();
 
-function onAddProductClick() {
-  resetProductForm();
-  Drawer.value.openSidebar();
-}
+    formData.append("name", productname.value);
+    formData.append("price", productprice.value);
+    formData.append("description", description.value);
+    formData.append("sizes", selectedSizes.value);
+    formData.append("measurements", JSON.stringify(measurements.value));
+    formData.append("size", size.value);
+    formData.append("material", material.value);
+    formData.append("shape", selectedShape.value);
+    formData.append("springHinges", selectedSpringHinges.value === "Yes");
+    formData.append("progressiveEligible", selectedPB.value === "Yes");
+    formData.append("gender", selectedGender.value);
+    formData.append("frameType", selectedType.value);
+    formData.append("lensFeature", selectedLensFeature.value);
+    formData.append("color", color.value);
+    formData.append("polarized", selectedPolarized.value === "Yes");
+    formData.append("frameColor", JSON.stringify(getFrameColors()));
+    
+    selectedPhotos.value.forEach((file) => {
+      formData.append("photos", file);
+    });
+    
+    frames.value.forEach((frame) => {
+      if (frame.file) {
+        formData.append("frame", frame.file);
+      }
+    });
+
+    const response = await productStore.updateProduct(currentProductId.value, formData);
+
+    if (response.status === 200) {
+      await productStore.getAllProducts();
+      $toast.success(response?.data?.message || "Product updated successfully", {
+        autoClose: 3000,
+      });
+      Drawer.value.closeSidebar();
+      resetForm();
+    } else {
+      $toast.error(
+        response?.response?.data?.message || "Product update failed"
+      );
+    }
+  } catch (error) {
+    console.error("Error updating product:", error);
+    $toast.error(error?.message || "Error during Product Update");
+  } finally {
+    isCreatingProduct.value = false;
+  }
+};
+
 
 function toggleSize(size) {
   const index = selectedSizes.value.indexOf(size);
@@ -583,15 +699,3 @@ function toggleSize(size) {
   }
 }
 </script>
-
-<!-- const selectedColor2 = ref('white');
-                <div>
-                    <h2>Choose a color without package:</h2>
-                    <div class="relative size-[21px] rounded-full overflow-hidden">
-                        <input type="color" v-model="selectedColor2"
-                            class="absolute inset-0 size-full opacity-0 cursor-pointer" />
-                        <div class="w-full h-full rounded-full border border-gray-300"
-                            :style="{ backgroundColor: selectedColor2 }"></div>
-                    </div>
-                    <p>Selected Color: {{ selectedColor2 }}</p>
-                </div> -->

@@ -43,31 +43,21 @@
           </button>
         </div>
       </div>
-
+      <div v-if="isLoading" class="flex justify-center items-center mt-10">
+        <LoadingSpinner size="w-10 h-10"/>
+      </div>
       <div
+        v-else="products.length > 0"
         class="mb-[50px] flex flex-wrap gap-4 2xl:gap-6 justify-center w-full"
       >
         <base-card
-          v-for="(card, index) in visibleCards"
-          :key="index"
-          :variants="card.variants"
-          :title="card.title"
-          :brand="card.brand"
-          :price="card.price"
-          :to="{ path: card.to, query: { id: card.id } }"
-        />
-      </div>
-
-      <div
-        class="flex flex-row justify-center"
-        v-if="visibleCount < cards.length"
-      >
-        <base-button
-          theme="ghost"
-          type="primary"
-          class="flex flex-row items-center gap-2 w-[136px]"
-          @click="loadMore"
-          label="View More"
+          v-for="product in products"
+          :key="product._id"
+          :variants="product.frame"
+          :title="product.name"
+          :brand="product.brand"
+          :price="product.price"
+          :to="`/glassesDetail/${product._id}`"
         />
       </div>
     </div>
@@ -75,124 +65,15 @@
 </template>
 
 <script setup>
-import { ref, computed } from "vue";
-const visibleCount = ref(6);
+import { onMounted } from "vue";
+import { useProductsStore } from "~/store/products";
+import { storeToRefs } from "pinia";
 
-const visibleCards = computed(() => cards.value.slice(0, visibleCount.value));
+const productStore = useProductsStore();
+const { products, isLoading, error } = storeToRefs(productStore);
 
-function loadMore() {
-  visibleCount.value += 6;
-}
-const cards = ref([
-  {
-    id: 1,
-    title: "Oakley 009417 Holbrook XL",
-    brand: "COSTA",
-    price: 224,
-    to: "/glassesDetail",
-    variants: [
-      { color: "gray", image: "/icons/g3.png" },
-      { color: "red", image: "/icons/g5.png" },
-      { color: "brown", image: "/icons/g2.png" },
-    ],
-  },
-  {
-    id: 2,
-    title: "Oakley 009417 Holbrook XL",
-    brand: "RADIANT",
-    price: 224,
-    to: "/glassesDetail",
-    variants: [
-      { color: "purple", image: "/icons/g4.png" },
-      { color: "gray", image: "/icons/g3.png" },
-    ],
-  },
-  {
-    id: 3,
-    title: "Oakley 009417 Holbrook XL",
-    brand: "JAON CRUZ",
-    price: 224,
-    to: "/glassesDetail",
-    variants: [{ color: "gray", image: "/icons/g3.png" }],
-  },
-  {
-    id: 4,
-    title: "Oakley 009417 Holbrook XL",
-    brand: "COSTA",
-    price: 224,
-    to: "/glassesDetail",
-    variants: [{ color: "yellow", image: "/icons/g22.png" }],
-  },
-  {
-    id: 5,
-    title: "Oakley 009417 Holbrook XL",
-    brand: "COSTA",
-    price: 224,
-    to: "/glassesDetail",
-    variants: [{ color: "black", image: "/icons/g5.png" }],
-  },
-  {
-    id: 6,
-    title: "Oakley 009417 Holbrook XL",
-    brand: "COSTA",
-    price: 224,
-    to: "/glassesDetail",
-    variants: [{ color: "green", image: "/icons/g2.png" }],
-  },
-  {
-    id: 7,
-    title: "Oakley 009417 Holbrook XL",
-    brand: "COSTA",
-    price: 224,
-    to: "/glassesDetail",
-    variants: [
-      { color: "gray", image: "/icons/g3.png" },
-      { color: "red", image: "/icons/g5.png" },
-      { color: "brown", image: "/icons/g2.png" },
-    ],
-  },
-  {
-    id: 8,
-    title: "Oakley 009417 Holbrook XL",
-    brand: "RADIANT",
-    price: 224,
-    to: "/glassesDetail",
-    variants: [
-      { color: "purple", image: "/icons/g4.png" },
-      { color: "gray", image: "/icons/g3.png" },
-    ],
-  },
-  {
-    id: 9,
-    title: "Oakley 009417 Holbrook XL",
-    brand: "JAON CRUZ",
-    price: 224,
-    to: "/glassesDetail",
-    variants: [{ color: "gray", image: "/icons/g3.png" }],
-  },
-  {
-    id: 10,
-    title: "Oakley 009417 Holbrook XL",
-    brand: "COSTA",
-    price: 224,
-    to: "/glassesDetail",
-    variants: [{ color: "yellow", image: "/icons/g22.png" }],
-  },
-  {
-    id: 11,
-    title: "Oakley 009417 Holbrook XL",
-    brand: "COSTA",
-    price: 224,
-    to: "/glassesDetail",
-    variants: [{ color: "black", image: "/icons/g5.png" }],
-  },
-  {
-    id: 12,
-    title: "Oakley 009417 Holbrook XL",
-    brand: "COSTA",
-    price: 224,
-    to: "/glassesDetail",
-    variants: [{ color: "green", image: "/icons/g2.png" }],
-  },
-]);
+onMounted(async () => {
+  await productStore.getAllProducts();
+  console.log(products.value);
+});
 </script>

@@ -44,7 +44,7 @@ export default {
     }
   },
 
-  async updateProduct({ id,payload }) {
+  async updateProduct(id,payload ) {
     const { $API, $axios } = useNuxtApp();
     try {
       let res = await $axios.put($API.UPDATE_PRODUCT(id), payload);

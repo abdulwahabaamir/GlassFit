@@ -1,7 +1,8 @@
 <template>
   <!-- Loading Spinner Component -->
   <svg
-    class="animate-spin w-5 h-5"
+    class="animate-spin"
+    :class="spinnerSize"
     viewBox="0 0 50 50"
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
@@ -22,3 +23,14 @@
     />
   </svg>
 </template>
+
+<script setup>
+const props = defineProps({
+  size: {
+    type: String,
+    default: 'w-5 h-5' // Tailwind size classes
+  }
+})
+
+const spinnerSize = computed(() => props.size)
+</script>

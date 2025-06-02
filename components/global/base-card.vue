@@ -1,23 +1,19 @@
 <template>
-  <div class="flex flex-col gap-2 items-center mt-10 sm:mt-6 lg:mt-4  w-[300px] sm:w-[400px] md:w-[347px] 2xl:w-[400px] h-auto lg:h-[500px] ">
-    <div class="relative flex flex-col  w-full h-[330px] sm:h-[400px]  bg-[#F5F5F5] ">
+  <div class="flex flex-col gap-2 items-center mt-10 sm:mt-6 lg:mt-4 w-[300px] sm:w-[400px] md:w-[347px] 2xl:w-[400px] h-auto lg:h-[500px]">
+    <div class="relative flex flex-col w-full h-[330px] sm:h-[400px] bg-[#F5F5F5]">
       <button
         class="absolute top-6 right-6 z-10 w-[20px] h-[20px]"
-        @click="toggleFavorite"
+        @click.stop="toggleFavorite"
       >
-      <RedFavouriteIcon v-if="isFavorite" />
-          <FavouriteIcon v-else/>
-        <!-- <img 
-          :src="isFavorite ? '/icons/heart_clicked.png' : '/icons/heart.png'" 
-          :alt="isFavorite ? 'favorited' : 'not favorited'" 
-        /> -->
+        <RedFavouriteIcon v-if="isFavorite" />
+        <FavouriteIcon v-else/>
       </button>
 
-      <NuxtLink :to="to" class="h-full w-full" >
+      <NuxtLink :to="to" class="h-full w-full">
         <img
-          :src="currentImage"
+          :src="currentImage.url"
           alt="product"
-          class=" cursor-pointer w-full h-full object-contain"
+          class="cursor-pointer w-full h-full object-contain"
         />
       </NuxtLink>
 
@@ -30,24 +26,24 @@
       </div>
     </div>
 
-    <!-- Color circles (show ALL colors) -->
+    <!-- Color circles -->
     <div class="flex gap-[10px]">
       <button
         v-for="(variant, index) in variants"
-        :key="index"
-        @click="currentIndex = index"
+        :key="variant._id"
+        @click.stop="currentIndex = index"
         class="size-[13px] rounded-full border border-gray-400"
         :style="{ backgroundColor: variant.color }"
       ></button>
     </div>
 
     <NuxtLink :to="to">
-      <h3 class=" text-center text-xl font-semibold">
+      <h3 class="text-center text-xl font-semibold">
         {{ title }}
       </h3>
     </NuxtLink>
 
-    <p class=" text-center text-gray-700 text-base font-normal">
+    <p class="text-center text-gray-700 text-base font-normal">
       ${{ price.toFixed(2) }}
     </p>
   </div>
@@ -73,9 +69,10 @@ const props = defineProps({
 const currentIndex = ref(0)
 const isFavorite = ref(false)
 
-const toggleFavorite = () => {
+const toggleFavorite = (e) => {
+  e.stopPropagation()
   isFavorite.value = !isFavorite.value
 }
 
-const currentImage = computed(() => props.variants[currentIndex.value]?.image || '')
+const currentImage = computed(() => props.variants[currentIndex.value] || { url: '' })
 </script>

@@ -2,7 +2,7 @@
   <div class="mt-2 overflow-auto">
     <div class="min-w-[800px] md:min-w-full">
       <div v-if="isLoading" class="flex justify-center items-center mt-10">
-        <LoadingSpinner />
+        <LoadingSpinner size="w-10 h-10"/>
       </div>
       <table v-else-if="products.length > 0" class="w-full">
         <thead class="text-left border-b border-[#EAECF0] text-xs font-medium">
@@ -117,11 +117,11 @@
                 <!-- edit button -->
                 <button
                   @click="editProduct(product)"
-                  class="p-1 hover:text-blue-500"
+                  class="p-1 "
                   :disabled="loadingStates[product._id]?.editing"
                 >
                   <template v-if="loadingStates[product._id]?.editing">
-                    <LoadingSpinner class="w-4 h-4" />
+                    <LoadingSpinner  />
                   </template>
                   <template v-else>
                     <Edit_icon />
@@ -131,12 +131,12 @@
                 <!-- delete button  -->
                 <button
                   @click="deleteProduct(product)"
-                  class="p-1 hover:text-red-500"
+                  class="p-1 "
                   :disabled="loadingStates[product._id]?.deleting"
                 >
                   <LoadingSpinner
                     v-if="loadingStates[product._id]?.deleting"
-                    class="w-4 h-4"
+                    
                   />
                   <DeleteIcon v-else />
                 </button>
@@ -158,6 +158,8 @@ import { ref, onMounted } from "vue";
 import { storeToRefs } from "pinia";
 import { formatDate } from "~/utils/dateUtils";
 import { useProductsStore } from "~/store/products";
+const emit = defineEmits(['edit-product']);
+
 const productStore = useProductsStore();
 const { products, isLoading } = storeToRefs(productStore);
 const loadingStates = ref({});
@@ -175,6 +177,7 @@ const editProduct = async (product) => {
      const response = await productStore.getProduct(id);
     if (response.status === 200) {
       console.log(response.data.product);
+       emit('edit-product', response.data.product);
      
     } else {
       console.log(response);

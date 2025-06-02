@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="h-auto sm:h-[450px] bg-[#F2F2F2]  px-4 sm:px-8 lg:px-16 py-8 flex flex-col justify-evenly">
+    <div class="h-auto md:h-[300px] bg-[#F2F2F2]  px-4 sm:px-8 lg:px-16 py-8 flex flex-col justify-evenly">
 
       <div class="flex flex-col md:flex-row items-center md:items-start justify-evenly gap-6 md:gap-4 lg:gap-12 ">
 
