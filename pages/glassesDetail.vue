@@ -1,35 +1,39 @@
 <template>
   <div class="bg-white pt-[90px] pb-[50px]">
-    <div 
+    <div
       class="w-full h-[40px] flex flex-row bg-[#F5F5F5] items-center justify-center"
     >
       <span class="font-semibold text-xs sm:text-base"
         >50% off Lens Upgrades (Code: Lense50)</span
       >
     </div>
+    <div v-if="isLoading" class="mt-10 flex justify-center">
+      <LoadingSpinner size="w-10 h-10" />
+    </div>
     <div
+      v-else
       class="px-8 sm:px-10 md:px-8 lg:px-20 flex flex flex-col md:flex-row mt-10 gap-6 md:gap-2 lg:gap-6"
     >
       <div class="md:w-[50%]">
-        <!-- Main Image -->
+        <!-- Frame Image -->
         <div
           class="bg-[#F5F5F5] h-[200px] sm:h-[250px] md:h-[400px] flex items-center justify-center"
         >
           <img
-            v-if="activeImages.length"
-            :src="activeImages[0]"
+            v-if="activeFrameImage"
+            :src="activeFrameImage"
             alt="Main glasses image"
             class="max-h-full max-w-full object-contain"
           />
         </div>
 
-        <!-- Sub-Images -->
+        <!-- Products-Images -->
         <div class="grid grid-cols-2 gap-1 mt-[5px]">
           <img
-            v-for="(img, idx) in activeImages.slice(1)"
+            v-for="(img, idx) in productImages"
             :key="idx"
-            :src="img"
-            alt="Sub image"
+            :src="img.url"
+            alt="Product image"
             class="w-full h-full object-cover"
           />
         </div>
@@ -71,75 +75,30 @@
               <thead>
                 <tr>
                   <th
+                    v-for="(measurement, index) in measurements"
+                    :key="index"
                     class="border-2 border-[#E8EBED] bg-[#F1F3F4] sm:p-2 text-center text-[#818A8F] font-normal"
                   >
-                    Lens Width
-                  </th>
-                  <th
-                    class="border-2 border-[#E8EBED] bg-[#F1F3F4] sm:p-2 text-center text-[#818A8F] font-normal"
-                  >
-                    Lens Height
-                  </th>
-                  <th
-                    class="border-2 border-[#E8EBED] bg-[#F1F3F4] sm:p-2 text-center text-[#818A8F] font-normal"
-                  >
-                    Bridge Width
-                  </th>
-                  <th
-                    class="border-2 border-[#E8EBED] bg-[#F1F3F4] sm:p-2 text-center text-[#818A8F] font-normal"
-                  >
-                    Temple Length
+                    {{ measurement.name }}
                   </th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td class="border-2 border-[#E8EBED] py-4 text-center">
+                  <td
+                    v-for="(measurement, index) in measurements"
+                    :key="index"
+                    class="border-2 border-[#E8EBED] py-4 text-center"
+                  >
                     <img
-                      src="/icons/frame_measure_4.png"
+                      :src="measurement.image"
                       alt=""
                       class="w-[60px] h-[26px] mx-auto"
                     />
                     <div
                       class="mt-2 text-[10px] sm:text-base md:text-xs lg-text-base font-normal"
                     >
-                      59 mm/2.32"
-                    </div>
-                  </td>
-                  <td class="border-2 border-[#E8EBED] py-4 text-center">
-                    <img
-                      src="/icons/frame_measure_3.png"
-                      alt=""
-                      class="w-[60px] h-[26px] mx-auto"
-                    />
-                    <div
-                      class="mt-2 text-[10px] sm:text-base md:text-xs lg-text-base font-normal"
-                    >
-                      45 mm/1.77"
-                    </div>
-                  </td>
-                  <td class="border-2 border-[#E8EBED] py-4 text-center">
-                    <img
-                      src="/icons/frame_measure_2.png"
-                      alt=""
-                      class="w-[60px] h-[26px] mx-auto"
-                    />
-                    <div
-                      class="mt-2 text-[10px] sm:text-base md:text-xs lg-text-base font-normal"
-                    >
-                      18 mm/0.71"
-                    </div>
-                  </td>
-                  <td class="border-2 border-[#E8EBED] py-4 text-center">
-                    <img
-                      src="/icons/frame_measure_1.png"
-                      alt=""
-                      class="w-[60px] h-[26px] mx-auto"
-                    />
-                    <div
-                      class="mt-2 text-[9px] sm:text-base md:text-xs lg-text-base font-normal"
-                    >
-                      137 mm/5.39"
+                      {{ measurement.value }} {{ measurement.unit }}
                     </div>
                   </td>
                 </tr>
@@ -191,40 +150,39 @@
         <span class="text-lg sm:text-2xl lg:text-4xl font-semibold"
           >Oakley 009417 Holbrook XL</span
         >
-        <StarRating :modelValue="4.7" />
+        <StarRating :modelValue="rating" />
         <div class="flex flex-row items-center gap-4">
           <span class="font-semibold text-2xl">$224</span>
           <div
             class="bg-[#EAB02F] flex flex-row w-[107px] h-[24px] rounded-sm justify-center items-center gap-2"
           >
-            <!-- <img src="/icons/whitetick.png" alt="" class="w-[11px] h-[7.5px]"> -->
             <TickIcon color="white" />
             <span class="text-xs font-normal text-[#FFFFFF]">Price Match</span>
           </div>
         </div>
+
         <!-- Frame Color Selector -->
         <span class="text-lg sm:text-2xl font-semibold mt-6 mb-2"
           >Choose frame color</span
         >
-        <div class="grid grid-cols-2 gap-2 mb-4 ">
+        <div class="grid grid-cols-2 gap-2 mb-4">
           <div
-            v-for="(image, index) in frameImages[currentGlassesId] || []"
-            :key="index"
-            @click="selectImage(index)"
+            v-for="(frame, index) in frameImages"
+            :key="frame._id"
+            @click="selectFrameImage(index)"
             class="cursor-pointer h-[82px] bg-[#F2F2F2] flex justify-center items-center"
-            :class="{ 'border border-[#000000]': selectedImage === index }"
+            :class="{
+              'border border-[#000000]': activeFrameImage === frame.url,
+            }"
           >
             <img
-              :src="image[0]"
+              :src="frame.url"
               alt="Frame preview"
               class="h-[80px] w-[50%] object-contain"
             />
           </div>
         </div>
 
-        
-
-      
         <div class="flex flex-row gap-10 items-center my-6">
           <span class="text-base font-medium"><b>Size:</b> Extra Large</span>
           <base-button
@@ -595,75 +553,30 @@
               <thead>
                 <tr>
                   <th
+                    v-for="(measurement, index) in measurements"
+                    :key="index"
                     class="border-2 border-[#E8EBED] bg-[#F1F3F4] sm:p-2 text-center text-[#818A8F] font-normal"
                   >
-                    Lens Width
-                  </th>
-                  <th
-                    class="border-2 border-[#E8EBED] bg-[#F1F3F4] sm:p-2 text-center text-[#818A8F] font-normal"
-                  >
-                    Lens Height
-                  </th>
-                  <th
-                    class="border-2 border-[#E8EBED] bg-[#F1F3F4] sm:p-2 text-center text-[#818A8F] font-normal"
-                  >
-                    Bridge Width
-                  </th>
-                  <th
-                    class="border-2 border-[#E8EBED] bg-[#F1F3F4] sm:p-2 text-center text-[#818A8F] font-normal"
-                  >
-                    Temple Length
+                    {{ measurement.name }}
                   </th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td class="border-2 border-[#E8EBED] py-4 text-center">
+                  <td
+                    v-for="(measurement, index) in measurements"
+                    :key="index"
+                    class="border-2 border-[#E8EBED] py-4 text-center"
+                  >
                     <img
-                      src="/icons/frame_measure_4.png"
+                      :src="measurement.image"
                       alt=""
                       class="w-[60px] h-[26px] mx-auto"
                     />
                     <div
                       class="mt-2 text-[10px] sm:text-base md:text-xs lg-text-base font-normal"
                     >
-                      59 mm/2.32"
-                    </div>
-                  </td>
-                  <td class="border-2 border-[#E8EBED] py-4 text-center">
-                    <img
-                      src="/icons/frame_measure_3.png"
-                      alt=""
-                      class="w-[60px] h-[26px] mx-auto"
-                    />
-                    <div
-                      class="mt-2 text-[10px] sm:text-base md:text-xs lg-text-base font-normal"
-                    >
-                      45 mm/1.77"
-                    </div>
-                  </td>
-                  <td class="border-2 border-[#E8EBED] py-4 text-center">
-                    <img
-                      src="/icons/frame_measure_2.png"
-                      alt=""
-                      class="w-[60px] h-[26px] mx-auto"
-                    />
-                    <div
-                      class="mt-2 text-[10px] sm:text-base md:text-xs lg-text-base font-normal"
-                    >
-                      18 mm/0.71"
-                    </div>
-                  </td>
-                  <td class="border-2 border-[#E8EBED] py-4 text-center">
-                    <img
-                      src="/icons/frame_measure_1.png"
-                      alt=""
-                      class="w-[60px] h-[26px] mx-auto"
-                    />
-                    <div
-                      class="mt-2 text-[9px] sm:text-base md:text-xs lg-text-base font-normal"
-                    >
-                      137 mm/5.39"
+                      {{ measurement.value }} {{ measurement.unit }}
                     </div>
                   </td>
                 </tr>
@@ -746,38 +659,153 @@
 import { useProductsStore } from "~/store/products";
 const productStore = useProductsStore();
 const route = useRoute();
-const productId = route.params.id; 
-
+const productId = route.params.id;
+const rating = ref(4.8);
+const rememberMePrescriptionValues = ref(false);
+const isLoading = ref(false);
 
 onMounted(() => {
-getProductDetail();
-  console.log('product id from glasses page ',productId);
+  getProductDetail();
+  console.log("product id from glasses page ", productId);
 });
 
+// get product detail function
+const productDetail = ref(null);
+
 const getProductDetail = async (product) => {
-  const id= productId
+  const id = productId;
+  isLoading.value = true;
   try {
-     const response = await productStore.getProduct(id);
+    const response = await productStore.getProduct(id);
     if (response.status === 200) {
-      console.log(response.data.product);     
-    } else {
-      console.log(response);
-    } 
+      productDetail.value = response.data.product;
+
+      frameImages.value = productDetail.value.frame || [];
+      productImages.value = productDetail.value.photos || [];
+
+      if (frameImages.value.length > 0) {
+        activeFrameImage.value = frameImages.value[0].url;
+      }
+    }
   } catch (error) {
-    console.error("Error fetching product detail :", error);   
+    console.error("Error fetching product detail :", error);
   } finally {
-    
+    isLoading.value = false;
   }
 };
-const lensSection = ref(null);
-const rememberMePrescriptionValues = ref(false);
-const rememberMePrescriptionBothEye = ref(false);
-const rememberMe2PD = ref(false);
 
-const scrollToLenses = () => {
-  lensSection.value?.scrollIntoView({ behavior: "smooth" });
+// Product and Frame Images
+
+const activeFrameImage = ref(null);
+const productImages = ref([]);
+const frameImages = ref([]);
+
+const selectFrameImage = (frameIndex) => {
+  if (frameImages.value[frameIndex]) {
+    activeFrameImage.value = frameImages.value[frameIndex].url;
+  }
 };
 
+// frame measurements
+const measurements = computed(() => {
+  if (!productDetail.value?.measurements) return [];
+
+  const { measurements } = productDetail.value;
+
+  return [
+    {
+      name: "Lens Width",
+      value: measurements.lensWidth?.value,
+      unit: measurements.lensWidth?.unit,
+      image: "/icons/frame_measure_4.png",
+    },
+    {
+      name: "Lens Height",
+      value: measurements.lensHeight?.value,
+      unit: measurements.lensHeight?.unit,
+      image: "/icons/frame_measure_3.png",
+    },
+    {
+      name: "Bridge Width",
+      value: measurements.bridgeWidth?.value,
+      unit: measurements.bridgeWidth?.unit,
+      image: "/icons/frame_measure_2.png",
+    },
+    {
+      name: "Temple Length",
+      value: measurements.templeLength?.value,
+      unit: measurements.templeLength?.unit,
+      image: "/icons/frame_measure_1.png",
+    },
+  ];
+});
+
+// frame specs
+
+const frameSpecs = computed(() => {
+  if (!productDetail.value) return [];
+
+  const product = productDetail.value;
+
+  return [
+    {
+      key1: "Size",
+      value1: product.size,
+      key2: "Color",
+      value2: product.color,
+    },
+    {
+      key1: "Material",
+      value1: product.material,
+      key2: "Gender",
+      value2: product.gender,
+    },
+    {
+      key1: "Shape",
+      value1: product.shape,
+      key2: "Type",
+      value2: product.frameType,
+    },
+    {
+      key1: "Spring Hinges",
+      value1: product.springHinges ? "Yes" : "No",
+      key2: "Lens Feature",
+      value2: product.lensFeature,
+    },
+    {
+      key1: "Progressive/Bifocal eligible",
+      value1: product.progressiveEligible ? "Yes" : "No",
+      key2: "Polarized",
+      value2: product.polarized ? "Yes" : "No",
+    },
+  ];
+});
+
+// vision need option array
+const visionOptions = ref([
+  {
+    type: "Single Vision",
+    description: "Corrects near, intermediate or far-sightedness.",
+  },
+  {
+    type: "Progressive Vision",
+    description:
+      "Corrects near, intermediate and distant fields of vision in one lens, so you don't have to switch glasses.",
+  },
+]);
+
+const selectedVision = ref(null);
+const selectedVisionValue = ref(null);
+
+const selectVision = (index) => {
+  selectedVision.value = index;
+  selectedVisionValue.value = visionOptions.value[index].type;
+  console.log("Selected vision:", visionOptions.value[index]);
+  console.log("Selected vision Type:", selectedVisionValue.value);
+};
+
+//eye prescription  dropdowns
+const rememberMePrescriptionBothEye = ref(false);
 const activeDropdown = ref(null);
 
 const selected = reactive({
@@ -817,6 +845,9 @@ function logSelectedValues() {
   });
 }
 
+// pupillary distance  dropdown
+const rememberMe2PD = ref(false);
+
 const activeDropdown_2 = ref(null);
 
 const selected_2 = reactive({
@@ -834,101 +865,13 @@ function selectOption_2(field, value) {
   activeDropdown_2.value = null;
 }
 
-// frame specs
-// In your <script setup> or data section
-const frameSpecs = [
-  { key1: "Size", value1: "Extra Large", key2: "Color", value2: "Matte Black" },
-  { key1: "Material", value1: "Plastic", key2: "Gender", value2: "Men" },
-  { key1: "Shape", value1: "Square", key2: "Type", value2: "Full-Rim" },
-  {
-    key1: "Spring Hinges",
-    value1: "Yes",
-    key2: "Lens Feature",
-    value2: "Polarized",
-  },
-  {
-    key1: "Progressive/Bifocal eligible",
-    value1: "Yes",
-    key2: "Gender",
-    value2: "Men",
-  },
-];
+// lens color option also scroll to lens div on click of selected lenses button
+const lensSection = ref(null);
 
-// frame color options
-const frameImages = ref({
-  1: [
-    [
-      "/icons/d0.png",
-      "/icons/d1.png",
-      "/icons/d2.png",
-      "/icons/d3.png",
-      "/icons/d4.png",
-    ], // frameColor 0
-    [
-      "/icons/g1.png",
-      "/icons/g1.png",
-      "/icons/g1.png",
-      "/icons/g1.png",
-      "/icons/g1.png",
-    ], // frameColor 1
-    [
-      "/icons/g4.png",
-      "/icons/g4.png",
-      "/icons/g4.png",
-      "/icons/g4.png",
-      "/icons/g4.png",
-    ], // frameColor 2
-    [
-      "/icons/g3.png",
-      "/icons/g3.png",
-      "/icons/g3.png",
-      "/icons/g3.png",
-      "/icons/g3.png",
-    ], // frameColor 3
-  ],
-});
-const selectedImage = ref(0); // Default to first frame color
-const currentGlassesId = ref(null);
-
-// Compute active images based on selected ID and frame color
-const activeImages = computed(() => {
-  if (!currentGlassesId.value || !frameImages.value[currentGlassesId.value]) {
-    return [];
-  }
-  return frameImages.value[currentGlassesId.value][selectedImage.value];
-});
-
-// Set the initial glasses ID from route
-
-// Function to select a frame color
-const selectImage = (index) => {
-  selectedImage.value = index;
+const scrollToLenses = () => {
+  lensSection.value?.scrollIntoView({ behavior: "smooth" });
 };
 
-// vision need option
-const visionOptions = ref([
-  {
-    type: "Single Vision",
-    description: "Corrects near, intermediate or far-sightedness.",
-  },
-  {
-    type: "Progressive Vision",
-    description:
-      "Corrects near, intermediate and distant fields of vision in one lens, so you don't have to switch glasses.",
-  },
-]);
-
-const selectedVision = ref(null);
-const selectedVisionValue = ref(null);
-
-const selectVision = (index) => {
-  selectedVision.value = index;
-  selectedVisionValue.value = visionOptions.value[index].type;
-  console.log("Selected vision:", visionOptions.value[index]);
-  console.log("Selected vision Type:", selectedVisionValue.value);
-};
-
-// lens option
 const lensOptions = ref([
   {
     image: "/icons/lens_3.png",
@@ -957,6 +900,3 @@ const selectLens = (index) => {
   console.log("Selected lens Color:", selectedLensValue.value);
 };
 </script>
-
-<!-- <StarRating :modelValue="4.5" />
-<StarRating :modelValue="rating" :readonly="false" @update:modelValue="updateRating" /> -->
