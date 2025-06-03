@@ -1,4 +1,37 @@
 export default {
+  setSelectedProduct(id) {
+      this.selectedProductId = id;
+    },
+    setSelectedProductName(name) {
+      this.selectedProductName = name;
+    },
+    setSelectedProductPrice(price) {
+      this.selectedProductPrice = price;
+    },
+    setSelectedMaterial(material) {
+      this.selectedMaterial = material;
+    },
+    setSelectedShape(shape) {
+      this.selectedShape = shape;
+    },
+    setSelectedFrame(frame) {
+      this.selectedFrame = frame;
+    },
+    setSelectedLens(lens) {
+      this.selectedLens = lens;
+    },
+    setSelectedVision(vision) {
+      this.selectedVision = vision;
+    },
+    setEyePrescription(prescription) {
+      this.selectedEyePrescription = prescription;
+    },
+    setPupillaryDistance(pd) {
+      this.selectedPupillaryDistance = pd || '63';
+    },
+    setMeasurements(measurements) {
+      this.selectedMeasurements = measurements;
+    },
 
   async createProduct(payload) {
     const { $API, $axios } = useNuxtApp();

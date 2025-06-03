@@ -17,10 +17,13 @@
       <div class="md:w-[50%]">
         <!-- Frame Image -->
         <div
-          class="bg-[#F5F5F5] h-[200px] sm:h-[250px] md:h-[400px] flex items-center justify-center"
+          class="bg-[#F5F5F5] h-[150px] md:h-[250px] flex items-center justify-center"
         >
           <img
             v-if="activeFrameImage"
+            Add
+            commentMore
+            actions
             :src="activeFrameImage"
             alt="Main glasses image"
             class="max-h-full max-w-full object-contain"
@@ -29,16 +32,20 @@
 
         <!-- Products-Images -->
         <div class="grid grid-cols-2 gap-1 mt-[5px]">
-          <img
+          <div
             v-for="(img, idx) in productImages"
             :key="idx"
-            :src="img.url"
-            alt="Product image"
-            class="w-full h-full object-cover"
-          />
+            class="bg-[#F5F5F5] h-[100px] flex items-center justify-center"
+          >
+            <img
+              :src="img.url"
+              alt="Product image"
+              class="max-h-full max-w-full object-contain"
+            />
+          </div>
         </div>
 
-        <div class="flex flex-row justify-center mt-2 mb-12">
+        <div class="flex flex-row justify-center mt-2 mb-6 md:mb-12">
           <base-button
             label="View More"
             theme="link"
@@ -145,14 +152,29 @@
         <!-- first div end -->
       </div>
 
+      <!-- space
+space
+space
+space
+space
+space
+space
+space
+space
+space
+space
+space
+space
+space -->
+
       <!-- second div start -->
       <div class="md:w-[50%] md:ml-8 flex flex-col gap-2">
         <span class="text-lg sm:text-2xl lg:text-4xl font-semibold"
-          >Oakley 009417 Holbrook XL</span
+          >{{productDetail?.name}}</span
         >
         <StarRating :modelValue="rating" />
         <div class="flex flex-row items-center gap-4">
-          <span class="font-semibold text-2xl">$224</span>
+          <span class="font-semibold text-2xl">${{ productDetail?.price }}</span>
           <div
             class="bg-[#EAB02F] flex flex-row w-[107px] h-[24px] rounded-sm justify-center items-center gap-2"
           >
@@ -223,7 +245,7 @@
           label="Add to Cart"
           theme="default_black"
           type="primary"
-          @click="$router.push('/review')"
+          @click="goToReviewScreen"
         />
         <base-button
           label="Select Lenses"
@@ -659,14 +681,72 @@
 import { useProductsStore } from "~/store/products";
 const productStore = useProductsStore();
 const route = useRoute();
+const router = useRouter();
 const productId = route.params.id;
 const rating = ref(4.8);
 const rememberMePrescriptionValues = ref(false);
 const isLoading = ref(false);
 
+const setAllProductSelections = () => {
+  const { $toast } = useNuxtApp();
+
+  try {
+    if (!activeFrame.value || !selectedLensValue.value || !selectedVisionValue.value) {
+       $toast.error('Please select all required fields');
+       return false;
+    }
+
+    // Set product details
+    productStore.setSelectedProduct(productId.value);
+    productStore.setSelectedProductName(productDetail.value?.name);
+    productStore.setSelectedProductPrice(productDetail.value?.price);
+    productStore.setSelectedMaterial(productDetail.value?.material);
+    productStore.setSelectedShape(productDetail.value?.shape);
+
+    // Set user selections
+    productStore.setSelectedFrame(activeFrame.value);
+    productStore.setSelectedLens(selectedLensValue.value);
+    productStore.setSelectedVision(selectedVisionValue.value);
+
+    // Set prescription
+    productStore.setEyePrescription({
+      rightEye: {
+        sph: selected.sphRight,
+        cyl: selected.cylRight,
+        axis: selected.axisRight
+      },
+      leftEye: {
+        sph: selected.sphLeft,
+        cyl: selected.cylLeft,
+        axis: selected.axisLeft
+      }
+    });
+
+    // Set measurements
+    productStore.setPupillaryDistance(selected_2.pd_2);
+    if (productDetail.value?.measurements) {
+      productStore.setMeasurements(productDetail.value.measurements);
+    }
+
+    return true;
+  } catch (error) {
+    console.error('Failed to set selections:', error);
+    $toast.error(error.message);
+    alert(error.message);
+    return false;
+  }
+};
+
+const goToReviewScreen = () => {
+  if (setAllProductSelections()) {
+    router.push({ name: 'review' });
+  }
+};
+
+
+
 onMounted(() => {
   getProductDetail();
-  console.log("product id from glasses page ", productId);
 });
 
 // get product detail function
@@ -679,11 +759,13 @@ const getProductDetail = async (product) => {
     const response = await productStore.getProduct(id);
     if (response.status === 200) {
       productDetail.value = response.data.product;
+      console .log("Product detail fetched:", productDetail.value);
 
       frameImages.value = productDetail.value.frame || [];
       productImages.value = productDetail.value.photos || [];
 
       if (frameImages.value.length > 0) {
+        activeFrame.value = frameImages.value[0];
         activeFrameImage.value = frameImages.value[0].url;
       }
     }
@@ -697,11 +779,13 @@ const getProductDetail = async (product) => {
 // Product and Frame Images
 
 const activeFrameImage = ref(null);
+const activeFrame = ref(null);
 const productImages = ref([]);
 const frameImages = ref([]);
 
 const selectFrameImage = (frameIndex) => {
   if (frameImages.value[frameIndex]) {
+    activeFrame.value = frameImages.value[frameIndex]
     activeFrameImage.value = frameImages.value[frameIndex].url;
   }
 };
@@ -809,12 +893,8 @@ const rememberMePrescriptionBothEye = ref(false);
 const activeDropdown = ref(null);
 
 const selected = reactive({
-  sphRight: null,
-  cylRight: null,
-  axisRight: null,
-  sphLeft: null,
-  cylLeft: null,
-  axisLeft: null,
+  sphRight: '0.00', cylRight: '0.00', axisRight: null,
+  sphLeft: '0.00', cylLeft: '0.00', axisLeft: null
 });
 
 const sphOptions = ["+2.00", "+1.00", "0.00", "-1.00", "-2.00"];
@@ -850,9 +930,7 @@ const rememberMe2PD = ref(false);
 
 const activeDropdown_2 = ref(null);
 
-const selected_2 = reactive({
-  pd_2: null,
-});
+const selected_2 = reactive({ pd_2: '63' });
 
 const pdOptions_2 = ["60", "61", "62", "63", "64", "65"];
 

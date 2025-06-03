@@ -4,8 +4,23 @@ export const useProductsStore = defineStore("product", {
   state: () => ({
     products: [], 
     isLoading: false,
-    error: null
+    error: null,
+    selectedProductId: null,
+    selectedProductName: null,
+    selectedProductPrice: null,
+    selectedMaterial: null,
+    selectedShape: null,
+    selectedFrame: null,
+    selectedLens: null,
+    selectedVision: null,
+    selectedMeasurements: null,
+    selectedEyePrescription: {
+      rightEye: { sph: '0.00', cyl: '0.00', axis: null },
+      leftEye: { sph: '0.00', cyl: '0.00', axis: null }
+    },
+    selectedPupillaryDistance: '63'
   }),
+
   getters: {
     productCount: (state) => state.products.length,
   },
