@@ -9,63 +9,7 @@
         protection on both sides. A scratch-resistant, anti-reflective coating
         included.</span
       >
-
-      <!-- <h1>{{ selectedProductName }}</h1>
-                <h1>{{ selectedProductPrice }}</h1>
-<div v-if="measurements">
-    <h3>Frame Measurements</h3>
-    <div class="measurements-grid">
-      <div>
-        <p>Lens Width: {{ measurements.lensWidth?.value }} {{ measurements.lensWidth?.unit }}</p>
-      </div>
-      <div>
-        <p>Lens Height: {{ measurements.lensHeight?.value }} {{ measurements.lensHeight?.unit }}</p>
-      </div>
-      <div>
-        <p>Bridge Width: {{ measurements.bridgeWidth?.value }} {{ measurements.bridgeWidth?.unit }}</p>
-      </div>
-      <div>
-        <p>Temple Length: {{ measurements.templeLength?.value }} {{ measurements.templeLength?.unit }}</p>
-      </div>
-    </div>
-  </div>
-
-                <div v-if="selectedpd">
-    <h3>Pupillary Distance: {{ selectedpd }}</h3>
-</div>
-<div v-if="selectedVision">
-    <h3>Vision Type: {{ selectedVision }}</h3>
-
-</div>
-                <div v-if="selectedFrame">
-    <h2>Frame: {{ selectedFrame.name }}</h2>
-    <img :src="selectedFrame.url" alt="Selected frame">
-    <p>Color: {{ selectedFrame.color }}</p>
-  </div>
-
-  <div v-if="selectedLens">
-    <h3>Lens: {{ selectedLens }}</h3>
-  </div>
-
-  <div  v-if="prescription">
-    <h3>Prescription</h3>
-    <div>
-      <h4>Right Eye</h4>
-      <p>SPH: {{ prescription.rightEye.sph }}</p>
-      <p>CYL: {{ prescription.rightEye.cyl }}</p>
-      <p>Axis: {{ prescription.rightEye.axis || 'None' }}</p>
-    </div>
-    <div>
-      <h4>Left Eye</h4>
-      <p>SPH: {{ prescription.leftEye.sph }}</p>
-      <p>CYL: {{ prescription.leftEye.cyl }}</p>
-      <p>Axis: {{ prescription.leftEye.axis || 'None' }}</p>
-    </div>
-  </div>
-  <h1>{{ selectedMaterial }}</h1>
-  <h1>{{ selectedShape }}</h1> -->
-
-      <span class="text-2xl font-semibold mt-6">Frame</span>
+     <span class="text-2xl font-semibold mt-6">Frame</span>
 
       <span class="text-base font-normal">{{ selectedProductName }}</span>
 
@@ -105,7 +49,7 @@
       <div class="flex flex-col gap-4 sm:gap-2 text-sm sm:text-base">
         <div v-for="(item, index) in LensDetails" :key="index" class="flex">
           <div class="font-semibold w-60">{{ item.label }}</div>
-          <div class="font-normal w-full text-justify">{{ item.value }}</div>
+          <div class="font-normal w-full ">{{ item.value }}</div>
         </div>
       </div>
 
@@ -153,18 +97,14 @@ const selectedVision = computed(() => productStore.selectedVision);
 const selectedLens = computed(() => productStore.selectedLens);
 const selectedProductPrice = computed(() => productStore.selectedProductPrice);
 
-// Access all selections
-// const selectedProduct = computed(() => productStore.products.find(
-//     p => p._id === productStore.selectedProductId
-// ));
-// const prescription = computed(() => productStore.selectedEyePrescription);
-// const selectedpd = computed(() => productStore.selectedPupillaryDistance);
 
-const frameDescription = [
+
+
+const frameDescription = computed(()=> [
   { label: "Frame shape", value: selectedShape },
   { label: "Frame color", value: selectedFrame.value?.color, isColor: true },
   { label: "Frame material", value: selectedMaterial },
-];
+]);
 const productDescription = computed(() => [
   {
     label: "Lens width",
@@ -192,7 +132,7 @@ const productDescription = computed(() => [
   },
 ]);
 
-const LensDetails = [
+const LensDetails = computed(()=> [
   { label: "Vision need", value: selectedVision },
   { label: "Color", value: selectedLens },
   {
@@ -204,5 +144,5 @@ const LensDetails = [
     label: "Protection plan",
     value: "No, I don't want to purchase the protection plan",
   },
-];
+]);
 </script>

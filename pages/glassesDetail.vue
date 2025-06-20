@@ -151,8 +151,7 @@
 
         <!-- first div end -->
       </div>
-
-      <!-- space
+<!-- space
 space
 space
 space
@@ -166,6 +165,8 @@ space
 space
 space
 space -->
+
+
 
       <!-- second div start -->
       <div class="md:w-[50%] md:ml-8 flex flex-col gap-2">
@@ -264,7 +265,7 @@ space -->
             :key="index"
             @click="selectVision(index)"
             selectedVision
-            class="flex h-[90px] items-center px-4 gap-6 mt-4 border cursor-pointer"
+            class="flex h-[90px] md:h-[110px] lg:h-[90px] items-center px-4 gap-6 mt-4 border cursor-pointer"
             :class="{
               'border-[#000000] ': selectedVision === index,
               'border-[#D9D9D9]': selectedVision !== index,
@@ -691,53 +692,68 @@ const setAllProductSelections = () => {
   const { $toast } = useNuxtApp();
 
   try {
-    if (!activeFrame.value || !selectedLensValue.value || !selectedVisionValue.value) {
-       $toast.error('Please select all required fields');
-       return false;
+    // Validate required fields with specific messages
+    if (!activeFrame.value) {
+      $toast.error('Please select a frame');
+      return false;
+    }
+    if (!selectedLensValue.value) {
+      $toast.error('Please select lenses');
+      return false;
+    }
+    if (!selectedVisionValue.value) {
+      $toast.error('Please select vision type');
+      return false;
     }
 
-    // Set product details
-    productStore.setSelectedProduct(productId.value);
-    productStore.setSelectedProductName(productDetail.value?.name);
-    productStore.setSelectedProductPrice(productDetail.value?.price);
-    productStore.setSelectedMaterial(productDetail.value?.material);
-    productStore.setSelectedShape(productDetail.value?.shape);
-
-    // Set user selections
-    productStore.setSelectedFrame(activeFrame.value);
-    productStore.setSelectedLens(selectedLensValue.value);
-    productStore.setSelectedVision(selectedVisionValue.value);
-
-    // Set prescription
-    productStore.setEyePrescription({
-      rightEye: {
-        sph: selected.sphRight,
-        cyl: selected.cylRight,
-        axis: selected.axisRight
+    // Set all selections
+    productStore.$patch({
+      selectedProductId: productId,
+      selectedProductName: productDetail.value?.name,
+      selectedProductPrice: productDetail.value?.price,
+      selectedMaterial: productDetail.value?.material,
+      selectedShape: productDetail.value?.shape,
+      selectedFrame: activeFrame.value,
+      selectedLens: selectedLensValue.value,
+      selectedVision: selectedVisionValue.value,
+      selectedEyePrescription: {
+        rightEye: {
+          sph: selected.sphRight,
+          cyl: selected.cylRight,
+          axis: selected.axisRight
+        },
+        leftEye: {
+          sph: selected.sphLeft,
+          cyl: selected.cylLeft,
+          axis: selected.axisLeft
+        }
       },
-      leftEye: {
-        sph: selected.sphLeft,
-        cyl: selected.cylLeft,
-        axis: selected.axisLeft
-      }
+      selectedPupillaryDistance: selected_2.pd_2,
+      selectedMeasurements: productDetail.value?.measurements || null
     });
-
-    // Set measurements
-    productStore.setPupillaryDistance(selected_2.pd_2);
-    if (productDetail.value?.measurements) {
-      productStore.setMeasurements(productDetail.value.measurements);
-    }
 
     return true;
   } catch (error) {
     console.error('Failed to set selections:', error);
-    $toast.error(error.message);
-    alert(error.message);
+    $toast.error(error.message || 'Failed to save selections');
     return false;
   }
 };
 
 const goToReviewScreen = () => {
+  const { $toast } = useNuxtApp();
+  
+  // Check if access token exists in localStorage
+  const accessToken = localStorage.getItem('accessToken');
+  
+  if (!accessToken) {
+    $toast.warning('Please login first to proceed to review', {
+      autoClose: 3000,
+    });
+    return; // Exit the function if no token
+  }
+  
+  // Proceed with product selections check if token exists
   if (setAllProductSelections()) {
     router.push({ name: 'review' });
   }

@@ -50,32 +50,29 @@ const loginadmin = async () => {
   const { $toast } = useNuxtApp();
   try {
     isLoggingIn.value = true;
-    const payload = {
+    const response = await adminAuthStore.loginAdmin({
       email: signin.value.email,
       password: signin.value.password,
-    };
-    const response = await adminAuthStore.loginAdmin(payload);
-    
+    });
+
     if (response.status === 200) {
-      $toast.success(response?.data?.message, {
+      $toast.success(response.data?.message || "Login successful", {
         autoClose: 3000,
       });
 
-       setTimeout(() => {
-        switchToProducts();
-        signin.value = { email: '', password: '' };
-      }, 2000);   
-    } else {
-       $toast.error(response?.response?.data?.message);
+      setTimeout(() => {
+       router.push('/products')
+      }, 2000);
     }
   } catch (error) {
-    $toast.error(error || "Error during admin login");
+    $toast.error(
+      error.response?.data?.message || 
+      error.message || 
+      "Error during admin login"
+    );
   } finally {
     isLoggingIn.value = false;
   }
 };
 
-function switchToProducts(){
-    router.push('/products')
-}
 </script>

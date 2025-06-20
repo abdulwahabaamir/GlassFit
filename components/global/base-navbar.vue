@@ -1,6 +1,6 @@
 <template>
   <div class="bg-white px-2 sm:px-5 mt-4 mx-5 w-[calc(100%-40px)]">
-    <div class="flex items-center justify-between h-[70px]">
+    <div class="flex items-center justify-between h-[70px] relative">
 
       <!-- <h1 class="text-2xl font-bold max-[361px]:text-md"></h1> -->
       <NuxtLink to="/" class="text-2xl sm:text-3xl md:text-xl font-bold max-[361px]:text-md">Glass Fit</NuxtLink>
@@ -90,17 +90,32 @@
     </BaseModal>
 
     <!-- User Profile Modal -->
-    <BaseModal :visible="isProfileModalOpen" :position="modalPosition" @close="isProfileModalOpen = false">
-      <span class="font-semibold text-4xl flex items-center gap-2">James Bennett <img src="/icons/profile_edit.png"
-          alt="" class="size-5"></span>
-      <span class="font-normal text-base">james.bennett@email.com</span>
-      <div class="flex justify-between">
-        <base-button label="Logout" theme="default_black" type="primary" @click="logoutuser" :loading="isLoggingOut"
-          class="w-[95px]" />
-        <base-button label="Change password" theme="link" type="primary" @click="switchToChangePassword"
-          class="w-[140px]" />
-      </div>
-    </BaseModal>
+<BaseModal :visible="isProfileModalOpen" :position="modalPosition" @close="isProfileModalOpen = false">
+    <span class="font-semibold text-4xl flex items-center gap-2">
+      {{ userProfile.name }}
+      <img src="/icons/profile_edit.png" alt="" class="size-6 cursor-pointer"
+        @click="switchToChangeUserName" />
+    </span>
+    <span class="font-normal text-base">{{ userProfile.email }}</span>
+    <div class="flex justify-between">
+      <base-button label="Logout" theme="default_black" type="primary" @click="logoutuser" :loading="isLoggingOut"
+        class="w-[95px]" />
+      <base-button label="Change password" theme="link" type="primary" @click="switchToChangePassword"
+        class="w-[140px]" />
+    </div>
+</BaseModal>
+
+    <!-- Change User Name Modal -->
+<BaseModal :visible="isChangeUserNameModalOpen" :position="modalPosition" @close="isChangeUserNameModalOpen = false">
+    <span class="font-semibold text-4xl">Change Name</span>
+    <base-input v-model="profile.name" name="newName" placeholder="Enter new name" />
+    <div class="flex justify-end">
+      <base-button label="Save" theme="default_black" type="primary" @click="editUserName" />
+    </div>
+</BaseModal>
+      
+
+
 
     <!-- Reset Password Modal -->
     <BaseModal :visible="isChangePasswordModalOpen" title="Set new password" :position="modalPosition"
@@ -128,9 +143,11 @@
 </template>
 
 <script setup>
-import { useRoute } from 'vue-router'
-import { ref, nextTick } from 'vue'
 import { useUserAuthStore } from "~/store/user_auth";
+
+
+
+
 const isProfileActive = computed(() => {
   return isLoginModalOpen.value ||
     isSignupModalOpen.value ||
@@ -152,6 +169,9 @@ const login = ref({
   email: '',
   password: '',
 
+});
+const profile = ref({
+  name:'', 
 });
 
 const forgetpassword = ref({
@@ -203,6 +223,33 @@ const registerUser = async () => {
   }
 };
 
+const userProfile = ref(null);
+const saveUserProfile = (profile) => {
+  localStorage.setItem('userProfile', JSON.stringify(profile));
+};
+
+const loadUserProfile = () => {
+  const savedProfile = localStorage.getItem('userProfile');
+  return savedProfile ? JSON.parse(savedProfile) : null;
+};
+
+const getUserProfile = async () => {
+  try {
+    const profile = await userAuthStore.getUserProfile();
+    userProfile.value = profile.data.user;
+    saveUserProfile(userProfile.value); 
+  } catch (error) {
+    console.error('Failed to fetch user profile', error);
+  } 
+};
+
+onMounted(() => {
+  const savedProfile = loadUserProfile();
+  if (savedProfile) {
+    userProfile.value = savedProfile;
+  }
+});
+
 const loginuser = async () => {
   const { $toast } = useNuxtApp();
   try {
@@ -214,18 +261,38 @@ const loginuser = async () => {
     const response = await userAuthStore.loginUser(payload);
 
     if (response.status === 200) {
-      $toast.success(response?.data?.message)
-      login.value = { email: '', password: '' };
+      $toast.success(response?.data?.message);
+      await getUserProfile();
       switchToProfile();
     } else {
       $toast.error(response?.response?.data?.message);
-
     }
   } catch (error) {
     $toast.error(error || "Error during user login");
-
   } finally {
+    login.value = { email: '', password: '' };
     isLoggingIn.value = false;
+  }
+};
+
+const editUserName = async () => {
+  const { $toast } = useNuxtApp();
+  try {
+    const payload = {
+      newName: profile.value.name,
+    };
+    const response = await userAuthStore.editUserName(payload);
+    
+    if (response.status === 200) {
+      $toast.success(response?.data?.message);
+      userProfile.value.name = profile.value.name; 
+      profile.value.name = ""; 
+      switchToProfile(); 
+    } else {
+      $toast.error(response?.response?.data?.message);
+    }
+  } catch (error) {
+    $toast.error(error || "Error during user name change");
   }
 };
 
@@ -314,6 +381,8 @@ const logoutuser = async () => {
 
     if (response.status === 200) {
       $toast.success(response?.data?.message)
+       userProfile.value = null;
+       localStorage.removeItem('userProfile');
       switchToLogin();
     } else {
       $toast.error(response?.response?.data?.message);
@@ -334,6 +403,7 @@ const isForgetPasswordModalOpen = ref(false)
 const isProfileModalOpen = ref(false)
 const isChangePasswordModalOpen = ref(false)
 const isVerifyOTPPasswordModalOpen = ref(false)
+const isChangeUserNameModalOpen = ref(false)
 
 const triggerRef = ref(null);
 const modalPosition = ref(null);
@@ -365,15 +435,13 @@ function switchToSignup() {
 
 function switchToProfile() {
   isLoginModalOpen.value = false
+  isChangeUserNameModalOpen.value= false
   isProfileModalOpen.value = true
 }
-
-
-function switchToChangePassword() {
-  isProfileModalOpen.value = false
-  isForgetPasswordModalOpen.value = false
-  isVerifyOTPPasswordModalOpen.value = false
-  isChangePasswordModalOpen.value = true
+function switchToChangeUserName() {
+  profile.value.name = userProfile.value?.name || ''; 
+  isProfileModalOpen.value = false;
+  isChangeUserNameModalOpen.value = true;
 }
 
 function switchToLogin() {
@@ -382,6 +450,14 @@ function switchToLogin() {
   isChangePasswordModalOpen.value = false
   isLoginModalOpen.value = true
 }
+
+function switchToChangePassword() {
+  isProfileModalOpen.value = false
+  isForgetPasswordModalOpen.value = false
+  isVerifyOTPPasswordModalOpen.value = false
+  isChangePasswordModalOpen.value = true
+}
+
 
 function switchToForgetPassword() {
   isLoginModalOpen.value = false

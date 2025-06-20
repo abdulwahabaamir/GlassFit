@@ -32,6 +32,23 @@ export default {
     setMeasurements(measurements) {
       this.selectedMeasurements = measurements;
     },
+    resetSelections() {
+    this.selectedProductId = null
+    this.selectedProductName = null
+    this.selectedProductPrice = null
+    this.selectedMaterial = null
+    this.selectedShape = null
+    this.selectedFrame = null
+    this.selectedLens = null
+    this.selectedVision = null
+    this.selectedMeasurements = null
+    this.selectedEyePrescription = {
+      rightEye: { sph: '0.00', cyl: '0.00', axis: null },
+      leftEye: { sph: '0.00', cyl: '0.00', axis: null }
+    }
+    this.selectedPupillaryDistance = '63'
+  },
+
 
   async createProduct(payload) {
     const { $API, $axios } = useNuxtApp();

@@ -365,6 +365,17 @@ definePageMeta({
   layout: "empty",
 });
 
+
+
+const adminProfile = ref(null);
+
+onMounted(async () => {
+  const profile = await adminAuthStore.getAdminProfile();
+  adminProfile.value = profile;
+  console.log("Admin Profile:", adminProfile.value);
+});
+
+
 function switchToLogin() {
   router.push("/login");
 }

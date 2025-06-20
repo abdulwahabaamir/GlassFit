@@ -51,7 +51,7 @@
         label="Continue" 
         theme="default_black" 
         type="primary" 
-        @click="DisplayShippingDetailAndNavigateToBag"
+        @click="validateAndSubmit"
         class="w-full sm:w-[180px]" 
       />
     </div>
@@ -66,17 +66,26 @@ const router = useRouter()
 const countries = ref([])
 const isOpen = ref(false)
 const searchTerm = ref('')
-function DisplayShippingDetailAndNavigateToBag() {
-  console.log(form.value.name)
-  console.log(form.value.phoneNumber)
-  console.log(form.value.email)
-  console.log(form.value.addressline1)
-  console.log(form.value.addressline2)
-  console.log(form.value.zipcode)
-  console.log(form.value.country)
-  
-  router.push('/bag') 
-}
+
+const form = ref({
+  name: '',
+  phoneNumber: '',
+  email: '',
+  addressline1: '',
+  addressline2: '',
+  zipcode: '',
+  country: '',
+});
+
+const validateAndSubmit = () => {
+  const { $toast } = useNuxtApp();
+  if (Object.values(form.value).every(field => field.trim() !== '')) {
+    localStorage.setItem('shippingInfo', JSON.stringify(form.value));
+    router.push('/bag');
+  } else {
+    $toast.error('Please fill all fields');
+  }
+};
 const filteredCountries = computed(() => {
   if (!searchTerm.value) return countries.value
   return countries.value.filter(country =>
@@ -112,13 +121,5 @@ onUnmounted(() => {
   document.removeEventListener('click', closeDropdown)
 })
 
-const form = ref({
-  name: '',
-  phoneNumber: '',
-  email: '',
-  addressline1: '',
-  addressline2: '',
-  zipcode: '',
-  country: '',
-});
+
 </script>

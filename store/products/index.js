@@ -1,8 +1,9 @@
-import { defineStore } from "pinia";
-import actions from "./actions";
-export const useProductsStore = defineStore("product", {
+import { defineStore } from 'pinia'
+import actions from './actions'
+
+export const useProductsStore = defineStore('product', {
   state: () => ({
-    products: [], 
+    products: [],
     isLoading: false,
     error: null,
     selectedProductId: null,
@@ -24,5 +25,16 @@ export const useProductsStore = defineStore("product", {
   getters: {
     productCount: (state) => state.products.length,
   },
-  actions,
-});
+
+  actions: actions,
+
+  persist: {
+    storage: localStorage,
+    pick: [
+      "selectedProductId", "selectedProductName", "selectedProductPrice",
+      "selectedMaterial", "selectedShape", "selectedFrame", "selectedLens",
+      "selectedVision", "selectedMeasurements", "selectedEyePrescription",
+      "selectedPupillaryDistance"
+    ],
+  },
+})

@@ -16,7 +16,7 @@
         <span class="font-semibold text-4xl">Bag</span>
         <div class="flex gap-2 items-start mt-4">
           <div class="bg-[#F6F6F6] size-[106px] flex items-center">
-            <img src="/icons/g1.png" alt="" />
+            <img :src="selectedFrame?.url" alt="hello" />
           </div>
 
           <div class="flex flex-col gap-2">
@@ -69,8 +69,8 @@
           <div
             class="flex justify-between font-semibold text-2xl sm:text-4xl md:text-2xl lg:text-4xl"
           >
-            <span class="">Holbrook™ XL</span>
-            <span class="sm:mr-10">$439.00</span>
+            <span class="">{{ selectedProductName }}</span>
+            <span class="sm:mr-10">${{ selectedProductPrice }}</span>
           </div>
           <div class="flex flex-col gap-2 mt-10">
             <span class="font-semibold text-2xl mb-4">Frame Description</span>
@@ -82,7 +82,14 @@
               <span class="font-semibold w-[130px] sm:w-40">{{
                 item.label
               }}</span>
-              <span class="font-normal">{{ item.value }}</span>
+              <span v-if="!item.isColor" class="font-normal">
+            {{ item.value }}
+          </span>
+          <span
+            v-else
+            class="w-[40px] h-[20px] "
+            :style="{ backgroundColor: item.value }"
+          ></span>
             </div>
           </div>
           <div class="flex flex-col gap-2 mt-10">
@@ -105,10 +112,8 @@
               :key="index"
               class="flex text-sm sm:text-base"
             >
-              <span class="font-semibold w-[130px] sm:w-40">{{
-                item.label
-              }}</span>
-              <span class="font-normal">{{ item.value }}</span>
+              <span class="font-semibold w-60">{{ item.label}}</span>
+              <span class="font-normal w-full ">{{ item.value }}</span>
             </div>
           </div>
           <hr class="my-10" />
@@ -228,7 +233,7 @@
                     >(excl tax)</span
                   >
                 </span>
-                <span class="font-semibold">$439.00</span>
+                <span class="font-semibold">${{ selectedProductPrice }}</span>
               </div>
 
               <span
@@ -295,13 +300,22 @@
 const activeDropdown_2 = ref(null);
 const isOn = ref(false);
 const isInsuranceOn = ref(false);
-const showPromo = ref(false);
 const isOpen = ref(false);
 const promoCode = ref("");
-
 const applyPromo = () => {
   console.log("Applying promo code:", promoCode.value);
 };
+
+import { useProductsStore } from "~/store/products";
+const productStore = useProductsStore();
+const selectedProductName = computed(() => productStore.selectedProductName);
+const selectedShape = computed(() => productStore.selectedShape);
+const selectedFrame = computed(() => productStore.selectedFrame);
+const selectedMaterial = computed(() => productStore.selectedMaterial);
+const measurements = computed(() => productStore.selectedMeasurements);
+const selectedVision = computed(() => productStore.selectedVision);
+const selectedLens = computed(() => productStore.selectedLens);
+const selectedProductPrice = computed(() => productStore.selectedProductPrice);
 
 const selected_2 = reactive({
   pd_2: null,
@@ -327,26 +341,47 @@ const toggleFavorite = () => {
 };
 
 const frameDescription = [
-  { label: "Frame shape", value: "Pilot" },
-  { label: "Frame color", value: "Polished Gold" },
-  { label: "Frame material", value: "Metal" },
-  { label: "Temple color", value: "Gold" },
+  { label: "Frame shape", value: selectedShape },
+  { label: "Frame color", value: selectedFrame.value?.color, isColor: true },
+  { label: "Frame material", value: selectedMaterial },
 ];
-const productDescription = [
-  { label: "Size", value: "58 14 mm" },
-  { label: "Lens height", value: "50.1 mm" },
-  { label: "Temple length", value: "135 mm" },
-];
+const productDescription = computed(() => [
+  {
+    label: "Lens width",
+    value: measurements.value?.lensWidth
+      ? `${measurements.value.lensWidth.value} ${measurements.value.lensWidth.unit}`
+      : "N/A",
+  },
+  {
+    label: "Lens height",
+    value: measurements.value?.lensHeight
+      ? `${measurements.value.lensHeight.value} ${measurements.value.lensHeight.unit}`
+      : "N/A",
+  },
+  {
+    label: "Bridge width",
+    value: measurements.value?.bridgeWidth
+      ? `${measurements.value.bridgeWidth.value} ${measurements.value.bridgeWidth.unit}`
+      : "N/A",
+  },
+  {
+    label: "Temple length",
+    value: measurements.value?.templeLength
+      ? `${measurements.value.templeLength.value} ${measurements.value.templeLength.unit}`
+      : "N/A",
+  },
+]);
 const lensDescription = [
-  { label: "Material options", value: "Premium" },
-  { label: "Color options", value: "Polarized green classic" },
-  { label: "Vision options", value: "Single vision" },
-];
-
-const orderSummary = [
-  { label: "Subtotal", value: "$724.00" },
-  { label: "Promotion", value: "- $285.00" },
-  { label: "Shipping cost", value: "-" },
-  { label: "Estimated tax", value: "-" },
+  { label: "Vision need", value: selectedVision },
+  { label: "Color", value: selectedLens },
+  {
+    label: "Finishings",
+    value:
+      "Anti-reflective and anti-smudge treatments, Scratch-resistant treatment",
+  },
+  {
+    label: "Protection plan",
+    value: "No, I don't want to purchase the protection plan",
+  },
 ];
 </script>

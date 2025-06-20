@@ -1,5 +1,16 @@
 export default {
 
+  async getAdminProfile() {
+    const { $API, $axios } = useNuxtApp();
+    try {
+      let res = await $axios.get($API.GET_ADMIN_PROFILE);
+      return res;
+    } catch (error) {
+      console.log(error);
+      return error;
+    }
+  },
+
   async registerAdmin(payload) {
     const { $API, $axios } = useNuxtApp();
     try {
